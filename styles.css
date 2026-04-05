@@ -1,0 +1,4003 @@
+.drawing-canvas {
+    touch-action: none !important;
+}
+
+:root {
+    --primary-accent: #d4f265;
+    --secondary-accent: #6c5ce7;
+    --bg-light: #f5f6fa;
+    --text-dark: #2d3436;
+    --text-light: #b2bec3;
+    --modal-bg: rgba(0, 0, 0, 0.6);
+    --card-white: #ffffff;
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none !important;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background-color: #0d1a26;
+    /* Changed from var(--bg-light) to match room theme and hide top gap */
+    color: var(--text-dark);
+}
+
+.app-container,
+.view-container {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Diary Open Book Modal Styles - Library Aesthetic Redesign */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9000;
+    /* Above mobile header (5000) */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0 30px;
+    /* Reduced for iPad screen fit */
+    /* ?몃뜳????怨듦컙 ?쇰? ?뺣낫?섍퀬 ?볧엳湲?*/
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.diary-open-container {
+    position: relative;
+    width: 100%;
+    max-width: 1800px;
+    height: 95vh;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    animation: bookOpenScale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fullscreen Mode Styles */
+body.fullscreen-mode .modal {
+    padding: 0 !important;
+    backdrop-filter: none;
+}
+
+body.fullscreen-mode .diary-open-container {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    animation: none !important;
+}
+
+body.fullscreen-mode .diary-toolbar {
+    position: fixed;
+    top: -55px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-bottom: 0 !important;
+    background: #fdfaf0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Visible handle to trigger toolbar in fullscreen */
+body.fullscreen-mode .diary-toolbar::after {
+    content: '';
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 12px;
+    background: rgba(93, 74, 62, 0.2);
+    border-radius: 0 0 15px 15px;
+    cursor: pointer;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+body.fullscreen-mode .diary-toolbar:hover {
+    top: 15px;
+}
+
+/* Fullscreen Mode - Professional Desk Layout */
+body.fullscreen-mode .modal {
+    padding: 0 !important;
+    background: #150a05 !important;
+    /* Dark Walnut Desk background */
+    backdrop-filter: none;
+}
+
+body.fullscreen-mode .diary-open-container {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    animation: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.fullscreen-mode .diary-book-outer {
+    width: calc(100vw - 30px) !important;
+    margin: 0 auto !important;
+    height: 96vh !important;
+    background: #3d2618 !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+    border: 1px solid rgba(0, 0, 0, 0.4) !important;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7) !important;
+    overflow: visible !important;
+    position: relative;
+}
+
+body.fullscreen-mode .diary-book-wrap {
+    flex: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+}
+
+body.fullscreen-mode .index-left {
+    left: -15px !important;
+}
+
+body.fullscreen-mode .index-right {
+    right: -15px !important;
+}
+
+/* Final fix for index text visibility in fullscreen */
+body.fullscreen-mode .index-left .index-tab {
+    padding-right: 38px !important;
+    padding-left: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.fullscreen-mode .index-right .index-tab {
+    padding-left: 38px !important;
+    padding-right: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.fullscreen-mode .diary-page-left,
+body.fullscreen-mode .diary-page-right {
+    padding: 25px 35px !important;
+}
+
+@keyframes bookOpenScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(40px) rotateX(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotateX(0);
+    }
+}
+
+/* Book Frame - Leather Bound Look */
+.diary-book-outer {
+    width: 100%;
+    flex: 1;
+    background: linear-gradient(135deg, #5d3a24 0%, #3d2618 100%);
+    padding: 12px;
+    border-radius: 8px 30px 30px 8px;
+    /* Classic book shape */
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.6),
+        inset 0 0 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    position: relative;
+    border: 1px solid #7a5a40;
+}
+
+/* Embossed detail on leather */
+.diary-book-outer::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    pointer-events: none;
+    border-radius: 4px 24px 24px 4px;
+}
+
+.diary-book-wrap {
+    flex: 1;
+    background: #fdfaf0;
+    /* Aged Paper Color */
+    border-radius: 4px 16px 16px 4px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    z-index: 30;
+    box-shadow:
+        -10px 0 20px rgba(0, 0, 0, 0.2),
+        inset 0 0 100px rgba(212, 175, 55, 0.05);
+}
+
+/* Page Texture Overlay */
+.diary-book-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 100;
+    /* stays above content but below navigation */
+}
+
+/* Page Navigation Buttons (Clean Aesthetic) */
+.page-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    background: #fdfaf0;
+    /* 속지 색상과 동일한 깔끔한 색상 */
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50% !important;
+    cursor: pointer;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #5d4a3e;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    /* 깔끔하고 선명한 그림자 */
+}
+
+.page-nav-btn:hover {
+    background: #ffffff;
+    color: #d4af37;
+    /* 호버 시 금색 포인트 */
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.page-nav-btn.prev {
+    left: 80px;
+    /* Slightly closer to edge for tablet */
+    /* 다이어리 커버 밖으로 나가지 않고 속지 내부에 안착 */
+}
+
+.page-nav-btn.next {
+    right: 80px;
+    /* Slightly closer to edge for tablet */
+    /* 속지 내부에 안착 */
+}
+
+.page-nav-btn.next.add-page-mode {
+    background: #fdfaf0;
+    color: #d4af37;
+    border-color: rgba(212, 175, 55, 0.5);
+}
+
+.page-nav-btn.next.add-page-mode:hover {
+    background: #fffdf5;
+    color: #c59b27;
+}
+
+.page-nav-btn i {
+    pointer-events: none;
+}
+
+.page-nav-btn:disabled {
+    opacity: 0 !important;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Pages - Improved Lined Paper Aesthetic */
+.diary-page-left,
+.diary-page-right {
+    flex: 1;
+    padding: 0;
+    /* Padding is now handled by .view-content */
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    background-color: #fdfaf0;
+    /* Ivory/Cream Paper */
+    overflow: hidden;
+    /* Contain absolutely positioned children */
+    position: relative;
+}
+
+.view-content {
+    position: absolute !important;
+    /* page-inner의 position: relative 보다 우선해야 겹쳐 보임 */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 25px 40px;
+    box-sizing: border-box;
+    display: flex !important;
+    /* Force display to prevent inline style conflicts and layout collapse */
+    /* Always use !important; /* Force display to prevent inline style conflicts and layout collapse */
+    /* Always use flex for layout consistency */
+    flex-direction: column;
+    overflow-y: auto;
+    /* Visibility controlled by opacity and z-index for smooth transitions */
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.view-content.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+    /* Bring active view to the front */
+    pointer-events: auto;
+}
+
+.diary-page-left {
+    border-right: none;
+}
+
+.page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    z-index: 5;
+    overflow-y: auto;
+    /* 스크롤이 필요한 콘텐츠는 이 안에서 처리 */
+}
+
+/* Header & Title Section */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5px;
+    font-family: 'Nanum Myeongjo', serif;
+}
+
+.weather-date {
+    display: flex;
+    flex-direction: column;
+}
+
+.date-text .day-name {
+    font-size: 0.85rem;
+    color: #8b5e3c;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.date-text .full-date {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #23150d;
+}
+
+.weather-icon-wrap {
+    font-size: 1.8rem;
+    color: #d4af37;
+}
+
+.title-section {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.diary-title-input {
+    width: 100%;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #23150d;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 5px 0;
+    z-index: 30;
+    position: relative;
+}
+
+.diary-title-input::placeholder {
+    color: rgba(35, 21, 13, 0.2);
+}
+
+.view-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #23150d;
+    padding: 20px 0 10px 0;
+    margin: 0;
+}
+
+/* Header Separator */
+.header-separator {
+    width: 100%;
+    height: 3px;
+    background-color: #23150d;
+    margin-bottom: 10px;
+    opacity: 0.3;
+}
+
+.left-writing-placeholder {
+    flex: 1;
+    display: flex;
+    position: relative;
+}
+
+
+
+/* Spine Binding (Classic Book) */
+.diary-spine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    transform: translateX(-50%);
+    z-index: 100;
+    /* ?ㅼ궗泥섎읆 媛?대뜲?먮쭔 ?뉗? ?좎씠 ?덇퀬 媛?μ옄由щ뒗 嫄곗쓽 ?щ챸???④낵 */
+    background: linear-gradient(to right,
+            transparent 0%,
+            rgba(0, 0, 0, 0.005) 30%,
+            rgba(0, 0, 0, 0.015) 45%,
+            rgba(0, 0, 0, 0.05) 49.2%,
+            rgba(0, 0, 0, 0.18) 50%,
+            rgba(0, 0, 0, 0.05) 50.8%,
+            rgba(0, 0, 0, 0.015) 55%,
+            rgba(0, 0, 0, 0.005) 70%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+/* Right Page Writing Area */
+.writing-area {
+    flex: 1;
+    position: relative;
+    display: flex;
+}
+
+.diary-textarea {
+    width: 100%;
+    height: 100%;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.15rem;
+    color: #2c1a0f;
+    line-height: 1.7rem;
+    background: transparent;
+    background-image: linear-gradient(transparent calc(1.7rem - 1px), rgba(139, 94, 60, 0.2) calc(1.7rem - 1px), rgba(139, 94, 60, 0.2) 1.7rem);
+    background-size: 100% 1.7rem;
+    background-attachment: local;
+    padding: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    overflow-y: auto;
+    z-index: 30;
+    /* multimedia-layer(15), drawing-canvas(20)보다 높게 설정하여 항상 클릭/포커스 가능하게 함 */
+    position: relative;
+}
+
+.diary-textarea.blank-page {
+    background-image: none !important;
+}
+
+/* Diary Index Tabs Container */
+.diary-index-tabs {
+    position: absolute;
+    top: 50px;
+    bottom: 50px;
+    height: calc(100% - 100px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 10px;
+    z-index: auto;
+    /* 개별 탭의 Z-index가 속지 위아래를 넘나들 수 있도록 auto로 설정 */
+}
+
+/* Left Side Tabs Container */
+.index-left {
+    left: -20px;
+    align-items: flex-end;
+}
+
+/* Right Side Tabs Container */
+.index-right {
+    right: -20px;
+    align-items: flex-start;
+}
+
+.index-tab {
+    width: 65px;
+    /* 종이 밑으로 깊숙하게 겹치도록 너비를 넓게 설정 */
+    height: calc(100% / 8);
+    min-height: 70px;
+    background: #fdfaf0 !important;
+    /* 모든 탭을 속지색과 통일 */
+    color: #5d4a3e !important;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 1px;
+    z-index: 20;
+    /* 기본적으로 비활성 탭은 속지(z-index: 30) 아래로 들어감 */
+    position: relative;
+    text-transform: uppercase;
+}
+
+/* 탭의 종이 텍스처 (속지와 동일한 투명도 0.4) */
+.index-tab::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+    opacity: 0.4;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 1;
+    /* 텍스트 아래 */
+}
+
+/* 탭 내부 텍스트를 최상위로 올리기 위해 flex 안의 컨텐츠가 ::after 보다 위에 와야 하지만 flex 텍스트는 z-index가 먹히지 않으므로 span 등 없이 텍스트가 있을 때는 덮일 수 있습니다. opacity 0.4라 상관없음 */
+
+/* Left Tabs Specifics */
+.index-left .index-tab {
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+    box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.6), inset 1px 1px 1px rgba(255, 255, 255, 0.7);
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    padding-right: 32px;
+    /* 텍스트가 바깥쪽에만 보이도록 우측 여백을 줘서 밀어냄 */
+    padding-left: 5px;
+}
+
+/* Right Tabs Specifics */
+.index-right .index-tab {
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+    padding-left: 32px;
+    /* 텍스트가 바깥쪽에만 보이도록 좌측 여백을 줘서 밀어냄 */
+    padding-right: 5px;
+}
+
+/* 탭 호버 효과 (마우스 사용 시에만 돌출) */
+@media (hover: hover) {
+    .index-left .index-tab:hover {
+        transform: translateX(-5px);
+    }
+
+    .index-right .index-tab:hover {
+        transform: translateX(5px);
+    }
+}
+
+/* Active Tab State (활성화 시 색상 변환 & 돌출 유지) */
+.index-left .index-tab.active,
+.index-right .index-tab.active {
+    background-color: #fdfaf0 !important;
+    color: #5d4a3e !important;
+    z-index: 40;
+    /* 활성화된 탭만 속지(z-index: 30)의 위로 올라옴 */
+}
+
+.index-left .index-tab.active {
+    box-shadow: none !important;
+    border: none !important;
+    transform: none;
+}
+
+.index-right .index-tab.active {
+    box-shadow: none !important;
+    border: none !important;
+    transform: none;
+}
+
+/* 페이지를 넘겼을 때 인덱스 그림자 및 변형 효과 제거 */
+.diary-book-outer.page-flipped .index-left .index-tab.active,
+.diary-book-outer.page-flipped .index-right .index-tab.active {
+    background-color: #fdfaf0 !important;
+    border: none !important;
+    z-index: 20;
+    box-shadow: none !important;
+}
+
+.diary-book-outer.page-flipped .index-left .index-tab.active {
+    margin-right: 0;
+    border-right: none !important;
+    border-left: none !important;
+    border-bottom: none !important;
+}
+
+.diary-book-outer.page-flipped .index-right .index-tab.active {
+    margin-left: 0;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+}
+
+/* Action Buttons & Modals */
+.modal-actions-top {
+    position: absolute;
+    top: -55px;
+    right: 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-close-modal {
+    background: #1a100a;
+    color: #fdfaf0;
+    border: 2px solid #fdfaf0;
+    width: 46px;
+    height: 46px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4px;
+    transition: all 0.3s;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-close-modal:hover {
+    background: #8b0000;
+    color: #fff;
+    border-color: #8b0000;
+    transform: rotate(90deg);
+}
+
+.btn-save-diary {
+    background: linear-gradient(to bottom, #d4af37, #b8860b);
+    color: #23150d;
+    border: 1px solid #8b5e3c;
+    padding: 0 40px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.btn-save-diary:hover {
+    background: #23150d;
+    color: #fdfaf0;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Diary Calendar View Styles (Left & Right Pages) */
+.diary-calendar-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.diary-cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(139, 94, 60, 0.4);
+    margin-bottom: 15px;
+}
+
+.diary-cal-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #3e2723;
+}
+
+.diary-cal-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #8b5e3c;
+    transition: color 0.2s;
+}
+
+.diary-cal-btn:hover {
+    color: #5d4037;
+}
+
+.diary-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: minmax(70px, auto);
+    gap: 1px;
+    flex: 1;
+    border-top: 1px solid rgba(139, 94, 60, 0.2);
+    border-left: 1px solid rgba(139, 94, 60, 0.2);
+    width: 100%;
+    table-layout: fixed;
+    /* ?됱쓽 ?쇨????좎? */
+}
+
+.diary-cal-day-label {
+    text-align: center;
+    padding: 8px 0;
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: bold;
+    color: #5d4037;
+    background-color: rgba(232, 226, 208, 0.5);
+    /* ????醫낆씠 諛곌꼍 */
+    border-right: 1px solid rgba(139, 94, 60, 0.2);
+    border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+    font-size: 0.9rem;
+}
+
+.diary-cal-cell {
+    background-color: transparent;
+    border-right: 1px solid rgba(139, 94, 60, 0.2);
+    border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+    padding: 0;
+    /* Removed padding to allow events to touch borders */
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1rem;
+    color: #4e342e;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.diary-cal-cell.other-month {
+    color: rgba(78, 52, 46, 0.3);
+}
+
+.diary-cal-cell.today {
+    background-color: rgba(212, 175, 55, 0.1);
+    font-weight: bold;
+    color: #8b0000;
+    /* ?쇱슂?쇱쿂???꾨떂 ?밸퀎????媛뺤“ */
+}
+
+.diary-cal-date-num {
+    text-align: right;
+    margin-bottom: 2px;
+    padding: 5px 6px 0 0;
+    /* Added padding here instead of cell */
+}
+
+/* To-Do Post-it Styles */
+.btn-postit-write {
+    background: transparent;
+    border: 1px solid #8b5e3c;
+    color: #8b5e3c;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-postit-write:hover {
+    background: #8b5e3c;
+    color: #fdfaf0;
+}
+
+.todo-board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-top: 15px;
+    align-content: flex-start;
+    position: relative;
+    /* ?쒕옒洹몃맂 硫붾え??absolute 湲곗???*/
+    min-height: 200px;
+}
+
+/* ?ъ뒪?몄엲 湲곕낯 (?몃? 硫붾え???ㅽ???諛??쒕뜡 ?됱긽 吏?? */
+.postit-note {
+    width: 200px;
+    /* ?쒕옒洹몃? 怨좊젮?섏뿬 ?쎄컙 異뺤냼 */
+    min-height: 200px;
+    background-color: var(--pin-color, #fdf68a);
+    /* JS?먯꽌 ?쒕뜡??吏??媛?ν븯寃?蹂寃?*/
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.03);
+    /* ?쎄컙 留먮┛ 紐⑥꽌由??④낵 */
+    padding: 24px;
+    font-family: 'Nanum Myeongjo', serif;
+    color: #333;
+    position: relative;
+    /* ?쒕옒洹???absolute濡?蹂寃쎈맖 */
+    cursor: grab;
+    /* ?쒕옒洹?媛?ν븿???뚮┝ */
+    transition: box-shadow 0.2s;
+    /* ?쒕옒洹??뚮Ц??transform transition? ?쒓굅 ???먯뿰?ㅻ윭? */
+    user-select: none;
+    /* ?쒕옒洹???湲???좏깮 諛⑹? */
+    -webkit-user-select: none;
+}
+
+.postit-note:active {
+    cursor: grabbing;
+}
+
+.postit-note:hover {
+    z-index: 10;
+    box-shadow: 4px 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.postit-content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    word-break: break-word;
+    /* 湲??⑥뼱 ??以꾨컮轅?*/
+}
+
+/* ?ъ뒪?몄엲 ?섏젙/??젣 踰꾪듉 而⑦뀒?대꼫 (?곗긽?? */
+.postit-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    /* ?됱냼???④? */
+    transition: opacity 0.2s;
+}
+
+/* ?ъ뒪?몄엲??留덉슦???щ━硫?踰꾪듉 ?섑???*/
+.postit-note:hover .postit-actions {
+    opacity: 1;
+}
+
+.btn-postit-action {
+    background: transparent;
+    border: none;
+    color: rgba(51, 51, 51, 0.4);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.btn-postit-action:hover {
+    color: rgba(51, 51, 51, 0.9);
+}
+
+/* ?몃씪???몄쭛 紐⑤뱶??TextArea */
+.postit-edit-textarea {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 1px dashed rgba(51, 51, 51, 0.2);
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #333;
+    display: none;
+}
+
+/* ?묒꽦 紐⑤뱶 (?먮뵒?? ?ъ뒪?몄엲 ?꾩슜 */
+.todo-editor-area {
+    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.postit-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+}
+
+.btn-postit-checklist {
+    background: transparent;
+    border: none;
+    color: rgba(51, 51, 51, 0.4);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0 5px;
+    transition: color 0.2s;
+}
+
+.btn-postit-checklist:hover {
+    color: rgba(51, 51, 51, 0.9);
+}
+
+.postit-edit {
+    width: 90%;
+    transform: none !important;
+    /* ?묒꽦?????묐컮濡??쒖떆 */
+    box-shadow: 4px 8px 15px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.postit-textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+.postit-textarea::placeholder {
+    color: rgba(51, 51, 51, 0.4);
+}
+
+.btn-postit-save {
+    align-self: flex-end;
+    background: transparent;
+    border: 1px solid #8b5e3c;
+    color: #8b5e3c;
+    padding: 6px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.btn-postit-save:hover {
+    background: #8b5e3c;
+    color: #fff;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .diary-book-wrap {
+        flex-direction: column;
+    }
+
+    .diary-page-left,
+    .diary-page-right {
+        padding: 30px 20px;
+    }
+
+    .diary-spine {
+        width: 100%;
+        height: 40px;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), transparent, rgba(0, 0, 0, 0.1));
+    }
+
+    .spiral-rings {
+        flex-direction: row;
+        width: 90%;
+        height: 100%;
+    }
+
+    .ring-pair {
+        width: 12px;
+        height: 45px;
+        background: linear-gradient(to right, #333 0%, #666 50%, #333 100%);
+    }
+}
+
+/* Common UI Elements */
+.btn-add-diary {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--secondary-accent);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+}
+
+.mobile-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.mobile-header h1 {
+    font-size: 1.5rem;
+    font-family: 'Nanum Myeongjo', serif;
+}
+
+/* ------------------------------------- */
+/* Planner View Custom Styles            */
+/* ------------------------------------- */
+
+.planner-layout-left {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #4a3b32;
+    padding-bottom: 20px;
+}
+
+.planner-header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    padding-top: 5px;
+}
+
+.ph-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ph-daily {
+    font-family: 'Nanum Myeongjo', serif;
+}
+
+.ph-day {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    margin: 0 5px;
+}
+
+.ph-month {
+    font-family: 'Outfit', cursive;
+    font-size: 1.8rem;
+    transform: rotate(-5deg);
+    font-weight: 600;
+}
+
+.ph-weekdays {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ph-weekdays span.active {
+    position: relative;
+}
+
+.ph-weekdays span.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 3px;
+    background-color: #a2d2ff;
+    border-radius: 2px;
+}
+
+.planner-schedule-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #c9bcae;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ps-header {
+    display: flex;
+    border-bottom: 2px solid #5d4a3e;
+    padding: 8px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    align-items: center;
+}
+
+.ps-icon {
+    width: 50px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.ps-title {
+    flex: 1;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.ps-grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.ps-grid::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ps-grid::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+.ps-row {
+    display: flex;
+    border-bottom: 1px solid #e3dac9;
+    min-height: 22px;
+    flex: 1;
+    /* Stretch to fill available height */
+}
+
+.ps-row:last-child {
+    border-bottom: none;
+}
+
+.ps-time {
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-right: 1px solid #e3dac9;
+    color: #8b7355;
+    background: rgba(139, 94, 60, 0.03);
+}
+
+.ps-content {
+    flex: 1;
+    position: relative;
+    padding: 0;
+    margin: 2px 5px;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.planner-event-bar {
+    position: absolute;
+    height: 90%;
+    margin-top: 1%;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2d3436;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+    z-index: 5;
+    pointer-events: auto;
+    /* none에서 변경: 클릭 가능 */
+    opacity: 0.9;
+}
+
+.planner-event-bar:hover {
+    filter: brightness(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* ?쎄컙???щ챸?꾨줈 寃뱀묠 ?鍮?*/
+}
+
+.ps-content input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #4a3b32;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+/* Planner Right Page */
+.planner-layout-right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #4a3b32;
+    gap: 10px;
+}
+
+.planner-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.phr-question {
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.phr-greet {
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+.phr-highlight {
+    color: #fcc356;
+    font-family: 'Outfit', cursive;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transform: rotate(-5deg);
+    display: inline-block;
+    margin: 0 2px;
+}
+
+.pr-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #5d4a3e;
+    padding-bottom: 4px;
+}
+
+.planner-row-top,
+.planner-row-mid {
+    display: flex;
+    gap: 20px;
+}
+
+.planner-routine {
+    flex: 1.2;
+}
+
+.pr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pr-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e3dac9;
+    padding-bottom: 5px;
+}
+
+.pr-label {
+    width: 70px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: lowercase;
+}
+
+.pr-input {
+    flex: 1;
+}
+
+.pr-input input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 0.8rem;
+    color: #4a3b32;
+    font-family: inherit;
+}
+
+.pr-icons,
+.pr-drops {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+    cursor: pointer;
+    color: #b7a99a;
+    font-size: 0.95rem;
+}
+
+.pr-icons i:hover,
+.pr-drops i:hover {
+    color: #fcc356;
+}
+
+.pr-icons i.active {
+    color: #fcc356;
+}
+
+.pr-icons i.active-water,
+.pr-icons i.fa-glass-whiskey:hover {
+    color: #a2d2ff !important;
+}
+
+.pr-drops i.active {
+    color: #a2d2ff;
+}
+
+.planner-todo-mini {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner-diet {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner-memo-mini {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner-notes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+}
+
+.pt-list,
+.pd-grid,
+.pm-box,
+.pn-box {
+    flex: 1;
+    display: flex;
+}
+
+.planner-layout-right textarea {
+    width: 100%;
+    resize: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.7rem;
+    color: #4a3b32;
+    padding: 0 5px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 100% 1.7rem;
+    height: auto;
+    min-height: 60px;
+}
+
+/* 플래너 내부 To do 전용 스타일 */
+.planner-todo-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 1.7rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    /* 기존 배경선 대체 */
+}
+
+/* 마지막 줄은 선 생략 안함(일관성) */
+
+.planner-todo-inp {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #4a3b32;
+    padding: 0;
+}
+
+.planner-todo-inp.completed {
+    text-decoration: line-through;
+    color: #b7a99a;
+}
+
+/* ------------------------------------- */
+/* Diary Toolbar & Drawing Styles        */
+/* ------------------------------------- */
+
+.diary-toolbar {
+    display: flex;
+    background: #fdfaf0;
+    border: 2px solid #5d4a3e;
+    border-radius: 50px;
+    padding: 8px 15px;
+    margin-bottom: 10px;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 500;
+    position: relative;
+}
+
+.eraser-settings-menu {
+    position: absolute;
+    bottom: calc(100% + 15px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(253, 250, 240, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 94, 60, 0.4);
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    z-index: 10001;
+    min-width: 140px;
+    animation: menuFadeIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.eraser-type-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    text-align: left;
+}
+
+.eraser-type-btn:hover {
+    background: rgba(139, 94, 60, 0.1);
+}
+
+.eraser-type-btn.active {
+    background: rgba(139, 94, 60, 0.15);
+}
+
+.eraser-type-btn i {
+    font-size: 1.1rem;
+    color: #5d4a3e;
+    opacity: 0.7;
+}
+
+.eraser-type-btn span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #5d4a3e;
+}
+
+.eraser-type-btn.active i,
+.eraser-type-btn.active span {
+    color: #d4af37;
+    opacity: 1;
+}
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+
+.toolbar-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.toolbar-separator {
+    width: 2px;
+    height: 25px;
+    background: #5d4a3e;
+    opacity: 0.3;
+}
+
+.tool-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #5d4a3e;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-btn:hover {
+    background: rgba(93, 74, 62, 0.1);
+}
+
+.tool-btn.active {
+    background: #5d4a3e !important;
+    color: #fdfaf0 !important;
+}
+
+#tool-color {
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #5d4a3e;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: none;
+}
+
+#tool-size {
+    border: 1px solid #5d4a3e;
+    border-radius: 4px;
+    padding: 2px;
+    font-size: 0.75rem;
+    background: transparent;
+    color: #5d4a3e;
+}
+
+.sticker-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    padding: 0;
+    display: flex;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    z-index: 2000;
+    animation: fadeInDown 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-width: 420px;
+    overflow: hidden;
+}
+
+.sticker-side {
+    padding: 18px;
+    flex: 1;
+}
+
+.sticker-side-emoji {
+    background: #fff;
+    border-right: 1px dashed #eee;
+}
+
+.sticker-side-memo {
+    background: #fafafa;
+}
+
+.sticker-side-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.emoji-grid span {
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.emoji-grid span:hover {
+    transform: scale(1.25);
+    background: #f0f0f0;
+}
+
+.memo-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 0;
+}
+
+/* 마스킹 테이프만 보이는 컨테이너 */
+.memo-grid .memo-preview-item {
+    width: 100%;
+    height: 22px;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    cursor: pointer;
+    position: relative;
+    display: block;
+}
+
+/* 마스킹 테이프 띠 스타일 */
+.memo-grid .memo-preview-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background-color: rgba(230, 200, 180, 0.6);
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.35) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.35) 50%, transparent 50%);
+    background-size: 6px 6px;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30" viewBox="0 0 100 30"><path d="M2 3 Q25 0 50 2 T98 3 L100 8 L96 15 L100 22 L97 28 Q75 30 50 28 T2 28 L0 22 L4 15 L0 8 Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30" viewBox="0 0 100 30"><path d="M2 3 Q25 0 50 2 T98 3 L100 8 L96 15 L100 22 L97 28 Q75 30 50 28 T2 28 L0 22 L4 15 L0 8 Z" fill="black"/></svg>');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    transform: rotate(-1deg);
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 1;
+}
+
+.memo-grid .memo-preview-item:hover::before {
+    opacity: 0.85;
+    transform: rotate(-1deg) scaleX(1.03);
+}
+
+/* 타입별 테이프 색상 */
+.memo-grid .memo-preview-item.type-1::before {
+    background-color: rgba(255, 200, 190, 0.65);
+}
+
+.memo-grid .memo-preview-item.type-3::before {
+    background-color: rgba(190, 215, 255, 0.65);
+}
+
+.memo-grid .memo-preview-item.type-4::before {
+    background-color: rgba(200, 230, 200, 0.65);
+}
+
+.memo-grid .memo-preview-item.type-6::before {
+    background-color: rgba(255, 230, 180, 0.65);
+}
+
+.memo-grid .memo-preview-item.type-7::before {
+    background-color: rgba(255, 190, 210, 0.65);
+}
+
+.memo-grid .memo-preview-item.type-9::before {
+    background-color: rgba(210, 240, 220, 0.65);
+}
+
+/* ===== Washi Tape System ===== */
+.washi-tape-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+/* 메뉴 프리뷰용 */
+.washi-tape-item {
+    width: 100%;
+    height: 24px;
+    position: relative;
+    /* ::after를 위한 위치 맥락 */
+    cursor: pointer;
+    border-radius: 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.washi-tape-item:hover {
+    transform: scaleX(1.05) rotate(-0.5deg);
+    filter: brightness(1.1);
+}
+
+.washi-tape-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30" viewBox="0 0 100 30"><path d="M2 3 Q25 0 50 2 T98 3 L100 8 L96 15 L100 22 L97 28 Q75 30 50 28 T2 28 L0 22 L4 15 L0 8 Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30" viewBox="0 0 100 30"><path d="M2 3 Q25 0 50 2 T98 3 L100 8 L96 15 L100 22 L97 28 Q75 30 50 28 T2 28 L0 22 L4 15 L0 8 Z" fill="black"/></svg>');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.4) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.4) 50%, transparent 50%);
+    background-size: 8px 8px;
+}
+
+.washi-tape-item.tape-pink::after {
+    background-color: #f7d7e0;
+}
+
+.washi-tape-item.tape-blue::after {
+    background-color: #c5dff8;
+}
+
+.washi-tape-item.tape-tan::after {
+    background-color: #e8dfc8;
+}
+
+.washi-tape-item.tape-yellow::after {
+    background-color: #fff4a0;
+}
+
+.washi-tape-item.tape-green::after {
+    background-color: #d4edda;
+}
+
+.washi-tape-item.tape-heart::after {
+    background-color: #fce4ec;
+}
+
+/* 페이지에 삽입되는 마스킹 테이프 스티커
+   ⚠️ position은 .inserted-item의 absolute를 유지해야 함 - relative 지정 금지 */
+.inserted-item.washi-tape {
+    width: 120px;
+    height: 32px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+}
+
+.inserted-item.washi-tape::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 0;
+    right: 0;
+    height: 24px;
+    transform: rotate(-1deg);
+    clip-path: polygon(0% 15%, 2% 0%, 4% 15%, 6% 0%, 8% 15%, 10% 0%,
+            90% 0%, 92% 15%, 94% 0%, 96% 15%, 98% 0%, 100% 15%,
+            100% 85%, 98% 100%, 96% 85%, 94% 100%, 92% 85%, 90% 100%,
+            10% 100%, 8% 85%, 6% 100%, 4% 85%, 2% 100%, 0% 85%);
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.45) 50%, transparent 50%);
+    background-size: 8px 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.inserted-item.washi-tape.tape-pink::before {
+    background-color: #f7d7e0;
+}
+
+.inserted-item.washi-tape.tape-blue::before {
+    background-color: #c5dff8;
+}
+
+.inserted-item.washi-tape.tape-tan::before {
+    background-color: #e8dfc8;
+}
+
+.inserted-item.washi-tape.tape-yellow::before {
+    background-color: #fff4a0;
+}
+
+.inserted-item.washi-tape.tape-green::before {
+    background-color: #d4edda;
+}
+
+.inserted-item.washi-tape.tape-heart::before {
+    background-color: #fce4ec;
+}
+
+.inserted-item.washi-tape::after {
+    content: none;
+}
+
+
+
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.sticker-menu.hidden {
+    display: none;
+}
+
+.sticker-menu span {
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.sticker-menu span:hover {
+    transform: scale(1.3);
+}
+
+/* Writing Area Canvas Overlay */
+.left-writing-placeholder,
+.writing-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.drawing-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+    touch-action: none;
+}
+
+.drawing-mode .drawing-canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+    touch-action: none;
+    z-index: 100;
+    /* 드로잉 모드일 때만 텍스트 영역보다 위로 올라옴 */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.drawing-mode .multimedia-layer {
+    z-index: 150; /* Ensure multimedia items are even above the active drawing canvas for control */
+}
+
+.drawing-mode {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+/* Prevent scrolling intervention on book wrap when drawing */
+.drawing-mode .diary-book-wrap {
+    touch-action: none !important;
+}
+
+.multimedia-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 120; /* Higher than drawing-canvas (20) */
+    pointer-events: none;
+}
+
+.inserted-item {
+    position: absolute;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    touch-action: none;
+    z-index: 16;
+}
+
+.inserted-item.sticker {
+    font-size: 3.5rem;
+    /* ?ㅽ떚而ㅻ뒗 異⑸텇???ш쾶 蹂댁씠?꾨줉 */
+    line-height: 1.2;
+    transition: transform 0.1s;
+}
+
+.inserted-item.sticker:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.inserted-item img, 
+.inserted-item embed {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: block;
+}
+
+.inserted-item.pdf {
+    background: #f1f2f6;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Resize Handle */
+.item-resize-handle {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 24px;   /* Increased for touch */
+    height: 24px;  /* Increased for touch */
+    background: #d4af37;
+    border: 3px solid white;
+    border-radius: 50%;
+    cursor: nwse-resize;
+    opacity: 0.8 !important; /* Make it more visible */
+    transition: transform 0.2s;
+    z-index: 1000;
+    pointer-events: auto !important;
+    user-select: none;
+    touch-action: none;
+}
+
+.inserted-item:hover .item-resize-handle {
+    opacity: 1 !important;
+}
+
+.item-resize-handle:hover {
+    transform: scale(1.2);
+}
+
+body.resizing-active {
+    user-select: none !important;
+    cursor: nwse-resize !important;
+}
+
+/* Item Delete Button */
+.item-delete-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 100;
+}
+
+.inserted-item:hover .item-delete-btn {
+    opacity: 1;
+}
+
+.item-delete-btn:hover {
+    background: #ff6b81;
+    transform: scale(1.1);
+}
+
+.inserted-item.sticker {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.inserted-item.grabbing {
+    cursor: grabbing;
+}
+
+.item-delete-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
+    background: #ff4757;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    cursor: pointer;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.inserted-item:hover .item-delete-btn {
+    opacity: 1;
+}
+
+.btn-save-action:hover {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1) !important;
+}
+
+.btn-close-action:hover {
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1) !important;
+}
+
+
+
+/* Page Navigation Arrows */
+.page-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(93, 74, 62, 0.1);
+    border: 1px solid rgba(93, 74, 62, 0.2);
+    color: #5d4a3e;
+    font-size: 1rem;
+    display: none;
+    /* 湲곕낯?곸쑝濡??④? (JS濡??쒖뼱) */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.2s;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+    background: rgba(93, 74, 62, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.page-nav-btn.prev {
+    left: 4px;
+}
+
+.page-nav-btn.next {
+    right: 4px;
+}
+
+.page-nav-btn:disabled {
+    opacity: 0.1;
+    cursor: default;
+}
+
+/* Exercise Tool Accordion UI */
+.exe-tool-container {
+    display: flex;
+    gap: 10px;
+    height: 60px;
+    margin-bottom: 0;
+}
+
+.exe-tool-item {
+    flex: 1;
+    background: #f8f9fa;
+    border: 1px solid #f1f2f6;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.exe-tool-item:hover {
+    background: #f1f2f6;
+}
+
+.exe-tool-container.has-active .exe-tool-item:not(.active) {
+    display: none;
+}
+
+.exe-tool-item.active {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #d4af37;
+    justify-content: flex-start;
+    cursor: default;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+}
+
+.exe-tool-icon {
+    font-size: 1.4rem;
+    color: #b2bec3;
+    min-width: 30px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.exe-tool-item.active .exe-tool-icon {
+    display: none;
+}
+
+.exe-tool-content {
+    display: none;
+    flex: 1;
+    opacity: 0;
+    animation: fadeInRight 0.3s forwards;
+    animation-delay: 0.1s;
+    white-space: nowrap;
+}
+
+.exe-tool-item.active .exe-tool-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.btn-tool-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #b2bec3;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: none;
+    z-index: 10;
+}
+
+.btn-tool-close:hover {
+    color: #e74c3c;
+}
+
+.exe-tool-item.active .btn-tool-close {
+    display: block;
+}
+
+/* Tool Buttons Style Refinements */
+.tm-preset-btn {
+    width: 100%;
+    min-width: 44px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid #dfe6e9;
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: #636e72;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tm-preset-btn:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.tm-ctrl-btn,
+.sw-ctrl-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.tm-ctrl-btn.toggle,
+.sw-ctrl-btn.toggle {
+    background: #e74c3c;
+    color: white;
+    border: none;
+}
+
+.tm-ctrl-btn.toggle:hover,
+.sw-ctrl-btn.toggle:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.2);
+}
+
+.tm-ctrl-btn.reset,
+.sw-ctrl-btn.reset {
+    background: #fff;
+    color: #636e72;
+    border: 1px solid #dfe6e9;
+}
+
+.tm-ctrl-btn.reset:hover,
+.sw-ctrl-btn.reset:hover {
+    border-color: #b2bec3;
+    color: #2d3436;
+    background: #f8f9fa;
+}
+
+/* Template Buttons Hover Effects */
+#btn-add-template:hover {
+    background: #27ae60 !important;
+    color: #fff !important;
+}
+
+#btn-manage-templates:hover {
+    background: #636e72 !important;
+    color: #fff !important;
+    border-color: #636e72 !important;
+}
+
+/* Activity Selection Buttons */
+.act-btn {
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border: 1px solid #dfe6e9;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    color: #636e72;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Activity 踰꾪듉 諛??쒕∼?ㅼ슫 媛쒖꽑 ?ㅽ???*/
+#btn-activity-select:hover {
+    border-color: #d4af37 !important;
+    background: #fffdf5 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.1);
+}
+
+#btn-activity-select:active {
+    transform: translateY(0);
+}
+
+#activity-buttons-area {
+    opacity: 1;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top;
+}
+
+#activity-buttons-area.hidden {
+    display: none;
+    opacity: 0;
+    transform: scaleY(0.95) translateY(-10px);
+}
+
+.activity-buttons::-webkit-scrollbar {
+    display: none;
+}
+
+.activity-buttons {
+    display: flex !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    /* ?먭???媛濡??ㅽ겕濡??덉슜 */
+    cursor: grab;
+    user-select: none;
+    /* ?쒕옒洹?以??띿뒪???좏깮 諛⑹? */
+    -webkit-user-select: none;
+}
+
+.act-btn {
+    width: 54px !important;
+    height: 54px !important;
+    flex: 0 0 54px !important;
+    flex-shrink: 0 !important;
+    border-radius: 14px !important;
+    background: #f8f9fa !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.act-btn:hover {
+    background: #fff !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+    transform: scale(1.1);
+}
+
+.act-btn.active {
+    background: #d4af37 !important;
+    color: #fff !important;
+    box-shadow: 0 8px 15px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Exercise Weekly Volume Chart Styles */
+.volume-chart-section {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.chart-bar {
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.chart-bar:hover {
+    filter: brightness(1.1);
+    transform: scaleX(1.1);
+}
+
+.chart-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(0, 0, 0, 0.1) 100%);
+    border-radius: inherit;
+}
+
+#volume-growth-chart>div:hover>div:first-child {
+    opacity: 1 !important;
+    transform: translateY(-5px);
+    transition: all 0.3s;
+}
+
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 紐⑤컮????뒪蹂대뱶 媛쒖꽑 */
+@media (max-width: 600px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    .stat-card {
+        padding: 15px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        text-align: left !important;
+    }
+
+    .stat-card>div:first-child {
+        margin-bottom: 0 !important;
+        font-size: 0.75rem !important;
+    }
+
+    .stat-card>div:nth-child(2) {
+        font-size: 1.2rem !important;
+    }
+}
+
+/* Open Book Settings Styles */
+#settings-modal {
+    align-items: center;
+    padding: 0;
+    /* Remove top padding to center perfectly */
+}
+
+.settings-book-container {
+    position: relative;
+    max-width: 900px;
+    width: 90%;
+    animation: settingsOpen 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes settingsOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.settings-close-x {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.settings-book {
+    display: flex;
+    background: #548ba1;
+    /* Blue/Teal Frame Color from image */
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+.settings-page {
+    flex: 1;
+    background: #fff;
+    min-height: 500px;
+    padding: 40px;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.02);
+}
+
+.settings-page-left {
+    border-radius: 2px 0 0 2px;
+}
+
+.settings-page-right {
+    border-radius: 0 2px 2px 0;
+}
+
+.settings-book-spine {
+    width: 2px;
+    background: rgba(0, 0, 0, 0.05);
+    box-shadow:
+        0 0 15px rgba(0, 0, 0, 0.1),
+        inset 0 0 5px rgba(0, 0, 0, 0.05);
+    z-index: 5;
+}
+
+.settings-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-header h3 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: #333;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.settings-form .setting-item {
+    margin-bottom: 25px;
+}
+
+.settings-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.settings-form input,
+.settings-form select {
+    width: 100%;
+    padding: 12px 15px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.settings-form input:focus,
+.settings-form select:focus {
+    background: #fff;
+    border-color: #548ba1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(84, 139, 161, 0.1);
+}
+
+.preview-note {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f8fbff;
+    border-radius: 8px;
+    color: #78909c;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    background: #548ba1;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: #3d6a7d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(84, 139, 161, 0.3);
+}
+
+.btn-reset-danger {
+    background: #fff;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-reset-danger:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* ===== Exercise Dashboard ?ㅽ겕濡?===== */
+/* view-exercise ?먯껜瑜?flex column?쇰줈 臾띠뼱 遺紐?height瑜??섏? ?딄쾶 */
+.diary-page-right .view-exercise,
+.diary-page-left .view-exercise {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.exercise-dashboard {
+    overflow-y: auto;
+    flex: 1;
+    /* ?숈? 怨듦컙 梨꾩슦湲?*/
+    min-height: 0;
+    /* flex ?먯떇??遺紐⑤? 珥덇낵?섏? ?딅룄濡?*/
+    padding-right: 4px;
+    box-sizing: border-box;
+}
+
+.exercise-dashboard::-webkit-scrollbar {
+    width: 4px;
+}
+
+.exercise-dashboard::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.exercise-dashboard::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+
+.exercise-dashboard::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+}
+
+/* Real 3D Page Turn Animation */
+.page-turn-layer {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 1000;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+.page-turn-layer.right-side {
+    right: 0;
+    transform-origin: left center;
+}
+
+.page-turn-layer.left-side {
+    left: 0;
+    transform-origin: right center;
+}
+
+.page-turn-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fdfaf0;
+    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+    padding: 25px 40px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.page-turn-face.front {
+    transform: rotateY(0deg);
+}
+
+.page-turn-face.back {
+    transform: rotateY(180deg);
+}
+
+/* =========================================================================
+   WEEKLY PLANNER VIEW
+   ========================================================================= */
+.view-weekly {
+    font-family: 'Outfit', sans-serif;
+    color: #4a4a4a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.weekly-header {
+    display: flex;
+    flex-direction: row;
+    height: 60px;
+    align-items: center;
+}
+
+.weekly-grid {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.weekly-col {
+    flex: 1;
+    min-width: 0;
+    border-right: 1px solid rgba(139, 94, 60, 0.2);
+    border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: visible !important;
+    position: relative;
+    z-index: 1;
+}
+
+.w-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-bottom: 1px dashed rgba(139, 94, 60, 0.2);
+    flex-shrink: 0;
+    height: 38px;
+    box-sizing: border-box;
+}
+
+.w-date {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.w-icon {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    display: none;
+}
+
+.w-day {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #8b7355;
+}
+
+.w-tasks {
+    flex: 0 0 auto;
+    min-height: 95px;
+    padding: 7px 8px;
+    border-bottom: 1px dashed rgba(139, 94, 60, 0.2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5d4a3e;
+    overflow: hidden;
+}
+
+.w-task {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.w-chk {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #c4b5a3;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+}
+
+.w-chk:checked {
+    background-color: #8b7355;
+    border-color: #8b7355;
+}
+
+.w-events-area {
+    flex: 1;
+    padding: 6px 0 !important;
+    margin: 0 !important;
+    border-bottom: 1px dashed rgba(139, 94, 60, 0.2);
+    background-image: repeating-linear-gradient(transparent, transparent 1.5rem, rgba(0, 0, 0, 0.03) 1.5rem, rgba(0, 0, 0, 0.03) 1.55rem);
+    overflow: visible !important;
+    display: flex;
+    flex-direction: column;
+}
+
+#weekly-left-view .w-event,
+#weekly-right-view .w-event,
+.w-event {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    padding: 4px 8px !important;
+    margin-top: 0 !important;
+    margin-bottom: 4px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 0 !important;
+    /* Square corners to fit grid exactly */
+    line-height: 1.2 !important;
+    color: #5d4a3e !important;
+    width: 100% !important;
+    /* Fill the width of the grid cell */
+    box-sizing: border-box !important;
+    display: block !important;
+    position: relative !important;
+    z-index: 5 !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.w-ev-blue {
+    background-color: #a3c4dc;
+}
+
+.w-ev-pink {
+    background-color: #eabfcb;
+}
+
+.w-ev-green {
+    background-color: #9cbdae;
+}
+
+.w-ev-gray {
+    background-color: transparent;
+    color: #8b7355;
+    font-weight: 600;
+}
+
+.w-ev-dark {
+    background-color: #96afaa;
+}
+
+.w-meals {
+    flex: 0 0 auto;
+    min-height: 55px;
+    padding: 6px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5d4a3e;
+    overflow: hidden;
+}
+
+/* Bottom Sections */
+.w-sec-title {
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #8b7355;
+    margin-bottom: 10px;
+}
+
+.w-list-item {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(139, 94, 60, 0.1);
+    padding-bottom: 4px;
+}
+
+.w-habit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(139, 94, 60, 0.1);
+    padding-bottom: 4px;
+}
+
+.w-habit-icon {
+    width: 20px;
+    opacity: 0.6;
+}
+
+.w-habit-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    min-height: 1.5rem;
+    min-width: 60px;
+    /* Reduced to give more space for dots */
+    display: inline-block;
+    cursor: text;
+    padding: 2px 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.w-habit-name:empty::before {
+    content: "입력...";
+    color: rgba(93, 74, 62, 0.3);
+    font-weight: 400;
+    pointer-events: none;
+    display: inline-block;
+}
+
+.w-habit-name:focus {
+    background-color: rgba(139, 94, 60, 0.05);
+    outline: none;
+    border-radius: 4px;
+}
+
+.w-dots {
+    color: #8b7355;
+    /* Darkened from #d1c4b7 for better visibility */
+    font-size: 0.65rem;
+    /* Slightly smaller dots */
+    margin-left: 0px;
+    cursor: pointer;
+    user-select: none;
+    padding: 1px;
+    transition: transform 0.1s;
+}
+
+.w-dots:hover {
+    transform: scale(1.2);
+    color: #5d4a3e;
+}
+
+.w-dots.i-active {
+    color: #8b5e3c;
+}
+
+/* Hide scrollbars for weekly sections */
+.weekly-col>div,
+.weekly-grid,
+.view-weekly {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.weekly-col>div::-webkit-scrollbar,
+.weekly-grid::-webkit-scrollbar,
+.view-weekly::-webkit-scrollbar {
+    display: none;
+}
+
+[contenteditable='true']:hover {
+    background-color: rgba(139, 94, 60, 0.05);
+    border-radius: 2px;
+}
+
+[contenteditable='true']:focus {
+    background-color: rgba(139, 94, 60, 0.1);
+    outline: none;
+    border-radius: 2px;
+}
+
+.w-dots {
+    cursor: pointer;
+    user-select: none;
+}
+
+.w-notes-lines[contenteditable='true'] {
+    min-height: 40px;
+    display: block;
+}
+
+/* Floating Text Toolbar */
+.floating-text-toolbar {
+    position: fixed;
+    display: flex;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(139, 94, 60, 0.2);
+    border-radius: 12px;
+    padding: 6px 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    z-index: 10001;
+    transition: opacity 0.3s, transform 0.2s, background 0.3s;
+    pointer-events: auto;
+    user-select: none;
+    opacity: 0.8;
+}
+
+.floating-text-toolbar:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 1);
+}
+
+.floating-text-toolbar.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+}
+
+.t-tool-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #5d4a3e;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.t-tool-btn:hover {
+    background: rgba(139, 94, 60, 0.1);
+}
+
+.t-tool-btn.active {
+    background: #8b7355;
+    color: #fff;
+}
+
+.t-tool-separator {
+    width: 1px;
+    height: 20px;
+    background: rgba(139, 94, 60, 0.15);
+    margin: auto 4px;
+}
+
+.t-color-input {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    margin: auto 0;
+}
+
+.t-color-input::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.t-color-input::-webkit-color-swatch {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+/* Sticky Notes Types & Selector Menu */
+/* Sticky Notes Types & Selector Menu */
+.sticky-note-item {
+    position: absolute;
+    z-index: 1600;
+    pointer-events: all;
+    cursor: grab;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Nanum Pen Script', cursive;
+    user-select: none;
+    transition: box-shadow 0.15s, transform 0.2s;
+    box-sizing: border-box;
+    padding: 35px 20px 20px 20px;
+}
+
+.sticky-note-item:active {
+    cursor: grabbing;
+}
+
+/* 1. White Circle with subtle premium fold */
+/* 1. White Circle with subtle premium fold */
+/* 1. White Circle with subtle premium fold */
+.memo-type-1 {
+    overflow: visible !important;
+}
+
+.memo-type-1 .sticky-paper {
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* 2. Cream Peach Heart */
+.memo-type-2 .sticky-paper {
+    background-color: #f7eed7;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
+}
+
+
+
+
+
+/* 3. White Circle with Blue Grid */
+.memo-type-3 .sticky-paper {
+    border-radius: 50%;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(rgba(180, 200, 230, 0.4) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 200, 230, 0.4) 1px, transparent 1px);
+    background-size: 15px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+
+/* 4. Rounded Square with Blue Grid (Less rounded) */
+.memo-type-4 .sticky-paper {
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(rgba(180, 200, 230, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 200, 230, 0.2) 1px, transparent 1px);
+    background-size: 12px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+
+
+/* 5. Cream Rounded 8-Lobe Star (High Accuracy) */
+.memo-type-5 .sticky-paper {
+    background-color: #f7eed7;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 Q62 0 68 12 T85 15 T100 35 T92 55 T90 75 T72 90 T50 100 T28 90 T10 75 T8 55 T0 35 T15 15 T32 12 T50 0 Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 Q62 0 68 12 T85 15 T100 35 T92 55 T90 75 T72 90 T50 100 T28 90 T10 75 T8 55 T0 35 T15 15 T32 12 T50 0 Z" fill="black"/></svg>');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    background-image: radial-gradient(#dcd0b8 1.5px, transparent 1.5px);
+    background-size: 14px 14px;
+    filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.06));
+}
+
+
+
+
+
+
+
+/* 6. Vertical Torn Paper - Slanted Tape */
+.memo-type-6 .sticky-paper {
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    background-image: none;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150" viewBox="0 0 100 150"><path d="M0 10Q5 5 10 10Q15 15 20 10Q25 5 30 10Q35 15 40 10Q45 5 50 10Q55 15 60 10Q65 5 70 10Q75 15 80 10Q85 5 90 10Q95 15 100 10V150H0Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150" viewBox="0 0 100 150"><path d="M0 10Q5 5 10 10Q15 15 20 10Q25 5 30 10Q35 15 40 10Q45 5 50 10Q55 15 60 10Q65 5 70 10Q75 15 80 10Q85 5 90 10Q95 15 100 10V150H0Z" fill="black"/></svg>');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+
+
+/* 7. Binder Paper - Horizontal Pinkish Grid */
+.memo-type-7 .sticky-paper {
+    background-color: #fdfaf8;
+    background-image:
+        linear-gradient(rgba(240, 180, 180, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 180, 180, 0.3) 1px, transparent 1px);
+    background-size: 18px 18px;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+.memo-type-7 .sticky-paper::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    bottom: 5px;
+    width: 10px;
+    background-image: radial-gradient(circle, #e0e0e0 40%, transparent 45%);
+    background-size: 10px 20px;
+}
+
+
+
+/* 8. Taupe Organic Blob - Truly Irregular */
+.memo-type-8 .sticky-paper {
+    background-color: #cabfad;
+    background-image: repeating-linear-gradient(transparent, transparent 18px, rgba(255, 255, 255, 0.35) 18px, rgba(255, 255, 255, 0.35) 19px);
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30 4C10 8 0 35 5 60C10 85 25 100 55 95C85 90 100 70 95 45C90 20 65 0 30 4Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M30 4C10 8 0 35 5 60C10 85 25 100 55 95C85 90 100 70 95 45C90 20 65 0 30 4Z" fill="black"/></svg>');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+
+
+/* 9. Scalloped Paper - Horizontal Light Blue Lines */
+.memo-type-9 .sticky-paper {
+    background-color: #ffffff;
+    background-image: repeating-linear-gradient(transparent, transparent 22px, #e1f0ff 22px, #e1f0ff 23px);
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0 5Q5 0 10 5Q15 10 20 5Q25 0 30 5Q35 10 40 5Q45 0 50 5Q55 10 60 5Q65 0 70 5Q75 10 80 5Q85 0 90 5Q95 10 100 5V95Q95 100 90 95Q85 90 80 95Q75 100 70 95Q65 90 60 95Q55 100 50 95Q45 90 40 95Q35 100 30 95Q25 90 20 95Q15 100 10 95Q5 90 0 95Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0 5Q5 0 10 5Q15 10 20 5Q25 0 30 5Q35 10 40 5Q45 0 50 5Q55 10 60 5Q65 0 70 5Q75 10 80 5Q85 0 90 5Q95 10 100 5V95Q95 100 90 95Q85 90 80 95Q75 100 70 95Q65 90 60 95Q55 100 50 95Q45 90 40 95Q35 100 30 95Q25 90 20 95Q15 100 10 95Q5 90 0 95Z" fill="black"/></svg>');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Selector Menu - Final Image Match */
+.memo-selector-wrap {
+    position: fixed;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    z-index: 10001;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid #d4af37;
+    /* Consistent gold border from user screenshot */
+}
+
+
+
+
+.memo-selector-wrap.active {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: all;
+}
+
+.memo-preview-item {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid #eee;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.memo-preview-item:hover {
+    transform: translateY(-5px) scale(1.05);
+    border-color: #d4af37;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.memo-preview-item.type-1 {
+    border-radius: 50%;
+}
+
+.memo-preview-item.type-2 {
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.27 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+    -webkit-mask-size: 90%;
+    mask-size: 90%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    background-color: #f7eed7;
+    /* Match actual heart color */
+}
+
+
+
+/* Tape effect for preview items - opaque & visible */
+.memo-preview-item::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 38px;
+    height: 12px;
+    background-color: #f7ede2;
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, .3) 50%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, .3) 50%, transparent 50%);
+    background-size: 6px 6px;
+    z-index: 10;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30" viewBox="0 0 100 30"><path d="M2 3 Q25 0 50 2 T98 3 L100 8 L96 15 L100 22 L97 28 Q75 30 50 28 T2 28 L0 22 L4 15 L0 8 Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30" viewBox="0 0 100 30"><path d="M2 3 Q25 0 50 2 T98 3 L100 8 L96 15 L100 22 L97 28 Q75 30 50 28 T2 28 L0 22 L4 15 L0 8 Z" fill="black"/></svg>');
+}
+
+
+.memo-preview-item.type-1::before,
+.memo-preview-item.type-3::before,
+.memo-preview-item.type-6::before {
+    background: rgba(220, 170, 170, 0.5);
+}
+
+
+
+.memo-preview-item.type-3 {
+    border-radius: 50%;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(rgba(176, 196, 222, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(176, 196, 222, 0.3) 1px, transparent 1px);
+    background-size: 8px 8px;
+    border: 1px solid #f0f0f0;
+}
+
+.memo-preview-item.type-4 {
+    border-radius: 12px;
+    background-color: #ffffff;
+    background-image:
+        linear-gradient(rgba(180, 190, 200, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 190, 200, 0.2) 1px, transparent 1px);
+    background-size: 10px 10px;
+    border: 1px solid #f0f0f0;
+}
+
+.memo-preview-item.type-5 {
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 Q62 0 68 12 T85 15 T100 35 T92 55 T90 75 T72 90 T50 100 T28 90 T10 75 T8 55 T0 35 T15 15 T32 12 T50 0 Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 Q62 0 68 12 T85 15 T100 35 T92 55 T90 75 T72 90 T50 100 T28 90 T10 75 T8 55 T0 35 T15 15 T32 12 T50 0 Z" fill="black"/></svg>');
+    -webkit-mask-size: 90%;
+    mask-size: 90%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    background-color: #f7eed7;
+    background-image: radial-gradient(#dcd0b8 1px, transparent 1px);
+    background-size: 8px 8px;
+    border: none;
+}
+
+
+
+
+.memo-preview-item.type-6 {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 4px;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150" viewBox="0 0 100 150"><path d="M0 10Q5 5 10 10Q15 15 20 10Q25 5 30 10Q35 15 40 10Q45 5 50 10Q55 15 60 10Q65 5 70 10Q75 15 80 10Q85 5 90 10Q95 15 100 10V150H0Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="150" viewBox="0 0 100 150"><path d="M0 10Q5 5 10 10Q15 15 20 10Q25 5 30 10Q35 15 40 10Q45 5 50 10Q55 15 60 10Q65 5 70 10Q75 15 80 10Q85 5 90 10Q95 15 100 10V150H0Z" fill="black"/></svg>');
+}
+
+.memo-preview-item.type-7 {
+    background-color: #fcf6f4;
+    background-image:
+        linear-gradient(rgba(240, 180, 180, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 180, 180, 0.3) 1px, transparent 1px);
+    background-size: 10px 10px;
+    border-radius: 2px;
+}
+
+
+.memo-preview-item.type-8 {
+    background-color: #cabfad;
+    background-image: repeating-linear-gradient(transparent, transparent 10px, rgba(255, 255, 255, 0.2) 10px, rgba(255, 255, 255, 0.2) 11px);
+    border-radius: 35% 65% 60% 40% / 50% 40% 60% 50%;
+    border: none;
+}
+
+
+
+.memo-preview-item.type-9 {
+    background-color: #ffffff;
+    background-image: repeating-linear-gradient(transparent, transparent 10px, #e1f0ff 10px, #e1f0ff 11px);
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M0 5Q5 0 10 5Q15 10 20 5Q25 0 30 5Q35 10 40 5Q45 0 50 5Q55 10 60 5Q65 0 70 5Q75 10 80 5Q85 0 90 5Q95 10 100 5V95Q95 100 90 95Q85 90 80 95Q75 100 70 95Q65 90 60 95Q55 100 50 95Q45 90 40 95Q35 100 30 95Q25 90 20 95Q15 100 10 95Q5 90 0 95Z" fill="black"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M0 5Q5 0 10 5Q15 10 20 5Q25 0 30 5Q35 10 40 5Q45 0 50 5Q55 10 60 5Q65 0 70 5Q75 10 80 5Q85 0 90 5Q95 10 100 5V95Q95 100 90 95Q85 90 80 95Q75 100 70 95Q65 90 60 95Q55 100 50 95Q45 90 40 95Q35 100 30 95Q25 90 20 95Q15 100 10 95Q5 90 0 95Z" fill="black"/></svg>');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    border: none;
+}
+
+/* Adjustments for non-rectangular shapes */
+.memo-grid .memo-preview-item.type-1,
+.memo-grid .memo-preview-item.type-2,
+.memo-grid .memo-preview-item.type-3,
+.memo-grid .memo-preview-item.type-4,
+.memo-grid .memo-preview-item.type-5,
+.memo-grid .memo-preview-item.type-6,
+.memo-grid .memo-preview-item.type-7,
+.memo-grid .memo-preview-item.type-8,
+.memo-grid .memo-preview-item.type-9 {
+    background: transparent !important;
+    background-image: none !important;
+    background-color: transparent !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Adjustments for non-rectangular shapes */
+
+.memo-type-1 .sticky-menu-toggle,
+.memo-type-3 .sticky-menu-toggle {
+    top: 10% !important;
+    right: 12% !important;
+}
+
+.memo-type-1 .sticky-resizer,
+.memo-type-3 .sticky-resizer {
+    bottom: 10% !important;
+    right: 12% !important;
+}
+
+.memo-type-2 .sticky-menu-toggle {
+    top: 22% !important;
+    right: 14% !important;
+}
+
+.memo-type-2 .sticky-resizer {
+    bottom: 18% !important;
+    right: 32% !important;
+    transform: scale(0.85);
+}
+
+.memo-type-5 .sticky-menu-toggle {
+    top: 12% !important;
+    right: 12% !important;
+}
+
+.memo-type-5 .sticky-resizer {
+    bottom: 12% !important;
+    right: 12% !important;
+}
+
+/* Hide resizer handle triangle for shaped memos */
+.memo-type-1 svg,
+.memo-type-2 svg,
+.memo-type-3 svg,
+.memo-type-5 svg,
+.memo-type-8 svg {
+    display: none !important;
+}
+
+.memo-type-1 .sticky-resizer {
+    bottom: 8% !important;
+    right: 15% !important;
+}
+
+/* ------------------------------------- */
+/* Index View (Intro & ToC) Styles       */
+/* ------------------------------------- */
+
+.view-index {
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Left Page Intro Decoration */
+.index-intro-left {
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #5d4a3e;
+}
+
+.index-year {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    letter-spacing: 8px;
+    margin-bottom: 5px;
+    opacity: 0.8;
+}
+
+.index-main-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 2px;
+}
+
+.index-sub-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 12px;
+    margin-top: 5px;
+    opacity: 0.9;
+}
+
+.index-decoration {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 40px 0;
+    width: 100%;
+}
+
+.dec-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(93, 74, 62, 0.4), transparent);
+}
+
+.index-decoration i {
+    font-size: 1.2rem;
+    opacity: 0.6;
+}
+
+.index-motto {
+    font-family: 'Cedarville Cursive', cursive;
+    font-size: 1.3rem;
+    opacity: 0.7;
+    margin-top: 20px;
+}
+
+/* Right Page Table of Contents */
+.index-intro-right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 40px 20px;
+}
+
+.index-section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #8b7355;
+    margin-bottom: 40px;
+    border-bottom: 2px solid rgba(139, 115, 85, 0.1);
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.index-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.index-list li {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px dashed rgba(93, 74, 62, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+@media (hover: hover) {
+    .index-list li:hover {
+        padding-left: 10px;
+        background-color: rgba(212, 175, 55, 0.05);
+    }
+}
+
+.idx-num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #b7a99a;
+    width: 40px;
+}
+
+.idx-label {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #4a3b32;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.idx-label i {
+    font-size: 0.9rem;
+    width: 20px;
+    text-align: center;
+    color: #8b7355;
+}
+
+.index-owner-section {
+    margin-top: auto;
+    border-top: 1px solid rgba(93, 74, 62, 0.2);
+    padding-top: 20px;
+    text-align: center;
+}
+
+.owner-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #b7a99a;
+    margin-bottom: 8px;
+}
+
+.owner-name {
+    font-family: 'Nanum Pen Script', cursive;
+    font-size: 1.8rem;
+    color: #5d4a3e;
+}
+
+/* Hide scrollbar for exercise editor */
+#exercise-editor-window {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+#exercise-editor-window::-webkit-scrollbar {
+    display: none;
+}
+
+/* iPad Pro 11-inch & Tablet Optimization */
+@media screen and (max-width: 1194px) {
+    .diary-open-container {
+        width: 100%;
+        height: 98vh;
+        padding: 0 15px;
+        max-width: 100%;
+    }
+
+    .diary-book-outer {
+        height: 96vh;
+        border-radius: 12px;
+        padding: 8px;
+    }
+}
+
+/* Tablet Specific Layout Refinement */
+body.is-tablet .diary-open-container {
+    padding: 0 10px !important;
+    height: 90vh !important;
+}
+
+body.is-tablet .diary-book-outer {
+    max-width: 98vw !important;
+    height: 90vh !important;
+    /* 전체적으로 살짝 높임 */
+}
+
+/* 태블릿 풀스크린 모드 시 세로 길이 더 확장 */
+body.is-tablet.fullscreen-mode .diary-open-container {
+    height: 100vh !important;
+}
+
+body.is-tablet.fullscreen-mode .diary-book-outer {
+    height: 98vh !important;
+    margin-top: 5px !important;
+}
+
+body.is-tablet .diary-book-wrap {
+    flex-direction: row !important;
+}
+
+body.is-tablet .page-nav-btn.prev {
+    left: 15px !important;
+    /* 태블릿에서 너무 안쪽으로 들어와 입력을 방해하는 경우 방지 */
+}
+
+body.is-tablet .page-nav-btn.next {
+    right: 15px !important;
+}
+
+/* Tablet Planner Optimization */
+body.is-tablet .planner-schedule-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+body.is-tablet .ps-grid {
+    overflow: hidden !important;
+}
+
+body.is-tablet .ps-row {
+    min-height: 1.8rem;
+    flex: 1;
+    /* Stretch to fill the page height */
+}
+
+body.is-tablet .ps-time {
+    font-size: 0.85rem;
+    width: 45px;
+}
+
+body.is-tablet .ps-header {
+    padding: 12px 0;
+}
+
+body.is-tablet .ps-title {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* Custom Animations */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Mobile Book Opening Animation */
+.book-item.opening {
+    animation: mBookOpenAnim 0.4s forwards ease-in-out;
+    z-index: 9999 !important;
+    position: relative;
+    transform-origin: bottom center;
+}
+
+@keyframes mBookOpenAnim {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Mobile Settings Modal - Match Diary Layout */
+@media (max-width: 768px) {
+    #settings-modal {
+        padding: 0 !important;
+        align-items: center !important;
+    }
+
+    .settings-book-container {
+        width: 100% !important;
+        height: 95vh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 10px;
+    }
+
+    .settings-book {
+        flex-direction: column;
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 90vh;
+        padding: 15px !important;
+        overflow-y: auto;
+        border-radius: 12px !important;
+    }
+
+    .settings-page {
+        min-height: auto !important;
+        padding: 20px !important;
+        margin-bottom: 0;
+        border-radius: 8px !important;
+    }
+
+    .settings-page-left {
+        border-radius: 8px 8px 0 0 !important;
+        border-bottom: 1px dashed #eee;
+    }
+
+    .settings-page-right {
+        border-radius: 0 0 8px 8px !important;
+    }
+
+    /* 카테고리 목록이 길어질 때 내부 스크롤 대신 전체 페이지가 스크롤되도록 수정 */
+    #settings-category-list {
+        max-height: none !important;
+        overflow-y: visible !important;
+    }
+
+    .settings-book-spine {
+        display: none;
+    }
+
+    .settings-close-x {
+        top: 10px !important;
+        right: 20px !important;
+        position: absolute !important;
+        z-index: 100;
+        color: #fff !important;
+        background: rgba(0, 0, 0, 0.2);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem !important;
+    }
+}
+
+/* Safety rule: Hide toolbar when modal is closed */
+.modal.hidden .diary-toolbar {
+    display: none !important;
+}
+
+/* Exercise Chart Responsive Height */
+#activity-track-chart {
+    height: 150px;
+}
+
+@media (max-width: 768px) {
+    #activity-track-chart {
+        height: 220px;
+    }
+
+    /* Hide all scrollbars in mobile environment */
+    * {
+        scrollbar-width: none !important;
+        /* Firefox */
+        -ms-overflow-style: none !important;
+        /* IE/Edge */
+    }
+
+    *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        background: transparent !important;
+    }
+}
+
+/* Conditional Rendering for Diary/Notes pages */
+
+/* Default state (index 0, no .notes-mode) */
+.diary-page-left .page-header {
+    display: flex;
+}
+
+.diary-page-left .title-section {
+    display: block;
+}
+
+.diary-page-left .header-separator,
+.diary-page-right .header-separator {
+    display: block;
+}
+
+.view-exercise #exercise-cal-left,
+.view-finance #finance-cal-left {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.view-exercise .exercise-dashboard,
+.view-finance .finance-dashboard {
+    display: block;
+}
+
+.view-exercise .exercise-notes-left,
+.view-finance .finance-notes-left,
+.view-exercise .exercise-notes-right,
+.view-finance .finance-notes-right {
+    display: none;
+}
+
+/* Notes mode state (index > 0) */
+.diary-page-left.notes-mode .page-header,
+.diary-page-left.notes-mode .title-section,
+.diary-page-left.notes-mode .header-separator,
+.diary-page-right.notes-mode .header-separator {
+    display: none;
+}
+
+.notes-mode .view-exercise #exercise-cal-left,
+.notes-mode .view-finance #finance-cal-left,
+.notes-mode .view-exercise .exercise-dashboard,
+.notes-mode .view-finance .finance-dashboard {
+    display: none;
+}
+
+.notes-mode .view-exercise .exercise-notes-left,
+.notes-mode .view-finance .finance-notes-left,
+.notes-mode .view-exercise .exercise-notes-right,
+.notes-mode .view-finance .finance-notes-right {
+    display: block;
+}
+
+/* Super Set Visuals (Desktop & Global) */
+.superset-label {
+    position: absolute !important;
+    top: -18px !important;
+    left: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 100 !important;
+}
+
+.superset-link-line {
+    position: absolute !important;
+    top: -11px !important;
+    left: 0 !important;
+    width: 4px !important;
+    height: 12px !important;
+    background: #f1c40f !important;
+    z-index: 1 !important;
+}
+
+.exercise-header-top {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: visible !important;
+}

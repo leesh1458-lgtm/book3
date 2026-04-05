@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <title>My Study Diary</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Outfit:wght@300;400;600&family=Cedarville+Cursive&display=swap"
+        rel="stylesheet">
+
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0d1a26">
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="stylesheet" href="css/books.css">
+
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/dashboard-premium.css">
+    <link rel="stylesheet" href="css/galaxy-mobile.css">
+
+    <style>
+        /* 모바일 화면에서 운동 입력창 스크롤 및 겹침 방지 */
+        @media screen and (max-width: 768px) {
+            body.is-mobile #exercise-editor-window:not(.hidden) {
+                position: fixed !important;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: 100vw !important;
+                max-height: 100vh !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                border-radius: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow: hidden !important;
+                padding: 0 !important;
+                z-index: 10001 !important;
+                background: #fff !important;
+                border: none !important;
+            }
+
+            body.is-mobile #exercise-editor-window header {
+                padding: 15px 12px !important;
+                margin-bottom: 0 !important;
+                background: #fff;
+                z-index: 10;
+                border-bottom: 1px solid #f1f2f6;
+            }
+
+            body.is-mobile #exercise-main-content {
+                flex: 1;
+                overflow-y: auto !important;
+                padding: 15px 12px 120px 12px !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            body.is-mobile .exe-footer-actions {
+                background: #fff;
+                padding: 15px 12px !important;
+                border-top: 1px solid #f1f2f6;
+                z-index: 20;
+                margin-top: 0 !important;
+            }
+
+            /* 전체 레이아웃 좌우 여백 축소 (합계 20px) */
+            body.is-mobile .view-content {
+                padding: 15px 20px !important;
+            }
+
+            body.is-mobile .exercise-dashboard {
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+
+
+<body spellcheck="false">
+
+    <div id="app-container" class="app-container">
+
+        <!-- iPad Study View -->
+
+        <div id="ipad-study-view" class="view-container ipad-only">
+
+            <!-- 집중 모드 버튼 -->
+            <button id="btn-focus-mode" class="focus-mode-btn" title="집중 모드" onclick="
+                const isFocus = document.body.classList.toggle('focus-mode');
+                const i = this.querySelector('i');
+                i.className = isFocus ? 'fas fa-compress' : 'fas fa-expand';
+                const desk = document.querySelector('.desk-area');
+                if (desk) {
+                    if (isFocus) {
+                        desk.style.left = '50%';
+                        desk.style.right = 'auto';
+                        desk.style.top = 'auto';
+                        desk.style.bottom = '20vh';
+                        desk.style.width = '480px';
+                        desk.style.height = '30vh';
+                        desk.style.transform = 'translateX(-50%) rotateY(0deg)';
+                        desk.style.scale = '1.6';
+                        desk.style.zIndex = '999';
+                        desk.style.transition = 'all 0.6s ease';
+                    } else {
+                        desk.style.left = '';
+                        desk.style.right = '';
+                        desk.style.top = '';
+                        desk.style.bottom = '';
+                        desk.style.width = '';
+                        desk.style.height = '';
+                        desk.style.transform = '';
+                        desk.style.scale = '';
+                        desk.style.zIndex = '';
+                        desk.style.transition = '';
+                    }
+                }
+            ">
+                <i class="fas fa-expand"></i>
+            </button>
+
+            <div class="study-room-slider" id="room-slider">
+
+                <!-- Room 1: Bookshelf Room -->
+
+                <div class="study-room" id="room-1">
+
+                    <div class="wallpaper"></div>
+
+                    <div class="floor"></div>
+
+
+
+                    <!-- Bookshelf System -->
+
+                    <div class="bookshelf-large">
+
+                        <div class="bookshelf-classic">
+
+                            <div class="bookshelf-header"></div>
+
+                            <div class="shelf-row">
+                                <div class="shelf-compartment c1" id="shelf-1-1"></div>
+                                <div class="shelf-compartment c2 has-decor" id="shelf-1-2">
+                                    <div class="decor-clock">
+                                        <div class="clock-face">
+                                            <div class="clock-hand hand-hour"></div>
+                                            <div class="clock-hand hand-minute"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="shelf-compartment c3" id="shelf-1-3"></div>
+                                <div class="shelf-pillar p2"></div>
+                                <div class="shelf-pillar p3"></div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="shelf-compartment c1" id="shelf-2-1"></div>
+                                <div class="shelf-compartment c2" id="shelf-2-2"></div>
+                                <div class="shelf-compartment c3" id="shelf-2-3"></div>
+                                <div class="shelf-pillar p2"></div>
+                                <div class="shelf-pillar p3"></div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="shelf-compartment c1" id="shelf-3-1"></div>
+                                <div class="shelf-compartment c2 has-decor" id="shelf-3-2">
+                                    <div class="decor-gears">
+                                        <div class="gear-shaft shaft-l"></div>
+                                        <div class="gear-shaft shaft-s"></div>
+                                        <div class="gear gear-large"><i class="fas fa-cog"></i></div>
+                                        <div class="gear gear-small"><i class="fas fa-cog"></i></div>
+                                        <div class="gear-base"></div>
+                                    </div>
+                                </div>
+                                <div class="shelf-compartment c3" id="shelf-3-3"></div>
+                                <div class="shelf-pillar p2"></div>
+                                <div class="shelf-pillar p3"></div>
+                            </div>
+                            <div class="shelf-row">
+                                <div class="shelf-compartment c1" id="shelf-4-1"></div>
+                                <div class="shelf-compartment c2" id="shelf-4-2"></div>
+                                <div class="shelf-compartment c3" id="shelf-4-3"></div>
+                                <div class="shelf-pillar p2"></div>
+                                <div class="shelf-pillar p3"></div>
+                            </div>
+
+                            <div class="bookshelf-footer"></div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="desk-area">
+
+                        <!-- Solid Walnut Wood Desk -->
+
+                        <div class="retro-desk-system">
+
+                            <div class="desk-assembly">
+
+                                <div class="desk-top"></div>
+
+                                <div class="desk-unit">
+
+                                    <div class="drawer"></div>
+
+                                    <div class="drawer"></div>
+
+                                </div>
+
+                                <div class="open-diary" id="desk-diary">
+
+                                    <div class="diary-page left"></div>
+
+                                    <div class="diary-page right"></div>
+
+                                    <div class="diary-cover"></div>
+
+                                </div>
+
+                                <div class="legs-set">
+
+                                    <div class="leg l-fl"></div>
+
+                                    <div class="leg l-fr"></div>
+
+                                    <div class="leg l-bl"></div>
+
+                                    <div class="leg l-br"></div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="floor-shadow"></div>
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div class="mini-calendar" id="desk-calendar"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Mobile Bookshelf View -->
+
+        <div id="mobile-shelf-view" class="view-container mobile-only">
+            <!-- Mobile Room Slider (Horizontal Swipe) -->
+            <div class="mobile-room-slider" id="m-room-slider">
+
+                <!-- Room 1: Bookshelf -->
+                <div class="mobile-room" id="m-room-1">
+                    <header class="mobile-header">
+                        <div class="mobile-header-left">
+                            <button class="btn-back-shelf"><i class="fas fa-chevron-left"></i></button>
+                            <h1>Library</h1>
+                        </div>
+                        <div class="mobile-header-right">
+                            <button class="btn-search-shelf"><i class="fas fa-search"></i></button>
+                            <button class="btn-add-diary"
+                                onclick="if(window.UI){ window.UI.openDiaryModal({title:'', date:window.UI.getFormattedDate(new Date())}); }">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="mobile-bookshelf">
+                        <div class="mobile-bookshelf-top"></div>
+                        <div class="mobile-shelf-shelf">
+                            <div class="shelf-row" id="m-shelf-1"></div>
+                            <div class="mobile-shelf-floor-deco"></div>
+                        </div>
+                        <div class="mobile-shelf-shelf">
+                            <div class="shelf-row" id="m-shelf-2"></div>
+                            <div class="mobile-shelf-floor-deco"></div>
+                        </div>
+                        <div class="mobile-shelf-shelf">
+                            <div class="shelf-row" id="m-shelf-3"></div>
+                            <div class="mobile-shelf-floor-deco"></div>
+                        </div>
+                        <div class="mobile-shelf-shelf">
+                            <div class="shelf-row" id="m-shelf-4"></div>
+                            <div class="mobile-shelf-floor-deco"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 2: Desk & Calendar (Based on image) -->
+                <div class="mobile-room" id="m-room-2">
+                    <div class="m-desk-room-content">
+                        <!-- Hanging Wall Calendar -->
+                        <div class="m-wall-calendar" id="m-wall-calendar">
+                            <div class="m-cal-header">June 2026</div>
+                            <div class="m-cal-grid">
+                                <!-- Calendar grid will be rendered by JS if needed, or static for now -->
+                                <div class="m-cal-day-labels">
+                                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                                </div>
+                                <div class="m-cal-days">
+                                    <!-- Simplified static days for preview -->
+                                    <span class="m-day-empty"></span><span class="m-day-empty"></span>
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                    <span>6</span><span
+                                        class="m-today">7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                                    <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                                    <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                                    <span>27</span><span>28</span><span>29</span><span>30</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side Desk (Bottom) -->
+                        <div class="m-desk-system">
+                            <div class="m-small-diary" id="m-desk-diary">
+                                <div class="diary-page left"></div>
+                                <div class="diary-page right"></div>
+                                <div class="diary-cover"></div>
+                            </div>
+                            <div class="m-desk-top"></div>
+                            <div class="m-desk-drawers">
+                                <div class="m-drawer"></div>
+                                <div class="m-drawer"></div>
+                            </div>
+                            <div class="m-desk-legs">
+                                <div class="m-leg"></div>
+                                <div class="m-leg"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Room Slider Navigation Dots -->
+            <div class="m-slider-dots">
+                <span class="m-dot active" onclick="GalaxyMobile.slideRoom(0)"></span>
+                <span class="m-dot" onclick="GalaxyMobile.slideRoom(1)"></span>
+            </div>
+        </div>
+
+
+
+        <!-- 타이머/스톱워치 플로팅 위젯 -->
+        <div id="timer-float-widget" onclick="if(window.Exercise){Exercise.openFromWidget();}">
+            <div class="fw-row">
+                <span class="fw-icon"><i class="fas fa-stopwatch" id="fw-icon-inner"></i></span>
+                <div>
+                    <span class="fw-time" id="fw-display">00:00:00</span>
+                    <span class="fw-label" id="fw-label">스톱워치</span>
+                </div>
+            </div>
+        </div>
+        <!-- Galaxy Bottom Nav (Visible only on is-mobile) -->
+        <div class="galaxy-bottom-nav">
+            <div class="nav-item active" data-target="shelf" onclick="GalaxyMobile.switchView('shelf')">
+                <i class="fas fa-book-reader"></i>
+                <span data-i18n="nav.shelf">서재</span>
+            </div>
+            <div class="nav-item" data-target="calendar" onclick="GalaxyMobile.switchView('calendar')">
+                <i class="fas fa-book"></i>
+                <span data-i18n="nav.diary">다이어리</span>
+            </div>
+            <div class="nav-item" data-target="settings" onclick="GalaxyMobile.switchView('settings')">
+                <i class="fas fa-cog"></i>
+                <span data-i18n="nav.settings">설정창</span>
+            </div>
+        </div>
+
+
+
+        <!-- Diary Editor Modal (Open Book Style) -->
+
+        <div id="diary-modal" class="modal hidden">
+
+            <div class="diary-open-container">
+
+
+
+
+
+
+
+                <!-- Top Toolbar -->
+
+                <div class="diary-toolbar">
+                    <div class="toolbar-group" style="position: relative;">
+                        <!-- Pen Tool Area -->
+                        <div style="position: relative; display: inline-block;">
+                            <button class="tool-btn" id="tool-pen" data-i18n="tool.pen" data-i18n-attr="title" title="펜"><i
+                                    class="fas fa-pen"></i></button>
+                                    
+                            <!-- Pen Settings Menu (Hidden popover) -->
+                            <div id="pen-settings-menu" class="hidden" style="position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%); background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); border: 1px solid #f1f2f6; z-index: 2000; min-width: 220px; display: flex; flex-direction: column; gap: 20px; text-align: left;">
+                                <!-- Tail -->
+                                <div style="position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 12px; height: 12px; background: #fff; border-top: 1px solid #f1f2f6; border-left: 1px solid #f1f2f6;"></div>
+                                
+                                <div style="display: flex; align-items: center; justify-content: space-between;">
+                                    <span style="font-size: 0.95rem; font-weight: 700; color: #636e72;">색상</span>
+                                    <input type="color" id="tool-color" value="#23150d" data-i18n="tool.color"
+                                        data-i18n-attr="title" title="펜 색상" style="cursor: pointer; border: none; padding: 0; width: 36px; height: 36px; border-radius: 8px; outline: none; background: none;">
+                                </div>
+                                
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                                        <span style="font-size: 0.95rem; font-weight: 700; color: #636e72;">굵기</span>
+                                        <span id="tool-size-value"
+                                            style="font-size: 1rem; color: #d4af37; font-family: 'Outfit', sans-serif; font-weight: 800;">5</span>
+                                    </div>
+                                    <input type="range" id="tool-size" min="1" max="40" value="5" data-i18n="tool.size"
+                                        data-i18n-attr="title" title="펜 굵기"
+                                        style="width: 100%; accent-color: #d4af37;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="position: relative; display: inline-block;">
+                            <button class="tool-btn" id="tool-eraser" data-i18n="tool.eraser" data-i18n-attr="title"
+                                title="지우개"><i class="fas fa-eraser"></i></button>
+                                
+                            <div id="eraser-settings-menu" class="hidden" style="position: absolute; top: calc(100% + 15px); left: 50%; transform: translateX(-50%); background: rgba(255, 255, 255, 0.98); padding: 12px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); border: 1px solid rgba(0,0,0,0.05); z-index: 2000; min-width: 200px; display: flex; flex-direction: row; gap: 10px; text-align: center; backdrop-filter: blur(10px);">
+                                <!-- Tail -->
+                                <div style="position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(45deg); width: 12px; height: 12px; background: #fff; border-top: 1px solid rgba(0,0,0,0.05); border-left: 1px solid rgba(0,0,0,0.05);"></div>
+                                
+                                <button id="eraser-type-whole" class="eraser-type-btn" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border: none; background: transparent; cursor: pointer; border-radius: 14px; transition: all 0.2s;">
+                                    <div style="width: 50px; height: 40px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative;">
+                                        <div style="width: 20px; height: 2px; background: #d1d8e0; transform: rotate(-30deg);"></div>
+                                        <div style="width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid #ff7675; position: absolute; bottom: 8px; left: 15px; background: white;"></div>
+                                    </div>
+                                    <span style="font-size: 0.8rem; font-weight: 700; color: #636e72;">전체</span>
+                                </button>
+
+                                <button id="eraser-type-partial" class="eraser-type-btn active" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; border: none; background: rgba(212, 175, 55, 0.1); cursor: pointer; border-radius: 14px; transition: all 0.2s;">
+                                    <div style="width: 50px; height: 40px; background: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                                        <div style="width: 30px; height: 2px; background: #d1d8e0; border-radius: 1px; transform: rotate(-20deg);"></div>
+                                        <div style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed #b2bec3; position: absolute; top: 12px; left: 18px; background: white;"></div>
+                                    </div>
+                                    <span style="font-size: 0.8rem; font-weight: 700; color: #d4af37;">부분</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="tool-btn" id="tool-lasso" data-i18n="tool.lasso" data-i18n-attr="title" title="올가미">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 20C5 20 2 15 6 10C10 5 18 5 20 10C22 15 18 20 10 20Z" stroke-dasharray="4 2"></path>
+                                <path d="M10 20L15 24"></path>
+                            </svg>
+                        </button>
+                        <button class="tool-btn hidden" id="tool-paste" title="붙여넣기" style="color: #ff9f43;"><i class="fas fa-paste"></i></button>
+                    </div>
+                    <div class="toolbar-separator"></div>
+                    <div class="toolbar-group">
+                        <button class="tool-btn" id="tool-image" data-i18n="tool.multimedia" data-i18n-attr="title"
+                            title="이미지/PDF"><i class="fas fa-file-import"></i></button>
+                        <input type="file" id="image-upload" class="hidden" accept="image/*,application/pdf">
+                        <button class="tool-btn" id="tool-sticker" data-i18n="tool.sticker" data-i18n-attr="title"
+                            title="스티커"><i class="fas fa-sticky-note"></i></button>
+                    </div>
+                    <div class="toolbar-separator"></div>
+                    <div class="toolbar-group">
+                        <button class="tool-btn" id="tool-todo" data-i18n="tool.todo" data-i18n-attr="title"
+                            title="할일 메모" onclick="if(window.UI){ window.UI.toggleTodoPanel(); }">
+                            <i class="fas fa-tasks"></i>
+                        </button>
+                    </div>
+                    <div class="toolbar-separator"></div>
+                    <div class="toolbar-group">
+                        <button class="tool-btn btn-save-action" data-i18n="tool.save" data-i18n-attr="title"
+                            title="저장"><i class="fas fa-save"></i></button>
+                        <button class="tool-btn btn-fullscreen-action" id="btn-fullscreen-toggle"
+                            data-i18n="tool.fullscreen" data-i18n-attr="title" title="전체화면"
+                            onclick="if(window.UI){ window.UI.toggleFullscreen(); }">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button class="tool-btn btn-close-action" data-i18n="tool.close" data-i18n-attr="title"
+                            title="닫기"><i class="fas fa-times-circle"></i></button>
+                    </div>
+                    <!-- Retractable Handle for Mobile -->
+                    <div class="toolbar-handle mobile-only">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="sticker-menu hidden" id="sticker-menu">
+                        <div class="sticker-side sticker-side-emoji">
+                            <div class="sticker-side-title" data-i18n="tool.emoji_title">Emojis</div>
+                            <div class="emoji-grid">
+                                <span>⭐</span><span>❤️</span><span>😊</span><span>💡</span>
+                                <span>🔥</span><span>💧</span><span>☁️</span><span>☀️</span>
+                                <span>🌸</span><span>🍀</span><span>🐱</span><span>🐶</span>
+                                <span>🎈</span><span>🎉</span><span>🎁</span><span>📅</span>
+                                <span>📝</span><span>📌</span><span>📍</span><span>✂️</span>
+                                <span>🔍</span><span>🎵</span><span>☕</span><span>🍔</span>
+                            </div>
+                        </div>
+                        <div class="sticker-side sticker-side-memo">
+                            <div class="sticker-side-title" style="visibility: hidden; height: 0; margin: 0;">Tape</div>
+                            <div class="washi-tape-list">
+                                <div class="washi-tape-item tape-pink"
+                                    onclick="Sticker.addTape('tape-pink'); document.getElementById('sticker-menu').classList.add('hidden');"
+                                    data-i18n-attr="title" title="분홍 테이프"></div>
+                                <div class="washi-tape-item tape-blue"
+                                    onclick="Sticker.addTape('tape-blue'); document.getElementById('sticker-menu').classList.add('hidden');"
+                                    data-i18n-attr="title" title="파랑 테이프"></div>
+                                <div class="washi-tape-item tape-tan"
+                                    onclick="Sticker.addTape('tape-tan'); document.getElementById('sticker-menu').classList.add('hidden');"
+                                    data-i18n-attr="title" title="갈색 테이프"></div>
+                                <div class="washi-tape-item tape-yellow"
+                                    onclick="Sticker.addTape('tape-yellow'); document.getElementById('sticker-menu').classList.add('hidden');"
+                                    data-i18n-attr="title" title="노랑 테이프"></div>
+                                <div class="washi-tape-item tape-heart"
+                                    onclick="Sticker.addTape('tape-heart'); document.getElementById('sticker-menu').classList.add('hidden');"
+                                    data-i18n-attr="title" title="하트 테이프"></div>
+                                <div class="washi-tape-item tape-green"
+                                    onclick="Sticker.addTape('tape-green'); document.getElementById('sticker-menu').classList.add('hidden');"
+                                    data-i18n-attr="title" title="초록 테이프"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Event Quick Editor -->
+
+                <div class="event-quick-editor hidden" id="event-editor-window">
+
+                    <div class="eq-header">
+
+                        <span id="eq-modal-title">일정 및 루틴</span>
+
+                        <button class="btn-eq-close">&times;</button>
+
+                    </div>
+
+                    <div class="eq-body">
+
+                        <div class="eq-row">
+
+                            <div class="eq-field">
+
+                                <label for="eq-start-date">시작 날짜</label>
+
+                                <input type="date" id="eq-start-date">
+
+                            </div>
+
+                            <div class="eq-field">
+
+                                <label for="eq-end-date">종료 날짜</label>
+
+                                <input type="date" id="eq-end-date">
+
+                            </div>
+
+                        </div>
+
+                        <div class="eq-row">
+
+                            <div class="eq-field">
+
+                                <label for="eq-start-time">시작 시간</label>
+
+                                <input type="time" id="eq-start-time" value="09:00">
+
+                            </div>
+
+                            <div class="eq-field">
+
+                                <label for="eq-end-time">종료 시간</label>
+
+                                <input type="time" id="eq-end-time" value="10:00">
+
+                            </div>
+
+                        </div>
+
+                        <div class="eq-field">
+
+                            <label for="eq-type">일정 종류</label>
+
+                            <select id="eq-type">
+                                <option value="type-study">공부</option>
+                                <option value="type-routine">루틴</option>
+                                <option value="type-appointment">약속</option>
+                                <option value="type-etc">기타</option>
+                            </select>
+
+                        </div>
+
+                        <div class="eq-field">
+
+                            <label for="eq-title">일정 제목</label>
+
+                            <input type="text" id="eq-title" placeholder="">
+
+                        </div>
+
+                        <input type="hidden" id="eq-id">
+
+                        <button class="btn-eq-save">일정 저장</button>
+                        <button class="btn-eq-delete hidden">일정 삭제</button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Exercise Quick Editor -->
+
+                <div id="exercise-editor-window" class="event-quick-editor hidden"
+                    style="width: 500px; max-width: 95vw; border-radius: 25px; overflow-y: auto; max-height: 90vh; box-shadow: 0 25px 70px rgba(0,0,0,0.15); border: 2px solid #d4af37; background: #fff; padding: 20px; font-family: 'Outfit', sans-serif; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+
+                    <header
+                        style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; border-bottom: 1px solid #f1f2f6; padding-bottom: 10px;">
+
+                        <div style="display: flex; align-items: baseline; gap: 10px;">
+
+                            <span style="font-size: 1.4rem; font-weight: 800; color: #d4af37;">빠른 운동 기록</span>
+
+                            <span id="exe-date-display"
+                                style="font-size: 0.95rem; color: #b2bec3; font-weight: 600;">2026.
+                                02. 28</span>
+
+                        </div>
+
+                        <button class="btn-exe-close"
+                            style="background: none; border: none; font-size: 1.2rem; cursor: pointer; color: #ccc;"><i
+                                class="fas fa-times"></i></button>
+
+                    </header>
+
+                    <input type="hidden" id="exe-date">
+
+                    <div id="exercise-main-content" style="flex: 1; overflow-y: auto; padding: 0 5px;">
+
+                        <!-- 1. Title Section -->
+
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="exe-title"
+                                style="display: block; font-size: 0.8rem; font-weight: 700; color: #636e72; margin-bottom: 8px;">운동
+                                제목</label>
+
+                            <input type="text" id="exe-title" placeholder="운동 제목 입력" style="width: 100%; height: 50px;
+                                background: #fff; border: 1px solid #f1f2f6; border-radius: 16px; padding: 0 15px;
+                                font-size: 1rem; color: #2d3436; outline: none; box-sizing: border-box;">
+
+                        </div>
+
+
+
+                        <!-- 1.5 Activity & Time Management Section -->
+
+                        <div style="margin-bottom: 25px;">
+
+                            <span
+                                style="display: block; font-size: 0.8rem; font-weight: 700; color: #636e72; margin-bottom: 10px; letter-spacing: 0.5px; text-transform: uppercase;">종목
+                                및 시간 선택</span>
+
+                            <div style="display: grid; grid-template-columns: 1fr 110px; gap: 10px; align-items: stretch;">
+
+                                <!-- Activity Select -->
+
+                                <div style="position: relative;">
+
+                                    <button type="button" id="btn-activity-select" onclick="Exercise.toggleActivityMenu()"
+                                        style="width: 100%; height: 50px; background: #fff; border: 1px solid #f1f2f6; border-radius: 18px; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+
+                                        <div style="display: flex; align-items: center; gap: 8px;">
+
+                                            <div id="selected-act-icon"
+                                                style="width: 26px; height: 26px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #d4af37;">
+
+                                                <i class="fas fa-running"></i>
+
+                                            </div>
+
+                                            <span id="selected-act-name"
+                                                style="font-size: 0.95rem; font-weight: 600; color: #2d3436; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; max-width: 130px;">종목
+                                                선택</span>
+
+                                        </div>
+
+                                        <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: #b2bec3;"></i>
+
+                                    </button>
+
+                                    <input type="hidden" id="exe-activity" value="">
+
+
+
+                                    <!-- Dropdown Menu -->
+
+                                    <div id="activity-buttons-area" class="hidden"
+                                        style="position: absolute; top: calc(100% + 8px); left: 0; width: 100%; background: #fff; border-radius: 20px; border: 1px solid #f1f2f6; box-shadow: 0 15px 40px rgba(0,0,0,0.12); z-index: 1000; padding: 15px; box-sizing: border-box;">
+
+                                        <div class="activity-buttons"
+                                            style="display: flex; gap: 12px; overflow-x: auto; padding: 5px 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none;">
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('러닝', 'fa-running')" title="러닝"
+                                                data-activity="러닝" style=" flex: 0 0 54px;"><i
+                                                    class="fas fa-running"></i></button>
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('헬스', 'fa-dumbbell')" title="헬스"
+                                                data-activity="헬스" style=" flex: 0 0 54px;"><i
+                                                    class="fas fa-dumbbell"></i></button>
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('유산소', 'fa-heartbeat')" title="유산소"
+                                                data-activity="유산소" style=" flex: 0 0 54px;"><i
+                                                    class="fas fa-heartbeat"></i></button>
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('걷기', 'fa-walking')" title="걷기"
+                                                data-activity="걷기" style=" flex: 0 0 54px;"><i
+                                                    class="fas fa-walking"></i></button>
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('등산', 'fa-hiking')" title="등산"
+                                                data-activity="등산" style="flex: 0 0 54px;"><i
+                                                    class="fas fa-hiking"></i></button>
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('수영', 'fa-swimmer')" title="수영"
+                                                data-activity="수영" style="flex: 0 0 54px;"><i
+                                                    class="fas fa-swimmer"></i></button>
+
+                                            <button type="button" class="act-btn"
+                                                onclick="Exercise.selectActivity('사이클', 'fa-bicycle')" title="사이클"
+                                                data-activity="사이클" style="flex: 0 0 54px;"><i
+                                                    class="fas fa-bicycle"></i></button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <div style="position: relative;">
+
+                                    <div onclick="Exercise.toggleTimeInputs()"
+                                        style="height: 50px; background: #f8f9fa; border: 1px solid #f1f2f6; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);">
+
+                                        <span
+                                            style="font-size: 0.6rem; color: #b2bec3; font-weight: 700; margin-bottom: -2px; cursor: pointer;">운동
+                                            시간</span>
+
+                                        <span id="exe-duration-display"
+                                            style="font-size: 1.1rem; font-weight: 800; color: #d4af37;">00:00</span>
+
+                                        <input type="hidden" id="exe-duration" value="00:00">
+
+                                    </div>
+
+                                    <div id="exe-time-modal"
+                                        style="display: none; position: absolute; top: calc(100% + 8px); right: 0; width: 180px; background: #fff; border-radius: 20px; padding: 18px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); border: 1px solid #f1f2f6; z-index: 1100; font-family: 'Outfit', sans-serif;">
+
+                                        <div style="display: flex; flex-direction: column; gap: 12px;">
+
+                                            <div>
+
+                                                <label for="exe-start-time"
+                                                    style="font-size: 0.7rem; font-weight: 800; color: #b2bec3; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;">시작
+                                                    시간</label>
+
+                                                <input type="time" id="exe-start-time" value="09:00"
+                                                    style="width: 100%; border: 1px solid #f1f2f6; border-radius: 12px; font-size: 1rem; padding: 8px 10px; outline: none; font-weight: 700; color: #2d3436; background: #f8f9fa; font-family: inherit;">
+
+                                            </div>
+
+                                            <div>
+
+                                                <label for="exe-end-time"
+                                                    style="font-size: 0.7rem; font-weight: 800; color: #b2bec3; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;">종료
+                                                    시간</label>
+
+                                                <input type="time" id="exe-end-time" value="10:00"
+                                                    style="width: 100%; border: 1px solid #f1f2f6; border-radius: 12px; font-size: 1rem; padding: 8px 10px; outline: none; font-weight: 700; color: #2d3436; background: #f8f9fa; font-family: inherit;">
+
+                                            </div>
+
+                                            <button type="button" onclick="Exercise.closeTimeModal()"
+                                                style="margin-top: 5px; width: 100%; height: 42px; background: #d4af37; color: #fff; border: none; border-radius: 14px; font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: 0.2s; font-family: inherit; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);">OK</button>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- 2. Interactive Tools (Accordion) -->
+
+                        <div class="exe-tool-container">
+
+                            <!-- Template Tool -->
+
+                            <div class="exe-tool-item" id="tool-item-template" onclick="Exercise.activateTool('template')">
+
+                                <div class="exe-tool-icon" title="템플릿"><i class=" fas fa-clipboard-list"></i></div>
+
+                                <div class="exe-tool-content"
+                                    style="align-items: center; gap: 10px; padding-right: 30px; width: 100%;">
+
+                                    <select id="exe-template-select"
+                                        style="flex: 2; height: 40px; background: #f1f2f6; border: none; border-radius: 12px; padding: 0 15px; font-size: 0.9rem; color: #2d3436; outline: none; cursor: pointer;">
+
+                                        <option value="">템플릿 선택..</option>
+
+                                    </select>
+
+                                    <div style="display: flex; gap: 5px; flex: 0 0 auto;">
+
+                                        <button id="btn-add-template"
+                                            style="width: 40px; height: 40px; background: #f1f2f6; color: #27ae60; border: 1px solid #27ae60; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                                            title="추가"><i class=" fas fa-plus"></i></button>
+
+                                        <button id="btn-manage-templates"
+                                            style="width: 40px; height: 40px; background: #f1f2f6; color: #636e72; border: 1px solid #b2bec3; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;"
+                                            title="관리"><i class=" fas fa-cog"></i></button>
+
+                                    </div>
+
+                                </div>
+
+                                <button class="btn-tool-close" onclick="event.stopPropagation(); Exercise.resetTools()"><i
+                                        class="fas fa-times"></i></button>
+
+                            </div>
+
+
+
+                            <!-- Stopwatch Tool -->
+                            <div class="exe-tool-item" id="tool-item-stopwatch"
+                                onclick="Exercise.activateTool('stopwatch')">
+                                <div class="exe-tool-icon" title="스톱워치"><i class=" fas fa-stopwatch"></i></div>
+                                <div class="exe-tool-content"
+                                    style="align-items: center; gap: 15px; padding-right: 40px; width: 100%;">
+                                    <span id="sw-display"
+                                        style="font-size: 2.2rem; color: #d4af37; font-weight: 800; font-variant-numeric: tabular-nums; flex: 1; text-align: center; letter-spacing: 1px;">00:00:00</span>
+                                    <div style="display: flex; gap: 8px; flex: 0 0 auto;">
+                                        <button id="btn-sw-toggle" class="sw-ctrl-btn toggle"><i
+                                                class="fas fa-play"></i></button>
+                                        <button id="btn-sw-reset" class="sw-ctrl-btn reset"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </div>
+                                <button class="btn-tool-close" onclick="event.stopPropagation(); Exercise.resetTools()"><i
+                                        class="fas fa-times"></i></button>
+                            </div>
+
+
+
+                            <!-- Timer Tool -->
+
+                            <div class="exe-tool-item" id="tool-item-timer" onclick="Exercise.activateTool('timer')">
+
+                                <div class="exe-tool-icon" title="타이머"><i class=" fas fa-hourglass-half"></i></div>
+
+                                <div class="exe-tool-content"
+                                    style="align-items: center; gap: 10px; padding-right: 40px; width: 100%;">
+                                    <div id="tm-input-area"
+                                        style="display: none; align-items: center; gap: 15px; flex: 1; justify-content: center;">
+                                        <div style="display: flex; align-items: center; gap: 2px;">
+                                            <input type="number" id="tm-min" placeholder="00" min="0"
+                                                oninput="if(this.value.length>2) this.value=this.value.slice(0,2);"
+                                                style="width: 44px; height: 56px; border: none; background: transparent; text-align: center; font-size: 1.4rem; font-weight: 800; color: #d4af37; outline: none; padding: 0; border-radius: 0;">
+                                            <span
+                                                style="font-weight: 800; color: #b2bec3; margin: 0 4px; font-size: 1.4rem;">:</span>
+                                            <input type="number" id="tm-sec" placeholder="00" min="0" max="59"
+                                                oninput="if(this.value.length>2) this.value=this.value.slice(0,2);"
+                                                style="width: 44px; height: 56px; border: none; background: transparent; text-align: center; font-size: 1.4rem; font-weight: 800; color: #d4af37; outline: none; padding: 0; border-radius: 0;">
+                                        </div>
+                                        <div id="tm-presets-container"
+                                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-left: auto;">
+                                            <button onclick="event.stopPropagation(); Exercise.setTimerPreset(30)"
+                                                class="tm-preset-btn">+30s</button>
+                                            <button onclick="event.stopPropagation(); Exercise.setTimerPreset(60)"
+                                                class="tm-preset-btn">+1m</button>
+                                            <button onclick="event.stopPropagation(); Exercise.setTimerPreset(45)"
+                                                class="tm-preset-btn">+45s</button>
+                                            <button onclick="event.stopPropagation(); Exercise.setTimerPreset(120)"
+                                                class="tm-preset-btn">+2m</button>
+                                        </div>
+                                    </div>
+                                    <span id="tm-display" onclick="event.stopPropagation(); Exercise.editTimer()"
+                                        style="display: block; font-size: 2.2rem; font-weight: 800; color: #e74c3c; font-variant-numeric: tabular-nums; flex: 1; text-align: center; cursor: pointer; letter-spacing: 1px;"
+                                        title="편집">00:00</span>
+                                    <div style="display: flex; gap: 8px; flex: 0 0 auto;">
+                                        <button id="btn-tm-toggle" class="tm-ctrl-btn toggle"><i
+                                                class="fas fa-play"></i></button>
+                                        <button id="btn-tm-reset" class="tm-ctrl-btn reset"><i
+                                                class="fas fa-undo"></i></button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- 3. Dynamic Exercise Log Area -->
+                        <div id="exercise-log-container" style="display: flex; flex-direction: column; gap: 12px; margin-top: 15px;"></div>
+                        
+                        <!-- Add Btn Wrapper will be injected here by JS -->
+
+                        <div style="margin-top: 25px; margin-bottom: 20px;">
+
+                            <label for="exe-body"
+                                style="display: block; font-size: 0.85rem; font-weight: 700; color: #636e72; margin-bottom: 8px;">Notes</label>
+
+
+
+                            <div id="exe-body" contenteditable="true"
+                                style="width: 100%; height: 240px; background: #fff; border: 1px solid #f1f2f6; border-radius: 22px; padding: 20px; font-size: 1rem; color: #636e72; outline: none; overflow-y: auto; box-sizing: border-box; font-family: 'Outfit', sans-serif; white-space: pre-wrap;">
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Template Manager List (Overlay style) -->
+
+                    <div id="template-manager-list" class="hidden"
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #fff; border-radius: 35px; padding: 35px; z-index: 200; box-sizing: border-box; display: flex; flex-direction: column;">
+
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #f1f2f6;">
+
+                            <span style="font-size: 1.3rem; font-weight: 800; color: #d4af37;">운동 템플릿 관리</span>
+
+                            <button id="btn-close-tm"
+                                style="background: #f1f2f6; border: none; width: 40px; height: 40px; border-radius: 12px; font-size: 1.1rem; color: #b2bec3; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center;"
+                                onmouseover="this.style.color='#e74c3c'; this.style.background='#fff0f0'"
+                                onmouseout="this.style.color='#b2bec3'; this.style.background='#f1f2f6'"><i
+                                    class="fas fa-times"></i></button>
+
+                        </div>
+
+                        <div id="tm-items-container" style="flex: 1; overflow-y: auto; padding-right: 5px;">
+
+                            <!-- Items dynamically added by Exercise.showTemplateManager() -->
+
+                        </div>
+
+                        <div style="margin-top: 20px; text-align: center; font-size: 0.85rem; color: #b2bec3;">
+
+                            템플릿을 추가하거나 기존 템플릿을 편집/삭제할 수 있습니다.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <input type="hidden" id="exe-id">
+
+
+
+
+
+                    <div class="exe-footer-actions" style="display: flex; justify-content: space-between; align-items: center;">
+
+                        <button class="btn-exe-delete hidden"
+                            style="background: #ffb7b2; border: none; color: #d63031; border-radius: 25px; padding: 10px 20px; font-weight: 700; cursor: pointer;">삭제</button>
+
+                        <div style="display: flex; gap: 10px; margin-left: auto;">
+
+                            <button class="btn-exe-close"
+                                style="background: #f1f2f6; border: none; color: #2d3436; border-radius: 25px; padding: 10px 20px; font-weight: 700; cursor: pointer;">취소</button>
+
+                            <button class="btn-exe-save"
+                                style="background: #d4af37; border: none; color: #fff; border-radius: 25px; padding: 10px 25px; font-weight: 700; cursor: pointer;">저장</button>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+
+
+
+
+
+
+                <!-- Finance Quick Editor -->
+
+                <div id="finance-editor-window" class="event-quick-editor hidden">
+                    <div class="eq-header fin-header">
+                        <span id="fin-editor-title">가계부 기록</span>
+                        <button class="btn-fin-close"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="eq-body">
+                        <input type="hidden" id="fin-id" value="">
+                        <div class="eq-row">
+                            <div class="eq-field">
+                                <label for="fin-date">날짜</label>
+                                <input type="text" id="fin-date" readonly>
+                            </div>
+                            <div class="eq-field">
+                                <label for="fin-type">구분</label>
+                                <select id="fin-type">
+                                    <option value="expense">지출 (-)</option>
+                                    <option value="income">수입 (+)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="eq-row">
+                            <div class="eq-field">
+                                <label for="fin-amount">금액 (원)</label>
+                                <input type="number" id="fin-amount" placeholder="0">
+                            </div>
+                            <div class="eq-field">
+                                <label for="fin-category">카테고리</label>
+                                <select id="fin-category">
+                                    <option value="식비">식비</option>
+                                    <option value="교통">교통</option>
+                                    <option value="카페/간식">카페/간식</option>
+                                    <option value="쇼핑">쇼핑</option>
+                                    <option value="의료/건강">의료/건강</option>
+                                    <option value="주거/통신">주거/통신</option>
+                                    <option value="교육/학습">교육/학습</option>
+                                    <option value="취미/문화">취미/문화</option>
+                                    <option value="기타">기타</option>
+                                    <option value="월급/수입">월급/수입</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="eq-field">
+                            <label for="fin-title">항목명 / 메모</label>
+                            <input type="text" id="fin-title" placeholder="어디에 사용했나요?">
+                        </div>
+                        <div class="eq-field">
+                            <label for="fin-body">상세내용 (선택)</label>
+                            <textarea id="fin-body" placeholder="자세한 내용을 입력하세요."></textarea>
+                        </div>
+                        <div class="fin-action-row">
+                            <button class="btn-fin-save">저장하기</button>
+                            <button class="btn-fin-delete hidden">삭제</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Book Outer Frame -->
+                <div class="diary-book-outer">
+                    <div class="m-top-tags">
+                        <div class="index-tab m-tag" data-target="calendar"
+                            style="--tab-bg: #cec27c; --tab-color: #23150d;" data-i18n="tab.monthly"
+                            data-i18n-attr="title">월간</div>
+                        <div class="index-tab m-tag" data-target="weekly"
+                            style="--tab-bg: #9baba5; --tab-color: #23150d;" data-i18n="tab.weekly"
+                            data-i18n-attr="title">주간</div>
+                        <div class="index-tab m-tag" data-target="event"
+                            style="--tab-bg: #aebec2; --tab-color: #23150d;" data-i18n="tab.events"
+                            data-i18n-attr="title">일정</div>
+                        <div class="index-tab m-tag" data-target="note" style="--tab-bg: #e8e2d0; --tab-color: #23150d;"
+                            data-i18n="tab.notes" data-i18n-attr="title">노트</div>
+                    </div>
+
+
+
+                    <!-- Left Index Tabs -->
+                    <div class="diary-index-tabs index-left">
+                        <div class="index-tab" data-target="calendar" style="--tab-bg: #cec27c; --tab-color: #23150d;"
+                            data-i18n="tab.monthly" data-i18n-attr="title">월간</div>
+                        <div class="index-tab" data-target="weekly" style="--tab-bg: #9baba5; --tab-color: #23150d;"
+                            data-i18n="tab.weekly" data-i18n-attr="title">주간</div>
+                        <div class="index-tab" data-target="event" style="--tab-bg: #aebec2; --tab-color: #23150d;"
+                            data-i18n="tab.events" data-i18n-attr="title">일정</div>
+                        <div class="index-tab" data-target="note" style="--tab-bg: #e8e2d0; --tab-color: #23150d;"
+                            data-i18n="tab.notes" data-i18n-attr="title">노트</div>
+                    </div>
+
+                    <!-- Right Index Tabs -->
+                    <div class="diary-index-tabs index-right">
+                        <div class="index-tab" data-target="diary" style="--tab-bg: #e17055; --tab-color: #fff;"
+                            data-i18n="tab.diary" data-i18n-attr="title">다이어리</div>
+                        <div class="index-tab" data-target="exercise" style="--tab-bg: #27ae60; --tab-color: #fff;"
+                            data-i18n="tab.exercise" data-i18n-attr="title">운동</div>
+                        <div class="index-tab" data-target="finance" style="--tab-bg: #2980b9; --tab-color: #fff;"
+                            data-i18n="tab.finance" data-i18n-attr="title">가계부</div>
+                    </div>
+
+                    <div class="diary-book-wrap">
+
+
+
+                        <!-- LEFT PAGE -->
+
+                        <div class="diary-page-left"
+                            style="width: 50%; flex: 1 1 0%; flex-shrink: 0; box-sizing: border-box;">
+
+                            <!-- 0. Index View (Left) -->
+                            <div class="page-inner view-content view-index" style="display: none;">
+                                <div class="index-intro-left">
+                                    <div class="index-year">2026</div>
+                                    <div class="index-main-title">MY STEADY</div>
+                                    <div class="index-sub-title">DIARY</div>
+                                    <div class="index-decoration">
+                                        <div class="dec-line"></div>
+                                        <i class="fas fa-feather-alt"></i>
+                                        <div class="dec-line"></div>
+                                    </div>
+                                    <div class="index-motto">"Every day is a new beginning."</div>
+                                </div>
+                            </div>
+
+                            <!-- 1. Diary View (Left) -->
+
+                            <div class="page-inner view-content view-diary active">
+
+                                <header class="page-header m-diary-header">
+                                    <div class="weather-date">
+                                        <div class="date-text">
+                                            <div class="full-date" id="m-month-title">JULY</div>
+                                        </div>
+                                    </div>
+                                </header>
+
+                                <div class="title-section">
+
+                                    <input type="text" id="diary-title" class="diary-title-input" placeholder=""
+                                        value="">
+
+                                </div>
+
+                                <div class="header-separator"></div>
+
+                                <div class="left-writing-placeholder">
+
+                                    <textarea id="diary-body-left" class="diary-textarea" placeholder=""></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 2. Calendar View (Left) -->
+
+                            <div class="page-inner view-content view-calendar" style="display: none;">
+
+                                <div id="diary-cal-left" class="diary-calendar-container"></div>
+
+                            </div>
+
+                            <!-- 3. Planner View (Left) -->
+
+                            <div class="page-inner view-content view-event" style="display: none;">
+
+                                <div class="planner-layout-left">
+
+                                    <div class="planner-header-left">
+
+                                        <div class="ph-title-row"
+                                            style="display: flex; justify-content: space-between; align-items: center; width: 100%; border-bottom: 2px solid #d4af37; padding-bottom: 8px; margin-bottom: 15px; font-family: 'Nanum Myeongjo', serif;">
+
+                                            <div style="display: flex; align-items: baseline; gap: 5px;">
+
+                                                <span id="planner-year"
+                                                    style="color:#5d4a3e; font-weight: 800; font-size: 1.5rem;">2026</span>
+
+                                                <span style="color:#5d4a3e; font-size: 1.5rem; margin: 0 5px;">.</span>
+
+                                                <span id="planner-month"
+                                                    style="color:#2c1810; font-size: 1.5rem; font-weight: 900; text-transform: uppercase;">February</span>
+
+                                                <span style="color:#2c1810; font-size: 1.5rem; margin: 0 5px;">.</span>
+
+                                                <span id="planner-day"
+                                                    style="color:#2c1810; font-size: 1.5rem; font-weight: 900;">27</span>
+
+                                            </div>
+
+                                            <div class="planner-nav-btns" style="display: none;">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="planner-schedule-wrapper">
+
+                                        <div class="ps-header">
+
+                                            <div class="ps-icon"><i class="far fa-clock"></i></div>
+
+                                            <div class="ps-title">schedule</div>
+
+                                        </div>
+
+                                        <div class="ps-grid">
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(1)">
+
+                                                <div class="ps-time">1</div>
+
+                                                <div class="ps-content" id="ps-hour-1"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(2)">
+
+                                                <div class="ps-time">2</div>
+
+                                                <div class="ps-content" id="ps-hour-2"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(3)">
+
+                                                <div class="ps-time">3</div>
+
+                                                <div class="ps-content" id="ps-hour-3"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(4)">
+
+                                                <div class="ps-time">4</div>
+
+                                                <div class="ps-content" id="ps-hour-4"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(5)">
+
+                                                <div class="ps-time">5</div>
+
+                                                <div class="ps-content" id="ps-hour-5"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(6)">
+
+                                                <div class="ps-time">6</div>
+
+                                                <div class="ps-content" id="ps-hour-6"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(7)">
+
+                                                <div class="ps-time">7</div>
+
+                                                <div class="ps-content" id="ps-hour-7"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(8)">
+
+                                                <div class="ps-time">8</div>
+
+                                                <div class="ps-content" id="ps-hour-8"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(9)">
+
+                                                <div class="ps-time">9</div>
+
+                                                <div class="ps-content" id="ps-hour-9"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(10)">
+
+                                                <div class="ps-time">10</div>
+
+                                                <div class="ps-content" id="ps-hour-10"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(11)">
+
+                                                <div class="ps-time">11</div>
+
+                                                <div class="ps-content" id="ps-hour-11"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(12)">
+
+                                                <div class="ps-time">12</div>
+
+                                                <div class="ps-content" id="ps-hour-12"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(13)">
+
+                                                <div class="ps-time">13</div>
+
+                                                <div class="ps-content" id="ps-hour-13"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(14)">
+
+                                                <div class="ps-time">14</div>
+
+                                                <div class="ps-content" id="ps-hour-14"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(15)">
+
+                                                <div class="ps-time">15</div>
+
+                                                <div class="ps-content" id="ps-hour-15"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(16)">
+
+                                                <div class="ps-time">16</div>
+
+                                                <div class="ps-content" id="ps-hour-16"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(17)">
+
+                                                <div class="ps-time">17</div>
+
+                                                <div class="ps-content" id="ps-hour-17"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(18)">
+
+                                                <div class="ps-time">18</div>
+
+                                                <div class="ps-content" id="ps-hour-18"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(19)">
+
+                                                <div class="ps-time">19</div>
+
+                                                <div class="ps-content" id="ps-hour-19"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(20)">
+
+                                                <div class="ps-time">20</div>
+
+                                                <div class="ps-content" id="ps-hour-20"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(21)">
+
+                                                <div class="ps-time">21</div>
+
+                                                <div class="ps-content" id="ps-hour-21"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(22)">
+
+                                                <div class="ps-time">22</div>
+
+                                                <div class="ps-content" id="ps-hour-22"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(23)">
+
+                                                <div class="ps-time">23</div>
+
+                                                <div class="ps-content" id="ps-hour-23"></div>
+
+                                            </div>
+
+                                            <div class="ps-row" onclick="UI.showEventQuickEditorForHour(24)">
+
+                                                <div class="ps-time">24</div>
+
+                                                <div class="ps-content" id="ps-hour-24"></div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 4. To-Do View (Left) -->
+
+                            <div class="page-inner view-content view-todo" style="display: none;">
+
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px;">
+
+                                    <h2 class="view-title" style="padding: 0; margin: 0;" data-i18n="planner.todo">To-Do
+                                    </h2>
+
+                                    <button class="btn-postit-write"><i class="fas fa-pen"></i> <span
+                                            data-i18n="todo.add_postit">포스트잇 추가</span></button>
+
+                                </div>
+
+                                <div class="header-separator"></div>
+
+                                <div class="postit-note postit-edit" style="display: none;">
+
+                                    <div class="postit-tools">
+
+                                        <button class="btn-postit-checklist" title="?듭뀡"><i
+                                                class="fas fa-list-ul"></i></button>
+
+                                    </div>
+
+                                    <textarea class="postit-textarea" placeholder=""></textarea>
+
+                                    <button class="btn-postit-save">저장</button>
+
+                                </div>
+
+                                <div class="todo-board todo-board-left">
+                                </div>
+
+                            </div>
+
+
+                            <!-- 5. Free Note View (Left) -->
+
+                            <div class="page-inner view-content view-note">
+
+                                <header class="page-header">
+
+                                    <div class="date-text">
+
+                                        <div class="day-name">Free Note</div>
+
+                                        <div class="full-date">Free Note</div>
+
+                                    </div>
+
+                                </header>
+
+                                <div class="title-section">
+
+                                    <input type="text" class="diary-title-input" placeholder="" value="">
+
+                                </div>
+
+                                <div class="header-separator"></div>
+
+                                <div class="left-writing-placeholder">
+
+                                    <textarea class="diary-textarea" placeholder=""></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 6. Exercise View (Left) -->
+
+                            <div class="page-inner view-content view-exercise" style="display: none;">
+
+                                <div id="exercise-cal-left" class="diary-calendar-container"></div>
+
+                                <div class="exercise-notes-left" style="height: 100%;">
+
+                                    <textarea id="exercise-body-left" class="diary-textarea"
+                                        placeholder="오늘의 운동에 대해 기록해 보세요..."></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 7. Finance View (Left) -->
+
+                            <div class="page-inner view-content view-finance" style="display: none;">
+
+                                <div id="finance-cal-left" class="diary-calendar-container"></div>
+
+                                <div class="finance-notes-left" style="height: 100%;">
+
+                                    <textarea id="finance-body-left" class="diary-textarea"
+                                        placeholder="오늘의 지출 내역을 기록해 보세요..."></textarea>
+                                </div>
+
+                            </div>
+
+                            <!-- 8. Weekly View (Left) - MON~THU -->
+
+                            <div class="page-inner view-content view-weekly weekly-view-left" id="weekly-left-view"
+                                style="display: none; flex-direction: column;">
+                                <!-- Weekly Header Area -->
+                                <div class="weekly-header"
+                                    style="margin-bottom: 10px; text-transform: uppercase; flex-shrink: 0; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 20px;">
+
+
+
+                                    <div style="text-align: center;">
+                                        <div id="weekly-month-display"
+                                            style="font-size: 1.5rem; font-family: 'Outfit', sans-serif; font-weight: 300; color: #5d4a3e; letter-spacing: 2px;">
+                                            MARCH 2026</div>
+                                        <div id="weekly-week-display"
+                                            style="font-size: 0.72rem; color: #8b7355; letter-spacing: 1px; margin-top: 2px;">
+                                            ( WEEK 10 )</div>
+                                    </div>
+
+
+                                </div>
+
+                                <!-- 주간 캘린더 MON ~ THU -->
+
+                                <div class="weekly-grid"
+                                    style="display: flex; flex: 1; min-height: 0; border-top: 1px solid rgba(139,94,60,0.2); border-left: 1px solid rgba(139,94,60,0.2);">
+
+                                    <!-- LEFT COLUMN: TOP PRIORITIES & HABIT TRACKERS -->
+                                    <!-- LEFT COLUMN (PLANNER): PRIORITIES, EXERCISE, FINANCE, DIARY -->
+                                    <div class="weekly-col"
+                                        style="background: rgba(139,94,60,0.02); display: flex; flex-direction: column; flex: 1.2; min-width: 0; overflow: hidden;">
+                                        <div class="w-col-header"
+                                            style="justify-content: center; background: rgba(139,94,60,0.05);">
+                                            <span data-i18n="weekly.planner"
+                                                style="font-size: 0.82rem; font-weight: 800; color: #5d4a3e; letter-spacing: 2px;">PLANNER</span>
+                                        </div>
+                                        <div
+                                            style="flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto;">
+
+                                            <!-- 1. 일정 (SCHEDULE) -->
+                                            <div class="w-section" style="margin-bottom: 20px;">
+                                                <div class="w-sec-title" data-i18n="weekly.schedule"
+                                                    style="margin-bottom: 10px; font-size: 0.75rem; color: #8b7355; font-weight: 800; letter-spacing: 1px;">
+                                                    SCHEDULE
+                                                </div>
+                                                <div class="w-list-item" contenteditable="true" id="w-prior-1"
+                                                    style="font-size: 0.8rem; border-bottom: 1px dashed rgba(139,94,60,0.1); padding: 5px 0;">
+                                                    1. </div>
+                                                <div class="w-list-item" contenteditable="true" id="w-prior-2"
+                                                    style="font-size: 0.8rem; border-bottom: 1px dashed rgba(139,94,60,0.1); padding: 5px 0;">
+                                                    2. </div>
+                                                <div class="w-list-item" contenteditable="true" id="w-prior-3"
+                                                    style="font-size: 0.8rem; border-bottom: 1px dashed rgba(139,94,60,0.1); padding: 5px 0;">
+                                                    3. </div>
+                                                <div class="w-list-item" contenteditable="true" id="w-prior-4"
+                                                    style="font-size: 0.8rem; border-bottom: 1px dashed rgba(139,94,60,0.1); padding: 5px 0;">
+                                                    4. </div>
+                                                <div class="w-list-item" contenteditable="true" id="w-prior-5"
+                                                    style="font-size: 0.8rem; border-bottom: 1px dashed rgba(139,94,60,0.1); padding: 5px 0;">
+                                                    5. </div>
+                                            </div>
+
+                                            <!-- 2. 습관 (HABITS) -->
+                                            <div class="w-habits-box" style="margin-top: 10px;">
+                                                <div class="w-sec-title" data-i18n="weekly.habit_trackers"
+                                                    style="margin-bottom: 12px; font-size: 0.75rem; color: #8b7355; font-weight: 800; letter-spacing: 1px;">
+                                                    HABIT TRACKERS
+                                                </div>
+                                                <div class="w-habit-list"
+                                                    style="display: flex; flex-direction: column; gap: 12px;">
+                                                    <!-- Habit 1 -->
+                                                    <div class="w-habit"
+                                                        style="border-bottom: 1px dashed rgba(139,94,60,0.1); padding-bottom: 5px;">
+                                                        <div
+                                                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                                                            <span contenteditable="true" id="w-h-1" class="w-habit-name"
+                                                                style="font-size: 0.8rem; color: #5d4a3e; max-width: 100px;"></span>
+                                                        </div>
+                                                        <div style="display: flex; gap: 1px;"><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span class="w-dots">○</span>
+                                                        </div>
+                                                    </div>
+                                                    <!-- Habit 2 -->
+                                                    <div class="w-habit"
+                                                        style="border-bottom: 1px dashed rgba(139,94,60,0.1); padding-bottom: 5px;">
+                                                        <div
+                                                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                                                            <span contenteditable="true" id="w-h-2" class="w-habit-name"
+                                                                style="font-size: 0.8rem; color: #5d4a3e; max-width: 100px;"></span>
+                                                        </div>
+                                                        <div style="display: flex; gap: 1px;"><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span class="w-dots">○</span>
+                                                        </div>
+                                                    </div>
+                                                    <!-- Habit 3 -->
+                                                    <div class="w-habit"
+                                                        style="border-bottom: 1px dashed rgba(139,94,60,0.1); padding-bottom: 5px;">
+                                                        <div
+                                                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
+                                                            <span contenteditable="true" id="w-h-3" class="w-habit-name"
+                                                                style="font-size: 0.8rem; color: #5d4a3e; max-width: 100px;"></span>
+                                                        </div>
+                                                        <div style="display: flex; gap: 1px;"><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span
+                                                                class="w-dots">○</span><span class="w-dots">○</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- MON -->
+
+                                    <div class="weekly-col">
+
+                                        <div class="w-col-header">
+
+                                            <span class="w-date">2</span>
+
+                                            <span class="w-day">MON</span>
+
+                                        </div>
+
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-mon-task-1"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-mon-task-2"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-mon-task-3"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-mon-task-4"></span></div>
+                                        </div>
+
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-mon-event-1"></div>
+                                            <div class="w-event" contenteditable="true" id="w-mon-event-2"></div>
+                                        </div>
+
+                                        <div class="w-meals">
+
+                                            <div contenteditable="true" id="w-mon-meal-1"></div>
+
+                                            <div contenteditable="true" id="w-mon-meal-2"></div>
+
+                                            <div contenteditable="true" id="w-mon-meal-3"></div>
+
+                                            <div contenteditable="true" id="w-mon-meal-4"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- TUE -->
+
+                                    <div class="weekly-col">
+
+                                        <div class="w-col-header">
+
+                                            <span class="w-date">3</span>
+
+                                            <span class="w-day">TUE</span>
+
+                                        </div>
+
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-tue-task-1"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-tue-task-2"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-tue-task-3"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-tue-task-4"></span></div>
+                                        </div>
+
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-tue-event-1"></div>
+                                        </div>
+
+                                        <div class="w-meals">
+
+                                            <div contenteditable="true" id="w-tue-meal-1"></div>
+
+                                            <div contenteditable="true" id="w-tue-meal-2"></div>
+
+                                            <div contenteditable="true" id="w-tue-meal-3"></div>
+
+                                            <div contenteditable="true" id="w-tue-meal-4"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- WED -->
+
+                                    <div class="weekly-col">
+
+                                        <div class="w-col-header">
+
+                                            <span class="w-date">4</span>
+
+                                            <span class="w-day">WED</span>
+
+                                        </div>
+
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-wed-task-1"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-wed-task-2"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-wed-task-3"></span></div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk"> <span
+                                                    contenteditable="true" id="w-wed-task-4"></span></div>
+                                        </div>
+
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-wed-event-1"></div>
+                                            <div class="w-event" contenteditable="true" id="w-wed-event-2"></div>
+                                        </div>
+
+                                        <div class="w-meals">
+
+                                            <div contenteditable="true" id="w-wed-meal-1"></div>
+
+                                            <div contenteditable="true" id="w-wed-meal-2"></div>
+
+                                            <div contenteditable="true" id="w-wed-meal-3"></div>
+
+                                            <div contenteditable="true" id="w-wed-meal-4"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Weekly Bottom Area -->
+                                <div class="weekly-bottom-area"
+                                    style="display:flex; gap:16px; margin-top:10px; border-top:1px solid rgba(139,94,60,0.2); padding-top:8px; flex-shrink:0;">
+                                    <div style="flex:1;">
+                                        <div class="w-sec-title" data-i18n="weekly.reflections">WEEKLY REFLECTIONS</div>
+                                        <textarea id="weekly-left-reflections"
+                                            style="width:100%; height:60px; background:transparent; border:none; outline:none; font-family:'Outfit',sans-serif; resize:none; line-height:1.5rem; color:#5d4a3e; font-size:0.72rem;"
+                                            data-i18n="weekly.reflections_placeholder" data-i18n-attr="placeholder"
+                                            placeholder="이번 주를 되돌아보며 메모를 남겨주세요..."></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="multimedia-layer" id="multimedia-layer-left"></div>
+                            <canvas class="drawing-canvas"></canvas>
+
+                            <div class="page-indicator"
+                                style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: #8b7355; opacity: 0.6; z-index: 100;">
+
+                                <span id="current-page-num">1</span> / <span id="total-page-num">1</span>
+
+                            </div>
+
+                        </div>
+
+
+
+
+
+
+                        <!-- SPINE -->
+
+                        <div class="diary-spine"></div>
+
+
+
+                        <!-- RIGHT PAGE -->
+
+                        <div class="diary-page-right"
+                            style="width: 50%; flex: 1 1 0%; flex-shrink: 0; box-sizing: border-box;">
+
+                            <!-- 0. Index View (Right) -->
+                            <div class="page-inner view-content view-index" style="display: none;">
+                                <div class="index-intro-right">
+                                    <h3 class="index-section-title" data-i18n="index.contents">CONTENTS</h3>
+                                    <ul class="index-list">
+                                        <li onclick="UI.switchView('calendar')">
+                                            <span class="idx-num">01</span>
+                                            <span class="idx-label"><i class="far fa-calendar-alt"></i> MONTHLY</span>
+                                        </li>
+                                        <li onclick="UI.switchView('weekly')">
+                                            <span class="idx-num">02</span>
+                                            <span class="idx-label"><i class="far fa-calendar-check"></i> WEEKLY</span>
+                                        </li>
+                                        <li onclick="UI.switchView('event')">
+                                            <span class="idx-num">03</span>
+                                            <span class="idx-label"><i class="far fa-clock"></i> PLANNER</span>
+                                        </li>
+                                        <li onclick="UI.switchView('diary')">
+                                            <span class="idx-num">04</span>
+                                            <span class="idx-label"><i class="fas fa-pen-nib"></i> DIARY</span>
+                                        </li>
+                                        <li onclick="UI.switchView('note')">
+                                            <span class="idx-num">05</span>
+                                            <span class="idx-label"><i class="far fa-sticky-note"></i> NOTES</span>
+                                        </li>
+                                        <li onclick="UI.switchView('exercise')">
+                                            <span class="idx-num">06</span>
+                                            <span class="idx-label"><i class="fas fa-running"></i> EXERCISE</span>
+                                        </li>
+                                        <li onclick="UI.switchView('finance')">
+                                            <span class="idx-num">07</span>
+                                            <span class="idx-label"><i class="fas fa-wallet"></i> FINANCE</span>
+                                        </li>
+                                    </ul>
+                                    <div class="index-owner-section">
+                                        <div class="owner-label" data-i18n="index.owned_by">OWNED BY</div>
+                                        <div class="owner-name" id="index-owner-display" data-i18n="index.guest">GUEST
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="page-inner view-content view-diary active">
+
+                                <div class="writing-area">
+
+                                    <textarea id="diary-body-right" class="diary-textarea" placeholder=""></textarea>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- 2. Calendar View (Right) -->
+
+                            <div class="page-inner view-content view-calendar" style="display: none;">
+
+                                <div id="diary-cal-right" class="diary-calendar-container"></div>
+
+                            </div>
+
+                            <!-- 3. Planner View (Right) -->
+
+                            <div class="page-inner view-content view-event" style="display: none;">
+
+                                <div class="planner-layout-right">
+
+                                    <div class="planner-row-top">
+
+                                        <div class="planner-routine">
+
+                                            <h3 class="pr-title" data-i18n="planner.routine">Routine</h3>
+
+                                            <div class="pr-list">
+
+                                                <div class="pr-item">
+
+                                                    <div class="pr-label" data-i18n="planner.sleep">sleep</div>
+
+                                                    <div class="pr-input"><input type="text"
+                                                            placeholder="23:30 - 8:00 AM">
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="pr-item">
+
+                                                    <div class="pr-label" data-i18n="planner.weather">weather</div>
+
+                                                    <div class="pr-icons"><i class="far fa-sun"></i><i
+                                                            class="fas fa-cloud-sun active"></i><i
+                                                            class="fas fa-cloud"></i><i class="fas fa-umbrella"></i><i
+                                                            class="fas fa-snowman"></i></div>
+
+                                                </div>
+
+                                                <div class="pr-item">
+
+                                                    <div class="pr-label" data-i18n="planner.study">study</div>
+
+                                                    <div class="pr-input"><input type="text" placeholder="2h or 14-16">
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="pr-item">
+                                                    <div class="pr-label" data-i18n="planner.mood">mood</div>
+                                                    <div class="pr-icons">
+                                                        <i class="far fa-laugh-beam"></i>
+                                                        <i class="far fa-smile"></i>
+                                                        <i class="far fa-meh"></i>
+                                                        <i class="far fa-frown"></i>
+                                                        <i class="far fa-sad-tear"></i>
+                                                    </div>
+                                                </div>
+
+                                                <div class="pr-item">
+                                                    <div class="pr-label" data-i18n="planner.water">water</div>
+                                                    <div class="pr-icons">
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                        <i class="fas fa-glass-whiskey"
+                                                            onclick="this.classList.toggle('active-water')"
+                                                            title="200ml"></i>
+                                                    </div>
+                                                </div>
+
+
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="planner-todo-mini">
+
+                                            <h3 class="pr-title" data-i18n="planner.todo">To do</h3>
+
+                                            <div class="pt-list" style="flex-direction: column; width: 100%; gap: 0;">
+
+                                                <div class="planner-todo-row"><input type="text"
+                                                        class="planner-todo-inp" placeholder="" title="클릭 시 완료선이 그어집니다"
+                                                        onclick="this.classList.toggle('completed')">
+                                                </div>
+                                                <div class="planner-todo-row"><input type="text"
+                                                        class="planner-todo-inp" placeholder="" title="클릭 시 완료선이 그어집니다"
+                                                        onclick="this.classList.toggle('completed')">
+                                                </div>
+                                                <div class="planner-todo-row"><input type="text"
+                                                        class="planner-todo-inp" placeholder="" title="클릭 시 완료선이 그어집니다"
+                                                        onclick="this.classList.toggle('completed')">
+                                                </div>
+                                                <div class="planner-todo-row"><input type="text"
+                                                        class="planner-todo-inp" placeholder="" title="클릭 시 완료선이 그어집니다"
+                                                        onclick="this.classList.toggle('completed')">
+                                                </div>
+                                                <div class="planner-todo-row"><input type="text"
+                                                        class="planner-todo-inp" placeholder="" title="클릭 시 완료선이 그어집니다"
+                                                        onclick="this.classList.toggle('completed')">
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="planner-row-mid">
+
+                                        <div class="planner-memo-mini" style="flex: 2;">
+
+                                            <h3 class="pr-title" data-i18n="planner.memo">Memo</h3>
+
+                                            <div class="pm-box"><textarea placeholder=""></textarea>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="planner-notes">
+
+                                        <h3 class="pr-title" data-i18n="planner.notes">Notes</h3>
+
+                                        <div class="pn-box"><textarea
+                                                placeholder="- Make your everyday count and happy -"></textarea>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 4. To-Do View (Right) -->
+
+                            <div class="page-inner view-content view-todo" style="display: none;">
+
+                                <div class="todo-board todo-board-right" style="padding-top: 20px;">
+                                </div>
+
+                            </div>
+
+                            <!-- 5. Free Note View (Right) -->
+                            <div class="page-inner view-content view-note">
+
+                                <div class="writing-area">
+
+                                    <textarea id="diary-body-right-note" class="diary-textarea"
+                                        placeholder=""></textarea>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 6. Exercise View (Right) -->
+                            <div class="page-inner view-content view-exercise" style="display: none;">
+
+                                <div class="exercise-dashboard" style="width: 100%; padding: 10px;">
+
+                                    <header class="premium-header">
+                                        <div class="premium-title-wrap">
+                                            <div class="premium-subtitle" data-i18n="exercise.subtitle">Training
+                                                Overview</div>
+                                            <h2 class="premium-title" data-i18n="exercise.title">운동 대시보드 요약</h2>
+                                        </div>
+                                        <div class="premium-icon-box" style="background: rgba(212, 175, 55, 0.1);">
+                                            <i class="fas fa-dumbbell" style="color: #d4af37;"></i>
+                                        </div>
+                                    </header>
+
+                                    <div class="premium-stats-grid"
+                                        style="grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px;">
+
+                                        <div class="premium-stat-card"
+                                            style="padding: 15px 10px; cursor: pointer; min-height: 90px;"
+                                            onclick="Exercise.currentFilter=''; Exercise.updateDashboard();">
+                                            <div class="stat-label-wrap">
+                                                <span class="stat-icon" style="color: #d4af37;"><i
+                                                        class="fas fa-fire-alt"></i></span>
+                                                <span class="stat-label" data-i18n="exercise.most_freq">Most
+                                                    Freq.</span>
+                                            </div>
+                                            <div id="top-activity-name" class="stat-value"
+                                                style="color: #d4af37; font-size: 1.2rem; margin-top: auto;">-</div>
+                                        </div>
+
+                                        <div class="premium-stat-card" style="padding: 15px 10px; min-height: 90px;">
+                                            <div class="stat-label-wrap">
+                                                <span class="stat-icon" style="color: #23150d;"><i
+                                                        class="fas fa-calendar-check"></i></span>
+                                                <span class="stat-label" data-i18n="exercise.weekly">Weekly</span>
+                                            </div>
+                                            <div id="weekly-count" class="stat-value" style="margin-top: auto;">0</div>
+                                        </div>
+
+                                        <div class="premium-stat-card" style="padding: 15px 5px; min-height: 90px;">
+                                            <div class="stat-label-wrap">
+                                                <span class="stat-icon" style="color: #3498db;"><i
+                                                        class="fas fa-clock"></i></span>
+                                                <span class="stat-label" data-i18n="exercise.duration">Duration</span>
+                                            </div>
+                                            <div id="monthly-total-time" class="stat-value"
+                                                style="color: #3498db; font-size: 0.85rem; margin-top: auto;">-</div>
+                                            <div style="width: 100%; margin-top: 5px;">
+                                                <div
+                                                    style="background:rgba(52, 152, 219, 0.1); border-radius:4px; height:3px; overflow:hidden;">
+                                                    <div id="monthly-time-bar"
+                                                        style="height:100%; width:0%; background:#3498db; transition: width 0.5s;">
+                                                    </div>
+                                                </div>
+                                                <div id="monthly-sessions-label"
+                                                    style="font-size:0.55rem; color:#999; font-weight:600; text-align: right; margin-top: 2px;">
+                                                    0</div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="premium-chart-section">
+                                        <h4 class="premium-section-title">
+                                            <i class="fas fa-chart-line"></i> <span
+                                                data-i18n="exercise.activity_trend">Activity Track Trend</span>
+                                        </h4>
+
+                                        <div class="exe-dashboard-controls"
+                                            style="display: flex; gap: 8px; margin: 10px 0 15px; align-items: stretch;">
+
+                                            <div class="search-wrap" style="position: relative; flex: 1;">
+
+                                                <input type="text" id="exe-dashboard-search"
+                                                    data-i18n="exercise.filter_placeholder" data-i18n-attr="placeholder"
+                                                    placeholder="종목 필터링 (예: 벤치프레스)..."
+                                                    style="width: 100%; height: 40px; background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.1); border-radius: 12px; padding: 0 35px 0 12px; font-size: 0.75rem; outline: none; box-sizing: border-box; color: #23150d; font-weight: 600; font-family: 'Outfit', sans-serif;">
+
+                                                <i class="fas fa-search"
+                                                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: #d4af37; font-size: 0.8rem;"></i>
+
+                                            </div>
+
+                                            <!-- Metric selector will be injected here by JS -->
+
+                                        </div>
+
+                                        <div id="activity-track-chart"
+                                            style="width: 100%; position: relative; background: linear-gradient(to bottom, #fdfbf7, #ffffff); border-radius: 20px; border: 1px solid rgba(212, 175, 55, 0.15); padding: 5px; box-shadow: inset 0 2px 10px rgba(212, 175, 55, 0.05); overflow: hidden;">
+                                            <!-- SVG Line Chart will be generated here -->
+                                        </div>
+
+                                        <div id="activity-chart-labels" style="display: flex; margin-top: 8px;">
+                                            <!-- Dates will be generated here -->
+                                        </div>
+                                    </div>
+
+                                    <div class="premium-list-section" style="margin-top: 12px;">
+                                        <h4 class="premium-section-title">
+                                            <i class="fas fa-trophy"></i> <span data-i18n="exercise.pr_title">운동 종목별 최고
+                                                기록 PR</span>
+                                        </h4>
+                                        <div id="pr-list" style="display:flex; flex-direction:column; gap:8px;">
+                                            <!-- JS로 생성 -->
+                                        </div>
+                                    </div>
+
+                                    <div class="exercise-notes-right" style="display: none;"></div>
+                                    <div style="display:none">
+
+                                        <textarea id="exercise-body-right" class="diary-textarea"
+                                            data-i18n="exercise.notes_placeholder" data-i18n-attr="placeholder"
+                                            placeholder="운동 기록의 상세 내용을 적어주세요..."></textarea>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- 7. Finance View (Right) -->
+                            <div class="page-inner view-content view-finance" style="display: none;">
+                                <div class="finance-dashboard">
+                                    <header class="premium-header">
+                                        <div class="premium-title-wrap">
+                                            <div class="premium-subtitle" data-i18n="finance.subtitle">Economic
+                                                Overview</div>
+                                            <h2 class="premium-title" data-i18n="finance.title">재정 대시보드 요약</h2>
+                                        </div>
+                                        <div class="premium-icon-box">
+                                            <i class="fas fa-piggy-bank"></i>
+                                        </div>
+                                    </header>
+
+                                    <div class="premium-stats-grid">
+                                        <div class="premium-stat-card">
+                                            <div class="stat-label-wrap">
+                                                <span class="stat-icon" style="color: #e74c3c;"><i
+                                                        class="fas fa-arrow-down-long"></i></span>
+                                                <span class="stat-label" data-i18n="finance.monthly_total">이번 달 총
+                                                    지출</span>
+                                            </div>
+                                            <div id="total-expense-val" class="stat-value expense">-0</div>
+                                        </div>
+                                        <div class="premium-stat-card">
+                                            <div class="stat-label-wrap">
+                                                <span class="stat-icon" style="color: #2ecc71;"><i
+                                                        class="fas fa-chart-line"></i></span>
+                                                <span class="stat-label" data-i18n="finance.vs_last_month">지난달 대비
+                                                    증감</span>
+                                            </div>
+                                            <div id="balance-val" class="stat-value balance">+0</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="premium-chart-section">
+                                        <h4 class="premium-section-title">
+                                            <i class="fas fa-chart-pie"></i> <span
+                                                data-i18n="finance.category_summary">카테고리별 지출 요약</span>
+                                        </h4>
+                                        <div class="premium-chart-container">
+                                            <div class="donut-wrap">
+                                                <canvas id="finance-donut-chart"></canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="premium-list-section">
+                                        <h4 class="premium-section-title">
+                                            <i class="fas fa-receipt"></i> <span data-i18n="finance.recent_list">최근
+                                                가계부 지출 내역</span>
+                                        </h4>
+                                        <div id="finance-recent-list" class="premium-list-container">
+                                            <!-- Items generated by JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 8. Weekly View (Right) -->
+                            <div class="page-inner view-content view-weekly weekly-view-right" id="weekly-right-view"
+                                style="display: none; flex-direction: column; height: 100%;">
+
+                                <!-- Weekly View Right Content -->
+                                <!-- Weekly Header Area - Placeholder for alignment with left page -->
+                                <div class="weekly-header"
+                                    style="margin-bottom: 10px; text-transform: uppercase; flex-shrink: 0; visibility: hidden; pointer-events: none; justify-content: center;">
+                                    <div style="text-align: center;">
+                                        <div
+                                            style="font-size: 1.5rem; font-family: 'Outfit', sans-serif; font-weight: 300; color: #5d4a3e; letter-spacing: 2px;">
+                                            PLACEHOLDER</div>
+                                        <div
+                                            style="font-size: 0.72rem; color: #8b7355; letter-spacing: 1px; margin-top: 2px;">
+                                            ( WEEK )</div>
+                                    </div>
+                                </div>
+
+
+                                <!-- 주간 캘린더 THU ~ SUN -->
+
+                                <div class="weekly-grid"
+                                    style="display: flex; flex: 1; min-height: 0; border-top: 1px solid rgba(139,94,60,0.2); border-left: 1px solid rgba(139,94,60,0.2);">
+
+                                    <!-- THU -->
+
+                                    <div class="weekly-col">
+
+                                        <div class="w-col-header">
+
+                                            <span class="w-date">5</span>
+
+                                            <span class="w-day">THU</span>
+
+                                        </div>
+
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-thu-task-1"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-thu-task-2"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-thu-task-3"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-thu-task-4"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-thu-event-1"></div>
+                                            <div class="w-event" contenteditable="true" id="w-thu-event-2"></div>
+                                            <div class="w-event" contenteditable="true" id="w-thu-event-3"></div>
+                                        </div>
+
+                                        <div class="w-meals">
+
+                                            <div contenteditable="true" id="w-thu-meal-1"></div>
+
+                                            <div contenteditable="true" id="w-thu-meal-2"></div>
+
+                                            <div contenteditable="true" id="w-thu-meal-3"></div>
+
+                                            <div contenteditable="true" id="w-thu-meal-4"></div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- FRI -->
+
+                                    <div class="weekly-col">
+
+                                        <div class="w-col-header">
+
+                                            <span class="w-date">6</span>
+
+                                            <span class="w-day">FRI</span>
+
+                                        </div>
+
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-fri-task-1"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-fri-task-2"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-fri-task-3"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-fri-task-4"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-fri-event-1"></div>
+                                            <div class="w-event" contenteditable="true" id="w-fri-event-2"></div>
+                                            <div class="w-event" contenteditable="true" id="w-fri-event-3"></div>
+                                        </div>
+
+                                        <div class="w-meals">
+
+                                            <div contenteditable="true" id="w-fri-meal-1" style="opacity:0.3;">
+                                            </div>
+
+                                            <div contenteditable="true" id="w-fri-meal-2" style="opacity:0.3;">
+                                            </div>
+
+                                            <div contenteditable="true" id="w-fri-meal-3" style="opacity:0.3;">
+                                            </div>
+
+                                            <div contenteditable="true" id="w-fri-meal-4" style="opacity:0.3;">
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- SAT -->
+                                    <div class="weekly-col">
+                                        <div class="w-col-header">
+                                            <span class="w-date">7</span>
+                                            <i class="w-icon"></i>
+                                            <span class="w-day">SAT</span>
+                                        </div>
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sat-task-1"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sat-task-2"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sat-task-3"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sat-task-4"></span>
+                                            </div>
+                                        </div>
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-sat-event-1"></div>
+                                        </div>
+                                        <div class="w-meals">
+                                            <div style="opacity:0.3;"></div>
+                                            <div style="opacity:0.3;"></div>
+                                            <div style="opacity:0.3;"></div>
+                                            <div style="opacity:0.3;"></div>
+                                        </div>
+                                    </div>
+                                    <!-- SUN -->
+                                    <div class="weekly-col"
+                                        style="background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212,175,55,0.03) 10px, rgba(212,175,55,0.03) 20px);">
+                                        <div class="w-col-header">
+                                            <span class="w-date">8</span>
+                                            <i class="w-icon"></i>
+                                            <span class="w-day">SUN</span>
+                                        </div>
+                                        <div class="w-tasks">
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sun-task-1"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sun-task-2"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sun-task-3"></span>
+                                            </div>
+                                            <div class="w-task"><input type="checkbox" class="w-chk">
+                                                <span contenteditable="true" id="w-sun-task-4"></span>
+                                            </div>
+                                        </div>
+                                        <div class="w-events-area">
+                                            <div class="w-event" contenteditable="true" id="w-sun-event-1"></div>
+                                        </div>
+                                        <div class="w-meals"></div>
+                                    </div>
+                                </div>
+                                <!-- 해빗 트래커 및 메모 영역 -->
+                                <div class="weekly-bottom-area"
+                                    style="display:flex; gap:16px; margin-top:10px; border-top:1px solid rgba(139,94,60,0.2); padding-top:8px; flex-shrink:0; position:relative;">
+                                    <div style="flex:1;">
+                                        <div class="w-sec-title">NOTES</div>
+                                        <textarea id="weekly-bottom-notes-textarea"
+                                            style="width:100%; height:60px; background:transparent; border:none; outline:none; font-family:'Outfit',sans-serif; resize:none; line-height:1.5rem; color:#5d4a3e; font-size:0.72rem;"
+                                            placeholder="자유롭게 추가 메모를 남겨보세요..."></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="multimedia-layer" id="multimedia-layer-right"></div>
+                            <canvas class="drawing-canvas"></canvas>
+                        </div>
+                        <button class="page-nav-btn prev" id="btn-prev-page" title="이전 페이지"><i
+                                class="fas fa-chevron-left"></i></button>
+                        <button class="page-nav-btn next" id="btn-next-page" title="다음 페이지"><i
+                                class="fas fa-chevron-right"></i></button>
+
+                        <!-- Floating Text Toolbar (Moved outside pages) -->
+                        <div id="float-text-toolbar" class="floating-text-toolbar hidden">
+                            <button class="t-tool-btn" id="t-bold" title="굵게"><i class="fas fa-bold"></i></button>
+                            <button class="t-tool-btn" id="t-italic" title="기울임"><i class="fas fa-italic"></i></button>
+                            <button class="t-tool-btn" id="t-underline" title="밑줄"><i
+                                    class="fas fa-underline"></i></button>
+                            <div class="t-tool-separator"></div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                                <i class="fas fa-font" style="font-size: 0.6rem; color: #8b7355;"></i>
+                                <input type="color" id="t-text-color" class="t-color-input" title="글자 색상"
+                                    value="#5d4a3e">
+                            </div>
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                                <i class="fas fa-fill-drip" style="font-size: 0.6rem; color: #8b7355;"></i>
+                                <input type="color" id="t-bg-color" class="t-color-input" title="배경 색상" value="#ffffff">
+                            </div>
+                            <div class="t-tool-separator"></div>
+                            <button class="t-tool-btn" id="t-close" title="닫기"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Notes Layer -->
+    <div id="sticky-notes-layer" style="
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        "></div>
+
+    <!-- Memo Selector Menu -->
+    <div id="memo-selector-menu" class="memo-selector-wrap">
+        <div class="memo-preview-item type-1"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 1}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-2"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 2}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-3"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 3}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-4"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 4}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-5"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 5}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-6"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 6}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-7"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 7}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-8"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 8}); window.UI.hideMemoSelector();}"></div>
+        <div class="memo-preview-item type-9"
+            onclick="if(window.UI){window.UI.createStickyNote({memoType: 9}); window.UI.hideMemoSelector();}"></div>
+    </div>
+
+    <!-- Standalone Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="settings-book-container">
+            <button id="btn-close-settings" class="settings-close-x">&times;</button>
+            <div class="settings-book">
+                <div class="settings-page settings-page-left">
+                    <div class="settings-content">
+                        <header class="settings-header">
+                            <h3>USER PROFILE</h3>
+                            <h3 data-i18n="settings.user_profile">USER PROFILE</h3>
+                        </header>
+                        <div class="settings-form">
+                            <div class="settings-section"
+                                style="margin-bottom: 30px; border-bottom: 1px dashed #eee; padding-bottom: 20px;">
+                                <h4 style="font-size: 0.8rem; color: #548ba1; margin-bottom: 15px;">
+                                    <i class="fas fa-cloud"></i> <span data-i18n="settings.cloud_sync">CLOUD
+                                        SYNC</span>
+                                </h4>
+                                <div id="auth-status-container">
+                                    <p style="font-size: 0.8rem; color: #888; margin-bottom: 12px;">
+                                        로그인하시면 다른 기기에서도 데이터를 동기화할 수 있습니다.
+                                        데이터는 클라우드에 안전하게 저장됩니다.
+                                    </p>
+
+                                    <!-- Email Login Form -->
+                                    <div style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px;">
+                                        <input type="email" id="login-email" placeholder="이메일 주소" style="width: 100%; padding: 10px; border: 1px solid #ddd;
+                                border-radius: 8px; font-size: 0.9rem;">
+                                        <input type="password" id="login-password" placeholder="비밀번호" style="width: 100%; padding: 10px; border: 1px solid #ddd;
+                                border-radius: 8px; font-size: 0.9rem;">
+                                        <div style="display: flex; gap: 8px; margin-top: 5px;">
+                                            <button id="btn-login-email" class="btn-primary"
+                                                style="flex: 1; padding: 10px; font-size: 0.9rem; border-radius: 8px; background: #548ba1;">로그인</button>
+                                            <button id="btn-signup-email" class="btn-primary"
+                                                style="flex: 1; padding: 10px; font-size: 0.9rem; border-radius: 8px; background: #27ae60;">회원가입</button>
+                                        </div>
+                                    </div>
+
+                                    <div style="text-align: center; margin: 15px 0; color: #ccc; font-size: 0.8rem;">
+                                        ---
+                                        또는 SNS 계정으로 로그인</div>
+
+                                    <button id="btn-login-google" class="btn-primary"
+                                        style="width: 100%; background: #4285f4; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 8px;">
+                                        <i class="fab fa-google"></i> Google 로그인
+                                    </button>
+                                </div>
+                                <div id="user-info-container" class="hidden">
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                                        <img id="user-photo" src=""
+                                            style="width: 32px; height: 32px; border-radius: 50%; background: #eee;">
+                                        <div>
+                                            <div id="user-email"
+                                                style="font-size: 0.85rem; font-weight: 700; color: #333;">
+                                                email@gmail.com</div>
+                                            <div style="font-size: 0.7rem; color: #27ae60;">
+                                                <i class="fas fa-check-circle"></i>
+                                                데이터가 클라우드와 동기화되었습니다.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button id="btn-logout" class="btn-reset-danger" style="width: 100%;">로그아웃</button>
+                                </div>
+                            </div>
+
+                            <div class="preview-note" style="margin-top: 20px;">
+                                <p>회원가입 후 로그인하시면 당신의 소중한 일기 데이터를 안전하게 동기화하고 언제 어디서나 확인하실 수 있습니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-book-spine"></div>
+                <div class="settings-page settings-page-right">
+                    <div class="settings-content">
+                        <header class="settings-header">
+                            <h3>APP SYSTEM</h3>
+                            <h3 data-i18n="settings.app_system">APP SYSTEM</h3>
+                        </header>
+                        <div class="settings-form">
+                            <div class="setting-item">
+                                <label for="set-font-size">기본 글꼴 크기 설정</label>
+                                <label for="set-font-size" data-i18n="settings.font_size_label">기본 글꼴 크기
+                                    설정</label>
+                                <select id="set-font-size">
+                                    <option value="small">작게 (Small)</option>
+                                    <option value="medium" selected>보통 (Medium)</option>
+                                    <option value="large">크게 (Large)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="set-language" data-i18n="settings.language">언어
+                                    (Language)</label>
+                                <select id="set-language">
+                                    <option value="ko" data-i18n="settings.language.ko">한국어
+                                    </option>
+                                    <option value="en" data-i18n="settings.language.en">English
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="setting-item" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+                                <label for="set-dark-mode">다크 모드 (Dark Mode)</label>
+                                <input type="checkbox" id="set-dark-mode" style="width: auto; cursor: pointer;">
+                            </div>
+
+                            <div class="settings-section"
+                                style="margin-top: 25px; border-top: 1px dashed #eee; padding-top: 15px;">
+                                <h4 style="font-size: 0.8rem; color: #548ba1; margin-bottom: 12px;">
+                                    <i class="fas fa-tags"></i> EVENT CATEGORIES
+                                    <i class="fas fa-tags"></i> <span data-i18n="settings.event_categories">EVENT
+                                        CATEGORIES</span>
+                                </h4>
+                                <div style="display: flex; gap: 5px; margin-bottom: 15px;">
+                                    <input type="text" id="new-cat-name" placeholder="새 카테고리 이름" style="flex: 1; padding: 6px; font-size: 0.8rem; border: 1px solid #ddd;
+                                border-radius: 4px;">
+                                    <input type="color" id="new-cat-color" value="#d4ebf2"
+                                        style="width: 30px; height: 30px; border: none; padding: 0; background: none; cursor: pointer;">
+                                    <button id="btn-add-category" class="btn-primary"
+                                        style="padding: 6px 12px; font-size: 0.8rem; border-radius: 4px;">추가</button>
+                                </div>
+                                <div id="settings-category-list"
+                                    style="display: flex; flex-direction: column; gap: 5px; max-height: 150px; overflow-y: auto;">
+                                    <!-- Dynamic categories here -->
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="settings-footer" style="position: absolute; bottom: 30px; right: 30px;">
+                            <button id="btn-save-settings" class="btn-primary" data-i18n="settings.save"
+                                style="padding: 12px 30px; font-size: 1rem; border-radius: 10px;">설정
+                                저장</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Dedicated Settings Modal -->
+    <div id="mobile-settings-modal" class="modal hidden"
+        style="z-index: 999999 !important; background: rgba(0,0,0,0.3) !important; padding: 0 !important; align-items: stretch !important; justify-content: stretch !important;">
+        <div class="mobile-settings-container diary-theme"
+            style="display: flex; flex-direction: column; width: 100%; height: 100%; background: #fdfaf0 !important; overflow: hidden; position: relative; border-radius: 0;">
+            <header class="mobile-header"
+                style="display: flex !important; justify-content: space-between !important; align-items: flex-end !important; padding: 45px 25px 20px !important; background: transparent !important; border-bottom: 2px solid #d4c468 !important; flex-shrink: 0 !important; position: static !important; margin: 0 !important; width: 100% !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important;">
+                <div style="display: flex; flex-direction: column;">
+                    <span data-i18n="settings.system_control"
+                        style="font-size: 0.75rem; color: #d4af37; font-weight: 800; letter-spacing: 2px; margin-bottom: 5px; font-family: 'Outfit', sans-serif;">SYSTEM
+                        CONTROL</span>
+                    <h1 style="font-size: 2.2rem !important; color: #333 !important; font-weight: 800 !important; margin: 0 !important; font-family: 'Outfit', sans-serif !important; border: none !important; letter-spacing: -0.5px;"
+                        data-i18n="settings.title">SETTINGS</h1>
+                </div>
+                <button id="m-btn-close-settings"
+                    style="background: #e74c3c !important; border: none !important; color: #fff !important; border-radius: 50% !important; width: 44px !important; height: 44px !important; font-size: 1.8rem !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3) !important; margin-bottom: 5px;">&times;</button>
+            </header>
+
+            <div class="mobile-settings-content"
+                style="flex: 1 !important; overflow-y: auto !important; padding: 25px !important; background: #fdfaf0 !important; background-image: repeating-linear-gradient(transparent, transparent 39px, rgba(93, 74, 62, 0.08) 40px) !important; background-size: 100% 40px !important;">
+                <!-- User Profile Section -->
+                <div class="settings-section"
+                    style="margin-bottom: 35px; border-bottom: 1px dashed rgba(139, 94, 60, 0.2); padding-bottom: 25px;">
+                    <h4
+                        style="font-size: 0.95rem; color: #d4af37; margin-bottom: 15px; font-weight: 800; letter-spacing: 1px; font-family: 'Outfit', sans-serif;">
+                        <i class="fas fa-cloud"></i> <span data-i18n="settings.cloud_sync">CLOUD
+                            SYNC</span>
+                    </h4>
+                    <div id="m-auth-status-container">
+                        <p style="font-size: 0.85rem; color: #5d4a3e; margin-bottom: 15px; line-height: 1.5; font-weight: 600;"
+                            data-i18n="settings.login_desc">
+                            로그인하시면 데이터를 안전하게 동기화할 수 있습니다.
+                        </p>
+                        <div style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;">
+                            <input type="email" id="m-login-email" placeholder="Email" class="dark-input"
+                                data-i18n="settings.login_email_placeholder" data-i18n-attr="placeholder">
+                            <input type="password" id="m-login-password" placeholder="Password" class="dark-input"
+                                data-i18n="settings.login_password_placeholder" data-i18n-attr="placeholder">
+                            <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                <button id="m-btn-login-email" class="btn-primary" data-i18n="settings.login"
+                                    style="flex: 1; padding: 12px; font-size: 0.9rem; border-radius: 10px; background: #f1c40f; color: #000;">Login</button>
+                                <button id="m-btn-signup-email" class="btn-primary" data-i18n="settings.signup"
+                                    style="flex: 1; padding: 12px; font-size: 0.9rem; border-radius: 10px; background: #27ae60;">Sign
+                                    Up</button>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0; color: #666; font-size: 0.8rem;"
+                            data-i18n="settings.or">--- OR ---</div>
+                        <button id="m-btn-login-google" class="btn-primary"
+                            style="width: 100%; background: #4285f4; border-radius: 10px; padding: 12px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <i class="fab fa-google"></i> <span data-i18n="settings.login_google">Google
+                                Login</span>
+                        </button>
+                    </div>
+                    <div id="m-user-info-container" class="hidden">
+                        <div
+                            style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 12px;">
+                            <img id="m-user-photo" src=""
+                                style="width: 55px; height: 55px; border-radius: 50%; border: 3px solid #f1c40f; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+                            <div style="flex: 1; overflow: hidden;">
+                                <div id="m-user-email"
+                                    style="font-size: 1rem; font-weight: 800; color: #333; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; font-family: 'Outfit', sans-serif;">
+                                </div>
+                                <div style="font-size: 0.8rem; color: #27ae60; margin-top: 4px;"><i
+                                        class="fas fa-check-circle"></i> Cloud Synced</div>
+                            </div>
+                        </div>
+                        <button id="m-btn-logout" class="btn-primary" data-i18n="settings.logout"
+                            style="width: 100%; background: rgba(231, 76, 60, 0.2); color: #e74c3c; border: 1px solid rgba(231, 76, 60, 0.3); border-radius: 10px; padding: 12px;">Logout</button>
+                    </div>
+                </div>
+
+                <!-- App System Section -->
+                <div class="settings-section" style="margin-bottom: 35px;">
+                    <h4
+                        style="font-size: 0.95rem; color: #d4af37; margin-bottom: 15px; font-weight: 800; letter-spacing: 1px; font-family: 'Outfit', sans-serif;">
+                        <i class="fas fa-cog"></i> <span data-i18n="settings.app_system">APP
+                            SYSTEM</span>
+                    </h4>
+
+                    <div class="setting-item" style="margin-bottom: 25px;">
+                        <label for="m-set-font-size" data-i18n="settings.font_size_label"
+                            style="display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; font-weight: 700;">Default
+                            Font Size</label>
+                        <select id="m-set-font-size" class="dark-select">
+                            <option value="small" data-i18n="settings.font_size.small_desc">Small
+                            </option>
+                            <option value="medium" selected data-i18n="settings.font_size.medium_desc">Medium
+                            </option>
+                            <option value="large" data-i18n="settings.font_size.large_desc">Large
+                            </option>
+                        </select>
+                    </div>
+                    <div class="setting-item" style="margin-bottom: 25px;">
+                        <label for="m-set-language"
+                            style="display: block; font-size: 0.85rem; color: #888; margin-bottom: 8px; font-weight: 700;"
+                            data-i18n="settings.language">Language</label>
+                        <select id="m-set-language" class="dark-select">
+                            <option value="ko" data-i18n="settings.language.ko">한국어</option>
+                            <option value="en" data-i18n="settings.language.en">English</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px;">
+                        <label for="m-set-dark-mode" style="display: block; font-size: 0.85rem; color: #888; font-weight: 700;">Dark Mode</label>
+                        <input type="checkbox" id="m-set-dark-mode" style="width: 25px; height: 25px; cursor: pointer;">
+                    </div>
+
+                    <div class="settings-section"
+                        style="margin-top: 25px; border-top: 1px dashed rgba(139, 94, 60, 0.2); padding-top: 25px; border-bottom: 1px dashed rgba(139, 94, 60, 0.2); padding-bottom: 25px; margin-bottom: 35px;">
+                        <h4
+                            style="font-size: 0.95rem; color: #d4af37; margin-bottom: 15px; font-weight: 800; letter-spacing: 1px; font-family: 'Outfit', sans-serif;">
+                            <i class="fas fa-tags"></i> <span data-i18n="settings.event_categories">EVENT
+                                CATEGORIES</span>
+                        </h4>
+                        <div style="display: flex; gap: 8px; margin-bottom: 15px;">
+                            <input type="text" id="m-new-cat-name" placeholder="New Category Name" class="dark-input"
+                                style="flex: 1;" data-i18n="settings.add_category.placeholder"
+                                data-i18n-attr="placeholder">
+                            <input type="color" id="m-new-cat-color" value="#d4ebf2"
+                                style="width: 40px; height: 40px; border: none; padding: 0; background: none; cursor: pointer;">
+                            <button id="m-btn-add-category" class="btn-primary" data-i18n="settings.add_category"
+                                style="padding: 0 15px; font-size: 0.9rem; border-radius: 10px; background: #f1c40f; color: #000;">Add</button>
+                        </div>
+                        <div id="m-settings-category-list"
+                            style="display: flex; flex-direction: column; gap: 8px; max-height: none; overflow-y: visible;">
+                            <!-- Dynamic categories here -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <div style="height: 120px;"></div> <!-- Bottom spacer -->
+            </div>
+
+            <div class="settings-footer"
+                style="padding: 15px 25px 30px; background: #fdfaf0; border-top: 2px solid #d4c468; position: absolute; bottom: 0; width: 100%; box-shadow: 0 -10px 30px rgba(0,0,0,0.05); z-index: 1000;">
+                <button id="m-btn-save-settings" class="btn-primary" data-i18n="settings.save"
+                    style="width: 100%; padding: 18px; border-radius: 12px; background: #d4af37; color: #fff; font-weight: 800; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); border: none; letter-spacing: 1px; text-transform: uppercase;">
+                    Save Settings
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBRk6X6rtV3zLHpR28MzU43vg0vqcIVyl4",
+            authDomain: "diary1-7631d.firebaseapp.com",
+            projectId: "diary1-7631d",
+            storageBucket: "diary1-7631d.firebasestorage.app",
+            messagingSenderId: "1077741490656",
+            appId: "1:1077741490656:web:df96fc46fd3d92ab905b85",
+            measurementId: "G-2G9WYHNLXF"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Export to Global
+        window.db = db;
+        window.auth = auth;
+        window.FirebaseSDK = {
+            onAuthStateChanged,
+            signInWithPopup,
+            GoogleAuthProvider,
+            signOut,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            doc,
+            setDoc,
+            getDoc
+        };
+        console.log("Firebase initialized");
+    </script>
+
+    <script src="js/calendar.js"></script>
+    <script src="js/exercise.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/sticker.js"></script>
+    <script src="js/weekly.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="main.js"></script>
+    <script src="js/text-toolbar.js"></script>
+    <script src="js/galaxy-mobile.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,520 @@
+﻿/* Wall Hanging Calendar Styling */
+
+.mini-calendar {
+    width: 240px;
+    min-height: 280px;
+    /* 320px?먯꽌 媛먯냼 */
+    background: #fdfaf0;
+    border: 5px solid var(--wood-main);
+    border-radius: 3px;
+    padding: 20px 20px 15px 20px;
+    /* ?⑤뵫 異뺤냼 */
+    box-shadow:
+        4px 8px 25px rgba(0, 0, 0, 0.45),
+        inset 0 0 15px rgba(0, 0, 0, 0.06);
+    font-family: 'Nanum Myeongjo', serif;
+    position: relative;
+    transform: none;
+}
+
+/* Hanging Nail & String Effect */
+.mini-calendar::before {
+    content: '';
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 12px;
+    background: #444;
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+.mini-calendar::after {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 80px;
+    height: 40px;
+    border: 1.5px solid #777;
+    border-bottom: none;
+    transform: translateX(-50%) perspective(150px) rotateX(45deg);
+    z-index: 5;
+}
+
+#desk-calendar {
+    position: absolute;
+    top: 100px;
+    /* Using fixed pixels to ensure it stays high enough above the furniture */
+    left: calc(75% + 40px);
+    /* Centered relative to the 280px wide desk */
+    z-index: 10;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    /* 12px?먯꽌 媛먯냼 */
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 4px;
+    /* 6px?먯꽌 媛먯냼 */
+}
+
+.cal-btn {
+    background: none;
+    border: none;
+    color: var(--wood-dark);
+    cursor: pointer;
+    font-size: 14px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.cal-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.cal-btn:active {
+    transform: scale(0.9);
+}
+
+.calendar-header .month-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--wood-dark);
+    font-family: 'Nanum Myeongjo', serif;
+    letter-spacing: 0.5px;
+    flex: 1;
+    text-align: center;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2px;
+}
+
+.calendar-day-label {
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-weight: 700;
+    padding-bottom: 4px;
+}
+
+/* ?쇱슂??1踰덉㎏ ?? 鍮④컙??*/
+.calendar-grid .calendar-day-label:nth-child(7n+1) {
+    color: #a30000;
+}
+
+/* ?좎슂??7踰덉㎏ ?? ?뚮???*/
+.calendar-grid .calendar-day-label:nth-child(7n+7) {
+    color: #2256be;
+}
+
+/* ?좎쭨 ?: ?쇰꺼 7媛??댄썑 ?쒖옉, ?쇱슂????泥レ㎏ 移? = 7n+8 */
+.calendar-grid>*:nth-child(7n+8) {
+    color: #a30000;
+}
+
+/* ?좎쭨 ?: ?좎슂????7踰덉㎏ 移? = 7n+14 */
+.calendar-grid>*:nth-child(7n+14) {
+    color: #2256be;
+}
+
+/* ?ㅻⅨ ???좎쭨 ?됱긽 ?ㅻ쾭?쇱씠??*/
+.calendar-grid .calendar-day.other-month {
+    opacity: 0.35;
+}
+
+
+.calendar-day {
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border-radius: 50%;
+    color: #222;
+    cursor: default;
+    position: relative;
+}
+
+/* ?됱뿰???먮굦??O, X 留덊겕 */
+.crayon-mark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    font-family: 'Nanum Pen Script', cursive;
+    font-size: 28px;
+    /* ?ш린瑜?異⑸텇???ш쾶 */
+    font-weight: bold;
+    color: #e63946;
+    /* 鍮④컙???됱뿰???먮굦 */
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.85;
+    text-shadow: 1px 1px 2px rgba(230, 57, 70, 0.4);
+    z-index: 1;
+}
+
+.mark-o {
+    transform: translate(-50%, -50%) rotate(5deg) scale(1.1);
+}
+
+.mark-x {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.9);
+    filter: blur(0.2px) contrast(1.2);
+}
+
+/* ?ㅻ뒛 ?좎쭨 ?섏씠?쇱씠??*/
+.calendar-day.today {
+    background: #23150d;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Event Labels in Desktop Calendar */
+.calendar-events-wrap {
+    width: 100%;
+    margin-top: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow: hidden;
+    max-height: 25px;
+    /* 怨듦컙 ?쒗븳 */
+}
+
+.calendar-event-label {
+    font-size: 7px;
+    padding: 1px 2px;
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+    text-align: left;
+}
+
+.calendar-day .day-num {
+    z-index: 2;
+}
+
+/* Diary Calendar Event Styles */
+.diary-cal-events-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.diary-cal-event {
+    font-size: 0.65rem;
+    padding: 3px 6px;
+    border-radius: 0;
+    /* Square corners */
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    min-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.diary-cal-event:hover {
+    filter: brightness(0.9);
+    transform: translateY(-1px);
+}
+
+/* ?곗냽 ?쇱젙 ?곌껐 ?ㅽ???*/
+.diary-cal-event.conn-start {
+    margin-right: 0;
+    z-index: 1;
+}
+
+.diary-cal-event.conn-mid {
+    margin-left: 0;
+    margin-right: 0;
+    z-index: 1;
+}
+
+.diary-cal-event.conn-end {
+    margin-left: 0;
+    z-index: 1;
+}
+
+.diary-cal-events-container {
+    overflow: visible;
+    /* 留덉쭊 ?뺤옣??蹂댁씠?꾨줉 */
+}
+
+/* Category Colors - Pastel Tones */
+.type-study {
+    background-color: #d4ebf2;
+}
+
+.type-routine {
+    background-color: #e2f0cb;
+}
+
+.type-appointment {
+    background-color: #fbcce7;
+}
+
+.type-etc {
+    background-color: #e1bee7;
+}
+
+/* ?섎㈃ - ?뚰봽?쇰끂 釉붾（ */
+.type-sleep {
+    background-color: #d2dcf5;
+}
+
+/* ?대룞 - ?뚯뒪??肄붾엫 */
+.type-exercise {
+    background-color: #ffd2d2;
+}
+
+/* 蹂대씪 怨꾩뿴 */
+
+/* ?ㅻ뒛 ?좎쭨 ?꾨줈 留덊겕媛 ????留덊겕 ?됱긽 諛섏쟾?대굹 蹂댁젙 */
+.calendar-day.today .crayon-mark {
+    color: #ff9f43;
+    /* ?ㅻ뒛 ?좎쭨?먮뒗 二쇳솴?????ㅻⅨ ??異붿쿇?섍굅??鍮④컯???좎???媛?낆꽦 泥댄겕 */
+    text-shadow: none;
+}
+
+/* Quick Event Adder Styling */
+.btn-event-quick-add {
+    background: #5d4a3e;
+    color: white;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-event-quick-add:hover {
+    background: #8b5e3c;
+    transform: scale(1.05);
+}
+
+.event-quick-editor {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 480px;
+    max-width: 90%;
+    max-height: 90vh;
+    background: #fff;
+    border: 2px solid #5d4a3e;
+    border-radius: 16px;
+    z-index: 10001;
+    /* Above diary modal (9000) */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    overflow-y: auto;
+    overflow-x: hidden;
+    animation: eqPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes eqPop {
+    from {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.eq-header {
+    background: #5d4a3e;
+    color: white;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.btn-eq-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.eq-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.eq-row {
+    display: flex;
+    gap: 12px;
+}
+
+.eq-row .eq-field {
+    flex: 1;
+}
+
+.eq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.eq-field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5d4a3e;
+    margin-left: 4px;
+}
+
+.eq-field input,
+.eq-field select {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.btn-eq-save {
+    margin-top: 10px;
+    padding: 14px;
+    background: #a2d2ff;
+    border: none;
+    border-radius: 10px;
+    color: #333;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-eq-save:hover {
+    background: #bee1ff;
+    transform: translateY(-2px);
+}
+
+.btn-eq-delete {
+    padding: 12px;
+    background: #ffb7b2;
+    border: none;
+    border-radius: 10px;
+    color: #333;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-eq-delete:hover {
+    background: #ff9a92;
+    transform: translateY(-2px);
+}
+
+.btn-eq-delete.hidden {
+    display: none;
+}
+
+.event-quick-editor.hidden {
+    display: none;
+}
+
+.btn-header-quick-add {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.view-calendar .btn-header-quick-add {
+    top: 15px;
+    right: 15px;
+}
+
+#finance-editor-window,
+#exercise-editor-window {
+    z-index: 10002 !important;
+    position: fixed !important;
+    background: #fff !important;
+}
+
+.btn-exe-delete,
+.btn-fin-delete {
+    background: #ffb7b2 !important;
+    border: none !important;
+    color: #d63031 !important;
+    border-radius: 25px !important;
+    padding: 10px 20px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.2s !important;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.btn-exe-delete:hover,
+.btn-fin-delete:hover {
+    background: #ff9a92 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(214, 48, 49, 0.2);
+}
+
+.fin-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.btn-fin-save {
+    flex: 1;
+    background: #a2d2ff !important;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}

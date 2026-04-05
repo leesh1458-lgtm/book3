@@ -1,0 +1,1493 @@
+/* Study Room & Bookshelf Design */
+
+:root {
+    --wood-main: #3e2719;
+    --wood-dark: #23150d;
+    --wood-light: #4e3425;
+    --wood-accent: #6d4c35;
+    --wood-mid: #2c1a0f;
+    --shadow-deep: rgba(0, 0, 0, 0.8);
+    --shadow-soft: rgba(0, 0, 0, 0.5);
+    --lamp-glow: rgba(255, 243, 176, 0.3);
+}
+
+.study-room {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at 70% 30%, #34495e 0%, #0d1a26 100%);
+    transform-style: preserve-3d;
+    flex-shrink: 0;
+}
+
+/* Room Slider Container */
+.study-room-slider {
+    display: flex;
+    width: 200vw;
+    height: 100vh;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Navigation Controls */
+.room-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2000;
+    font-size: 24px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.room-nav:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.nav-prev {
+    left: 20px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-next {
+    right: 20px;
+}
+
+/* ==========================================
+   MODERN SOLID WALNUT DESK - PHOTO REPRODUCTION
+   Straight Legs & Thick Top Design
+   ========================================== */
+/* ==========================================
+   MODERN DESK - BALANCED COMPOSITION
+   ========================================== */
+
+.desk-area {
+    position: absolute;
+    bottom: 35vh;
+    /* Lowered independently of floor */
+    /* Unified standard: Measurement from bottom */
+    left: 75%;
+    width: 320px;
+    height: 25vh;
+    /* Unified standard: Height in vh */
+    z-index: 60;
+    pointer-events: none;
+    transform: rotateY(-1deg);
+}
+
+.retro-desk-system {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    pointer-events: auto;
+    filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.45));
+}
+
+.desk-assembly {
+    position: relative;
+    width: 100%;
+    /* 자식 3D 변환을 위한 perspective */
+    perspective: 800px;
+}
+
+/* 1. Perspective Top Surface */
+.desk-unit::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: -4px;
+    right: -4px;
+    height: 40px;
+    /* Further reduced depth */
+    background: linear-gradient(to bottom, #7a5a40, #6d452d);
+    border: 1px solid #3d2618;
+    clip-path: polygon(7% 0%, 93% 0%, 100% 100%, 0% 100%);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.2),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+    z-index: 15;
+}
+
+/* Front Edge Thickness */
+.desk-unit::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -4px;
+    right: -4px;
+    height: 6px;
+    background: #5d3a24;
+    border-bottom: 2px solid #3d2618;
+    z-index: 25;
+}
+
+/* 2. Slim Integrated Drawers */
+.desk-unit {
+    width: 100%;
+    height: 30px;
+    /* Slimmer as per the new reference */
+    background: #5d3a24;
+    border: 1px solid #3d2618;
+    display: flex;
+    padding: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.desk-unit .drawer {
+    flex: 1;
+    height: 100%;
+    background: #5d3a24;
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.desk-unit .drawer:last-child {
+    border-right: none;
+}
+
+/* 3. Solid Straight Legs */
+.legs-set {
+    position: absolute;
+    top: 30px;
+    /* Starts below the drawers */
+    width: 100%;
+    height: 180px;
+    z-index: 5;
+}
+
+.leg {
+    position: absolute;
+    width: 22px;
+    /* Thick, straight legs at corners */
+    height: 180px;
+    background: linear-gradient(to right, #4a2e1d, #2c1a0f, #4a2e1d);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Vertical Corner Positioning */
+.l-fl {
+    left: 0;
+    z-index: 20;
+}
+
+.l-fr {
+    right: 0;
+    z-index: 20;
+}
+
+/* Back legs slightly offset for depth */
+.l-bl {
+    left: 12px;
+    top: -8px;
+    width: 18px;
+    filter: brightness(0.6);
+    z-index: 1;
+}
+
+.l-br {
+    right: 12px;
+    top: -8px;
+    width: 18px;
+    filter: brightness(0.6);
+    z-index: 1;
+}
+
+.floor-shadow {
+    position: absolute;
+    bottom: -5px;
+    /* Moved up to match leg ends better */
+    width: 110%;
+    left: -5%;
+    height: 20px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 75%);
+    z-index: -2;
+    filter: blur(10px);
+}
+
+/* Refined Slim Chair - Next to Bookshelf */
+
+
+/* Floor Styling */
+.floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20vh;
+    /* PC Default Height Restored */
+    /* PC Default: Lowered slightly as requested */
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.25) 0%, transparent 20%),
+        repeating-linear-gradient(90deg,
+            #8b5e3c 0px, #8b5e3c 118px,
+            #7a5a40 120px);
+    border-top: 5px solid rgba(0, 0, 0, 0.4);
+    box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+body.light-mode {
+    background-color: #eee !important;
+}
+
+body.light-mode .study-room {
+    background: radial-gradient(circle at 70% 30%, #fefefe 0%, #e9ecef 100%) !important;
+}
+
+body.light-mode .wallpaper {
+    background-color: #ffffff !important;
+    background-image: 
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 80px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 80px) !important;
+    opacity: 1 !important;
+}
+
+/* 집중 모드: 벽지 색상을 더 어둡게 하여 흰색 책상과 확실한 대비 효과를 줌 */
+body.focus-mode.light-mode .wallpaper {
+    background: radial-gradient(circle at center, #dee2e6 0%, #adb5bd 100%) !important;
+    background-image: none !important; 
+}
+
+body.light-mode .floor {
+    background: 
+        linear-gradient(rgba(255, 255, 255, 0.4) 0%, transparent 20%),
+        repeating-linear-gradient(90deg,
+            #eaddca 0px, #eaddca 118px,
+            #d6cbb0 120px) !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+    box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light-mode .bookshelf-classic {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12) !important;
+    border-color: #dee2e6 !important;
+    background: #dee2e6 !important;
+}
+
+body.light-mode .retro-desk-system {
+    filter: none !important; /* Remove heavy drop-shadow */
+}
+
+/* Light Mode: Flattened White Desk */
+body.light-mode .desk-unit,
+body.light-mode .drawer {
+    background: #ffffff !important;
+    border-color: #dee2e6 !important;
+    box-shadow: none !important;
+}
+
+/* 집중 모드: 책상 서랍 하단에 입체적인 그림자를 주어 벽과 분리 */
+body.focus-mode.light-mode .desk-unit {
+    box-shadow: 0 10px 80px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 집중 모드: 책상 상판 테두리를 더 선명하게 하여 배경과 경계를 확실히 함 */
+/* 집중 모드: 책상 상판 테두리를 모든 모서리(경사면 포함)에 아주 선명하게 표시 */
+body.focus-mode.light-mode .desk-unit::before {
+    background: #ffffff !important;
+    border: none !important; 
+    /* 사다리꼴 외곽선을 따라 아주 선명한 진회색 실선을 생성 */
+    filter: 
+        drop-shadow(1px 1px 0px rgba(0,0,0,0.3)) 
+        drop-shadow(-1px -1px 0px rgba(0,0,0,0.3))
+        drop-shadow(1px -1px 0px rgba(0,0,0,0.3))
+        drop-shadow(-1px 1px 0px rgba(0,0,0,0.3));
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+body.light-mode .desk-unit::after {
+    background: #ffffff !important;
+    border-bottom: 2px solid #dee2e6 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .desk-unit::before {
+    background: #fdfdfd !important;
+    border: 1px solid #dee2e6 !important;
+    box-shadow: none !important;
+}
+
+body.light-mode .leg {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #dee2e6 !important;
+}
+
+body.light-mode .desk-area {
+    filter: none !important;
+}
+
+/* Light Mode: Unified Modern Gray Bookshelf Frame */
+body.light-mode .bookshelf-classic {
+    background: #cfcfcf !important;
+    border-color: #cfcfcf !important; /* Unified with top/bottom */
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1) !important;
+}
+
+
+body.light-mode .bookshelf-classic::before {
+    background: #cfcfcf !important; /* Unified solid gray top cap */
+    border-bottom: 2px solid rgba(0,0,0,0.1) !important;
+    box-shadow: none !important;
+}
+
+
+body.light-mode .bookshelf-footer {
+    background: linear-gradient(to bottom, #cfcfcf 0%, #bcbcbc 100%) !important;
+    border-top: 2px solid #eeeeee !important;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05) !important;
+}
+
+body.light-mode .shelf-row {
+    background: #e6e6e6 !important;
+    box-shadow: inset 0 15px 25px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.light-mode .shelf-row::after {
+    background: #cfcfcf !important;
+    border-top: 1px solid #eeeeee !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important;
+}
+
+body.light-mode .shelf-pillar {
+    background: #cfcfcf !important; /* Unified solid gray with horizontal bars */
+    border-left: 1px solid rgba(255,255,255,0.2) !important;
+    border-right: 1px solid rgba(0,0,0,0.05) !important;
+    box-shadow: none !important;
+}
+
+
+
+body.light-mode .shelf-compartment::before {
+    background: linear-gradient(to bottom, #eeeeee 0%, #d1d1d1 100%) !important;
+    border-top: 1px solid rgba(255,255,255,0.5) !important;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+body.light-mode .shelf-compartment::after {
+    background: linear-gradient(to right, rgba(0,0,0,0.03) 0%, transparent 100%) !important;
+}
+
+/* Updated Sync for Mobile */
+body.light-mode .mobile-shelf-shelf {
+    background: #e5e5e5 !important;
+    border-bottom: 2px solid #d1d1d1 !important;
+}
+
+body.light-mode .mobile-shelf-floor-deco {
+    background: linear-gradient(to bottom, #eeeeee 0%, #d1d1d1 100%) !important;
+    border-top: 1px solid #adb5bd !important;
+}
+
+body.light-mode .shelf-compartment::after {
+    display: none !important;
+}
+
+body.light-mode .books-container::before {
+    display: none !important;
+}
+
+body.light-mode .bookshelf-header {
+    display: none !important;
+}
+
+
+/* Sync Mobile Light Mode */
+body.light-mode .mobile-shelf-row {
+    border-bottom: 20px solid #dee2e6 !important;
+    background: #fdfdfd !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02) !important;
+}
+
+body.light-mode .mobile-bookshelf {
+    background: #ffffff !important;
+}
+
+
+
+
+/* Classic Ornate Bookshelf Styling */
+.bookshelf-classic {
+    --shelf-edge: 22px;
+    /* 프레임 두께 변수화 */
+    position: absolute;
+    bottom: 15vh;
+    height: 62vh;
+    left: 4%;
+    width: 63%;
+    z-index: 10;
+    background: #1a110a;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-left: var(--shelf-edge) solid #1a110a;
+    border-right: var(--shelf-edge) solid #1a110a;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+    transform-style: preserve-3d;
+    /* 자식 객체들의 3D 위치가 부모 프레임을 넘을 수 있도록 허용 */
+}
+
+/* 서재 최상단 깔끔한 일체형 상판 */
+.bookshelf-classic::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--shelf-edge) * -1);
+    left: calc(var(--shelf-edge) * -1);
+    right: calc(var(--shelf-edge) * -1);
+    height: var(--shelf-edge);
+    background: #1a110a;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+body.is-tablet .floor {
+    height: 22vh;
+    /* Tablet: Lower floor to maximize wall space */
+}
+
+body.is-tablet .bookshelf-classic {
+    --shelf-edge: 20px;
+    /* 태블릿에서는 슬림하게 */
+    width: 72% !important;
+    left: 2% !important;
+    bottom: 18vh !important;
+    /* 바닥 층을 살짝 낮춰서 서재 영역 확대 */
+    height: 76vh !important;
+    /* 서재 세로 길이를 더 늘림 */
+    border-width: var(--shelf-edge) !important;
+}
+
+body.is-mobile .book-spine {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 2px 5px 5px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px 2px !important;
+    /* Restored 3D Rounded Spine Effect */
+    background-image: linear-gradient(to right,
+            rgba(0, 0, 0, 0.3) 0%,
+            rgba(255, 255, 255, 0.15) 15%,
+            transparent 30%,
+            transparent 70%,
+            rgba(0, 0, 0, 0.4) 100%) !important;
+    box-shadow:
+        1px 0 4px rgba(0, 0, 0, 0.4),
+        inset -1px 0 2px rgba(255, 255, 255, 0.1) !important;
+    writing-mode: vertical-rl !important;
+    text-orientation: mixed !important;
+    text-align: center !important;
+    border: none !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+body.is-tablet .desk-area {
+    bottom: 21.5vh !important;
+    left: 76% !important;
+    height: 32vh !important;
+    scale: 1.15 !important;
+}
+
+body.is-tablet .mini-calendar {
+    scale: 1.1;
+    top: 10% !important;
+    right: 4% !important;
+}
+
+.bookshelf-header {
+    display: none;
+    /* 복잡한 몰딩 레이어 제거하여 깔끔하게 정리 */
+}
+
+.bookshelf-header::before {
+    content: "";
+    position: absolute;
+    z-index: 5;
+}
+
+
+.bookshelf-footer {
+    position: relative;
+    height: 48px;
+    /* 서재 전체 폭(100% + 양옆 프레임)에 맞춰 정렬 */
+    width: calc(100% + (var(--shelf-edge) * 2));
+    margin-left: calc(var(--shelf-edge) * -1);
+    background: #1a110a;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    margin-top: -1px;
+    z-index: 150;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+
+
+.shelf-row {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    /* 뒷판 색상을 프레임과 비슷한 톤으로 올려 전체적 색 통일 */
+    background: #120c09;
+    background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 40%);
+    perspective: 1000px;
+    /* 3D 효과를 위한 원근감 추가 */
+    transform-style: preserve-3d;
+
+    /* 선반 전면부(Ledge)를 자식 요소로 분리하여 입체감 조절 */
+    border-bottom: none;
+
+    box-shadow: inset 0 15px 30px rgba(0, 0, 0, 0.6);
+    margin-bottom: 12px;
+    z-index: 50;
+    overflow: visible;
+}
+
+/* 선반 전면부 (Front Ledge) - 어두운 컬러 톤 복원 */
+.shelf-row::after {
+    display: block;
+    content: "";
+    position: absolute;
+    bottom: -22px;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: #1a110a;
+    /* 어두운 색상 유지 */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+
+
+
+/* 선반 상단 표면의 인위적인 광택(흰선) 제거 */
+.shelf-row::before {
+    display: none;
+}
+
+.shelf-pillar {
+    position: absolute;
+    top: 0;
+    bottom: -37px;
+    width: 22px;
+    /* 원형 느낌은 제거하되, 본래의 깊고 어두운 나무 색상을 유지 */
+    background: #1a110a;
+    /* 미세한 모서리 광택만 남겨서 평면적인 부피감 표현 */
+    border-left: 1px solid rgba(255, 255, 255, 0.03);
+    border-right: 1px solid rgba(0, 0, 0, 0.2);
+    z-index: 150;
+    box-shadow:
+        3px 0 8px rgba(0, 0, 0, 0.4),
+        -3px 0 8px rgba(0, 0, 0, 0.4);
+    border-radius: 0;
+}
+
+/* 불필요한 상단 그림자 제거 */
+.shelf-pillar::before {
+    display: none;
+}
+
+
+
+.p2 {
+    left: 35%;
+    transform: translateX(-50%);
+}
+
+.p3 {
+    left: 60%;
+    transform: translateX(-50%);
+}
+
+.shelf-compartment {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 20px;
+}
+
+.c1 {
+    width: 35%;
+}
+
+.c2 {
+    width: 25%;
+}
+
+.c3 {
+    width: 40%;
+}
+
+/* 선반 바닥면 (Shelf Bottom Plane) - 인위적 회전 대신 어두운 톤으로 깊이 표현 */
+.shelf-compartment::before {
+    content: "";
+    position: absolute;
+    bottom: -22px;
+    left: 0;
+    right: 0;
+    height: 38px;
+    /* 바닥면 색상을 프레임과 조화로운 톤으로 통일 */
+    background: linear-gradient(to bottom,
+            #1a110a 0%,
+            #120c09 60%,
+            #0a0503 100%);
+    z-index: 5;
+    pointer-events: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow:
+        inset 0 8px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* 구석 음영을 최소화하여 깨끗한 느낌 부여 */
+.shelf-compartment::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.shelf-compartment .books-container {
+    position: relative;
+    bottom: 7px;
+    /* 7px: 자연스러운 깊이감 부여 */
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 85%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 3px;
+    z-index: 50;
+    padding-bottom: 0;
+    transform-style: preserve-3d;
+    /* 자식 요소들의 3D 위치값(translateZ) 유지 */
+}
+
+.books-container:hover {
+    z-index: 200;
+    /* 선반 전면부(Ledge) z-index 100보다 앞서게 하여 공간 탈출 */
+}
+
+/* 책 윗부분 그림자만 은은하게 유지 */
+.shelf-compartment .books-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent);
+    pointer-events: none;
+    z-index: 100;
+}
+
+.book {
+    position: relative;
+    z-index: 10;
+    width: var(--book-w, 18px);
+    /* 책 너비 축소 */
+    height: calc(68% + (var(--rand-h, 0px)));
+    /* 책 높이 추가 축소 */
+    background: var(--book-color, #8b0000);
+    background-image: linear-gradient(to right,
+            rgba(0, 0, 0, 0.4) 0%,
+            transparent 15%,
+            transparent 85%,
+            rgba(0, 0, 0, 0.5) 100%);
+    box-shadow:
+        3px 5px 10px rgba(0, 0, 0, 0.6),
+        /* Shadow on the shelf */
+        inset -1px 0 2px rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0s;
+    transform-origin: bottom center;
+    transform: rotate(var(--rand-tilt, 0deg)) translateZ(5px);
+    border-radius: 2px;
+}
+
+.book:hover {
+    /* 선반 위쪽 방향으로 강조되며 튀어나오는 효과 */
+    /* 수치를 적절히 조절하여 화면 밖으로 사라지는 현상 방지 */
+    transform: translateZ(120px) rotateX(2deg) rotateY(-2deg); /* 위로 올라가는 translateY(-40px) 제거 */
+    z-index: 2000;
+    box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.8),
+        0 0 20px rgba(255, 255, 255, 0.15);
+    filter: brightness(1.1);
+}
+
+/* z-index :has(...) rules removed. .book:hover elevated naturally over pillar. */
+
+.book-spine {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.spine-title {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 8px;
+    /* 책 크기에 맞춰 글씨 조절 */
+    font-family: 'Nanum Myeongjo', serif;
+    max-height: 80%;
+    line-height: 1.2;
+    overflow: hidden;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.spine-deco {
+    width: 80%;
+    height: 2px;
+    background: rgba(255, 215, 0, 0.4);
+}
+
+/* Decorative Shelf Objects */
+.shelf-compartment.has-decor {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: visible;
+    z-index: 110;
+    /* 장식 요소가 기둥(z-index: 100) 위에 오도록 수정 */
+}
+
+.decor-clock {
+    position: relative;
+    width: 62px;
+    height: 74px;
+    background: linear-gradient(135deg, var(--wood-main) 0%, var(--wood-dark) 100%);
+    border-radius: 31px 31px 4px 4px;
+    border: 1.5px solid #a68a56;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* 턱 위쪽 방향으로 오브젝트 상향 배치: 7px로 조정 */
+    margin-bottom: 7px;
+    z-index: 60;
+}
+
+/* 시계 하단 받침대 - 더 묵직하게 */
+.decor-clock::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: -6px;
+    right: -6px;
+    height: 8px;
+    background: #1a0f0a;
+    border-radius: 2px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.clock-face {
+    width: 46px;
+    height: 46px;
+    background: #f4ede0;
+    /* 좀 더 차분한 빈티지 페이퍼 색 */
+    border-radius: 50%;
+    position: relative;
+    border: 2px solid #332211;
+    /* 내부 베젤 */
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* 유리 반사광을 위해 */
+}
+
+/* 유리 반사광 효과 (Glass Effect) */
+.clock-face::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            rgba(255, 255, 255, 0) 50%,
+            rgba(255, 255, 255, 0.03) 100%);
+    transform: rotate(-15deg);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 정밀 눈금 (12번 다이얼 포인트) */
+.clock-face::after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    background: #443322;
+    border-radius: 50%;
+    box-shadow:
+        0 -18px 0 #443322, 10px -15px 0 #443322, 15px -10px 0 #443322,
+        18px 0 0 #443322, 15px 10px 0 #443322, 10px 15px 0 #443322,
+        0 18px 0 #443322, -10px 15px 0 #443322, -15px 10px 0 #443322,
+        -18px 0 0 #443322, -15px -10px 0 #443322, -10px -15px 0 #443322;
+}
+
+.clock-hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    background: #000;
+    transform-origin: bottom center;
+    border-radius: 2px;
+    z-index: 5;
+}
+
+/* 중심축 핀 */
+.hand-hour::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #8e7a5e;
+    border-radius: 50%;
+    z-index: 8;
+}
+
+.hand-hour {
+    width: 3px;
+    height: 14px;
+    transform: rotate(45deg);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hand-minute {
+    width: 1.5px;
+    height: 20px;
+    transform: rotate(190deg);
+}
+
+.decor-plant {
+    position: relative;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 7px;
+    /* 선반 바닥에 자연스럽게 배치 (7px) */
+    z-index: 60;
+}
+
+.plant-pot {
+    width: 40px;
+    height: 30px;
+    background: #d35400;
+    border-radius: 2px 2px 15px 15px;
+    position: relative;
+    box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.plant-pot::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -2px;
+    width: 44px;
+    height: 6px;
+    background: #e67e22;
+    border-radius: 2px;
+}
+
+.cactus-body {
+    width: 20px;
+    height: 40px;
+    background: #27ae60;
+    border-radius: 10px 10px 5px 5px;
+    position: relative;
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.decor-frame {
+    width: 70px;
+    height: 90px;
+    background: var(--wood-main);
+    padding: 8px;
+    border: 2px solid var(--wood-dark);
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+    transform: rotateY(-10deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 7px;
+    z-index: 60;
+}
+
+.frame-photo {
+    width: 100%;
+    height: 100%;
+    background: #34495e;
+    overflow: hidden;
+    position: relative;
+}
+
+.decor-vase {
+    position: relative;
+    width: 40px;
+    height: 60px;
+    background: rgba(173, 216, 230, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40% 40% 50% 50% / 10% 10% 90% 90%;
+    box-shadow:
+        inset -5px -5px 15px rgba(255, 255, 255, 0.1),
+        0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    margin-bottom: 7px;
+    z-index: 60;
+}
+
+.vase-water {
+    position: absolute;
+    bottom: 5px;
+    width: 90%;
+    height: 60%;
+    background: rgba(0, 191, 255, 0.2);
+    border-radius: 0 0 50% 50% / 0 0 90% 90%;
+}
+
+.vase-flower {
+    position: absolute;
+    top: -30px;
+    width: 2px;
+    height: 40px;
+    background: #27ae60;
+}
+
+.flower-head {
+    position: absolute;
+    top: -12px;
+    left: -6px;
+    width: 14px;
+    height: 14px;
+    background: #e74c3c;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #e74c3c;
+}
+
+/* Hover effects */
+.has-decor:hover .decor-clock {
+    transform: translateY(-5px) scale(1.05);
+    transition: 0.3s;
+}
+
+.has-decor:hover .decor-plant {
+    transform: translateY(-5px) scale(1.05) rotate(2deg);
+    transition: 0.3s;
+}
+
+.has-decor:hover .decor-frame {
+    transform: translateY(-5px) scale(1.05) rotateY(0deg);
+    transition: 0.3s;
+}
+
+.has-decor:hover .decor-vase {
+    transform: translateY(-5px) scale(1.1);
+    transition: 0.3s;
+}
+
+/* Gear Decoration */
+.decor-gears {
+    position: relative;
+    width: 60px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 7px;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 60;
+    pointer-events: auto;
+}
+
+.decor-gears:hover {
+    filter: brightness(1.2);
+}
+
+.gear {
+    position: absolute;
+    color: #a68a56;
+    /* Brass/Metallic color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+.gear-large {
+    font-size: 46px;
+    bottom: 6px;
+    /* Sitting on thinner base */
+    left: 2px;
+    animation: rotateGear 15s linear infinite;
+    z-index: 12;
+}
+
+.gear-small {
+    font-size: 32px;
+    bottom: 32px;
+    left: 29px;
+    animation: rotateGearRev 10s linear infinite;
+    z-index: 11;
+}
+
+/* Gear Shafts to connect gear to base */
+.gear-shaft {
+    position: absolute;
+    width: 6px;
+    background: linear-gradient(to right, #2c1a0f, #4a2e1d);
+    border: 1px solid #1a0f0a;
+    z-index: 9;
+}
+
+.shaft-l {
+    height: 28px;
+    bottom: 6px;
+    left: 24px;
+    /* Center of gear-large */
+}
+
+.shaft-s {
+    height: 52px;
+    bottom: 6px;
+    left: 45px;
+    /* Center of gear-small */
+}
+
+/* Add a center axis pin to the gear */
+.gear::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #23150d;
+    border-radius: 50%;
+    border: 1.5px solid #d4af37;
+    z-index: 15;
+}
+
+.gear-base {
+    position: absolute;
+    bottom: -1px;
+    /* Sink slightly into shelf for realism */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 6px;
+    background: linear-gradient(to bottom, #1a0f0a, #000);
+    border-radius: 2px;
+    border: 1px solid #333;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.gear-base::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 5px;
+    right: 5px;
+    height: 2px;
+    background: #444;
+    /* Metallic top plate */
+    border-radius: 1px 1px 0 0;
+}
+
+@keyframes rotateGear {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotateGearRev {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.has-decor:hover .decor-gears {
+    transform: translateY(-8px) scale(1.1);
+}
+
+/* Mobile View Adjustments */
+.mobile-bookshelf {
+    padding: 20px;
+    background: var(--bg-light);
+    min-height: 100vh;
+}
+
+.mobile-shelf-row {
+    position: relative;
+    height: 180px;
+    border-bottom: 20px solid var(--wood-main);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 10px;
+    gap: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .mobile-shelf-row {
+    border-bottom-color: #d1d1d1 !important;
+}
+
+
+.ipad-only {
+    display: none;
+}
+
+.mobile-only {
+    display: block;
+}
+
+@media (min-width: 1024px) {
+    .ipad-only {
+        display: block !important;
+    }
+
+    .mobile-only {
+        display: none !important;
+    }
+}
+
+/* Tablet or specific aspect ratio overrides via JS class */
+body.is-tablet .bookshelf-classic {
+    width: 72% !important;
+    left: 2% !important;
+    top: 6vh !important;
+    bottom: 21.5vh !important;
+    border-width: 20px !important;
+}
+
+body.is-tablet .desk-area {
+    left: 76% !important;
+    bottom: 21.5vh !important;
+    transform: rotateY(-1deg) scale(1.15) !important;
+}
+
+body.is-tablet .mini-calendar {
+    scale: 1.1;
+    top: 10% !important;
+    right: 4% !important;
+}
+
+
+/* =============================================
+   DIARY - 우측 끝 힌지 → 좌측 180° 회전 flip
+   ============================================= */
+
+.open-diary {
+    position: absolute;
+    top: -65px;
+    left: 62%;
+    transform: translateX(-50%) rotateX(55deg);
+    transform-origin: bottom center;
+    transform-style: preserve-3d;
+    width: 90px;
+    /* 전체 펼친 너비 고정 */
+    height: 60px;
+    background: transparent;
+    z-index: 200;
+    display: block;
+    /* 가상 공간 */
+    cursor: pointer;
+    border-radius: 3px 5px 5px 3px;
+    pointer-events: none;
+    /* 빈 공간 클릭 방지 */
+    transition: left 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.focus-mode .open-diary {
+    left: 50% !important;
+    transform: translateX(-50%) rotateX(65deg) scale(0.85) !important;
+}
+
+.open-diary>* {
+    pointer-events: auto;
+    /* 실제 요소들만 클릭 가능 */
+}
+
+/* =============================================
+   페이지 fade-in 애니메이션
+   ============================================= */
+/* =============================================
+   왼쪽 내용 페이지
+   ============================================= */
+.diary-page.left {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45px;
+    /* 전체 너비의 절반 */
+    height: 100%;
+    background: linear-gradient(to right, #e8dcc4 0%, #fdfaf0 100%);
+    border-radius: 3px 0 0 3px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+    /* 실제 3D 물리법칙 적용 */
+    transform-origin: right center;
+    /* 오른쪽(가운데) 힌지 */
+    transform: rotateY(180deg) translateZ(1px);
+    /* 기본은 우측 페이지 위에 엎어져 있음 */
+    opacity: 0;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s 0.35s;
+    z-index: 10;
+}
+
+.open-diary:hover .diary-page.left,
+.open-diary.is-open .diary-page.left {
+    transform: rotateY(0deg) translateZ(1px);
+    /* 왼쪽으로 촥 펼쳐짐 */
+    opacity: 1;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s 0s;
+}
+
+.diary-page.left::after {
+    content: '';
+    position: absolute;
+    inset: 7px 5px;
+    background: repeating-linear-gradient(transparent 0px, transparent 6px,
+            rgba(109, 76, 53, 0.15) 6px, rgba(109, 76, 53, 0.15) 7px);
+}
+
+/* =============================================
+   오른쪽 내용 페이지
+   ============================================= */
+.diary-page.right {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 45px;
+    /* 절반 너비 */
+    height: 100%;
+    background: linear-gradient(to left, #e8dcc4 0%, #fdfaf0 100%);
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateZ(1px);
+    /* 왼쪽 페이지와 높이 일치 */
+    z-index: 5;
+}
+
+.open-diary:hover .diary-page.right,
+.open-diary.is-open .diary-page.right {
+    display: block;
+}
+
+.diary-page.right::after {
+    content: '';
+    position: absolute;
+    inset: 7px 5px;
+    background: repeating-linear-gradient(transparent 0px, transparent 6px,
+            rgba(109, 76, 53, 0.15) 6px, rgba(109, 76, 53, 0.15) 7px);
+}
+
+/* =============================================
+   표지 - 오른쪽 끝 힌지, 좌측으로 180° 회전
+   ============================================= */
+.diary-cover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* 우측 (접힌 상태) 기준 */
+    width: 45px;
+    height: 100%;
+    background: linear-gradient(170deg, #7a5230 0%, #4a2c18 55%, #321a0c 100%);
+    transform-origin: left center;
+    /* 회전축을 왼쪽 가장자리 (책등)로 */
+
+    /* 닫혔을 때는 속지들(Z=1)보다 위(Z=2)에 위치하도록 설정 */
+    transform: translateZ(2px) rotateY(0deg);
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+
+    border-radius: 1px 5px 5px 1px;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 12px;
+    box-shadow:
+        -1px 0 2px #321a0c,
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset -4px 0 12px rgba(0, 0, 0, 0.3),
+        inset 2px 0 6px rgba(255, 255, 255, 0.06);
+}
+
+/* DIARY 라벨 */
+.diary-cover::before {
+    content: "DIARY";
+    color: #d4af37;
+    font-size: 7px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* 닫힐 때 */
+.open-diary .diary-cover {
+    transform: translateZ(2px) rotateY(0deg);
+}
+
+/* 표지가 열리면 -180도 회전, 왼쪽 엎어진 채로 바닥으로(-Z 방향) 푹 꺼져 안보임 */
+.open-diary:hover .diary-cover,
+.open-diary.is-open .diary-cover {
+    transform: translateZ(0px) rotateY(-180deg);
+}
+
+/* 불필요 요소 숨김 */
+.diary-spine-center {
+    display: none;
+}
+
+.pencil {
+    display: none;
+}
+
+/* =============================================
+   집중 모드 (Focus Mode)
+   ============================================= */
+
+.focus-mode-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    width: 44px;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.4);
+    color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    z-index: 10000; /* 다이어리 모달과 비슷한 레벨이거나 위 */
+    backdrop-filter: blur(5px);
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.focus-mode-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* 집중모드 시 다른 요소들 숨기거나 제거 */
+body.focus-mode .bookshelf-classic {
+    transform: translateY(120%) scale(0.8) !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body.focus-mode .mini-calendar {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+
+/* 집중모드 - 바닥은 유지하되 책상만 보이게 */
+
+/* 전체 씬 확대 + 책상 근접 앵글 */
+body.focus-mode .study-room {
+    transform: scale(2.0) translateX(10%) translateY(40%) !important;
+    transform-origin: center bottom !important;
+    transition: transform 0.6s ease !important;
+}
+
+/* 집중 모드: 책상 상판 세로 깊이 및 원근 눕힘 조정 */
+body.focus-mode .desk-unit::before {
+    height: 60px !important;
+    clip-path: polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%) !important;
+}
+
+/* 책상 뷰를 화면 정중앙으로 배치 */
+body.focus-mode .desk-area {
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    width: 500px !important;
+    transform: translate(-50%, -50%) rotateY(0deg) !important;
+    scale: 1.6 !important;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 태블릿 비율 등 각종 충돌 완벽 방지 */
+body.focus-mode.is-tablet .desk-area {
+    left: 50% !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translate(-50%, -50%) rotateY(0deg) !important;
+    scale: 1.4 !important;
+    width: 500px !important;
+}
+
+/* 기본 트랜지션 보장 (부드러운 복귀를 위해) */
+.bookshelf-classic, .desk-area, .mini-calendar, .floor {
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s, left 0.6s, top 0.6s, bottom 0.6s, scale 0.6s, visibility 0.6s !important;
+}

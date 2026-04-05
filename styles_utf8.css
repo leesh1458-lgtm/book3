@@ -1,0 +1,2217 @@
+﻿/* Global Styles & Layout */
+:root {
+    --primary-accent: #d4f265;
+    --secondary-accent: #6c5ce7;
+    --bg-light: #f5f6fa;
+    --text-dark: #2d3436;
+    --text-light: #b2bec3;
+    --modal-bg: rgba(0, 0, 0, 0.6);
+    --card-white: #ffffff;
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hidden {
+    display: none !important;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.app-container,
+.view-container {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Diary Open Book Modal Styles - Library Aesthetic Redesign */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0 50px;
+    /* ?몃뜳????怨듦컙 ?쇰? ?뺣낫?섍퀬 ?볧엳湲?*/
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.diary-open-container {
+    position: relative;
+    width: 100%;
+    max-width: 1800px;
+    height: 95vh;
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    animation: bookOpenScale 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bookOpenScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(40px) rotateX(-10deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0) rotateX(0);
+    }
+}
+
+/* Book Frame - Leather Bound Look */
+.diary-book-outer {
+    width: 100%;
+    flex: 1;
+    background: linear-gradient(135deg, #5d3a24 0%, #3d2618 100%);
+    padding: 12px;
+    border-radius: 8px 30px 30px 8px;
+    /* Classic book shape */
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.6),
+        inset 0 0 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    position: relative;
+    border: 1px solid #7a5a40;
+}
+
+/* Embossed detail on leather */
+.diary-book-outer::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    pointer-events: none;
+    border-radius: 4px 24px 24px 4px;
+}
+
+.diary-book-wrap {
+    flex: 1;
+    background: #fdfaf0;
+    /* Aged Paper Color */
+    border-radius: 4px 16px 16px 4px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    z-index: 30;
+    box-shadow:
+        -10px 0 20px rgba(0, 0, 0, 0.2),
+        inset 0 0 100px rgba(212, 175, 55, 0.05);
+}
+
+/* Page Texture Overlay */
+.diary-book-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 100;
+    /* stays above content but below navigation */
+}
+
+/* Page Navigation Buttons (External) */
+.page-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 50% !important;
+    cursor: pointer;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: rgba(74, 59, 50, 0.4);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.page-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.8);
+    color: rgba(74, 59, 50, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.page-nav-btn.prev {
+    left: -70px;
+    /* Push outside the book */
+}
+
+.page-nav-btn.next {
+    right: -70px;
+    /* Push outside the book */
+}
+
+.page-nav-btn.next.add-page-mode {
+    background: rgba(212, 175, 55, 0.2);
+    color: rgba(212, 175, 55, 0.6);
+}
+
+.page-nav-btn.next.add-page-mode:hover {
+    background: rgba(212, 175, 55, 0.4);
+    color: rgba(212, 175, 55, 1);
+}
+
+.page-nav-btn i {
+    pointer-events: none;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+.page-nav-btn:disabled {
+    opacity: 0 !important;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Pages - Improved Lined Paper Aesthetic */
+.diary-page-left,
+.diary-page-right {
+    flex: 1;
+    padding: 25px 40px;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+    background-color: #fdfaf0;
+    /* Ivory/Cream Paper */
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* ?댁슜??留롮쓣 寃쎌슦 ?대? ?ㅽ겕濡??덉슜 */
+    position: relative;
+}
+
+
+
+.diary-page-left {
+    border-right: none;
+}
+
+.page-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    z-index: 5;
+}
+
+/* Header & Title Section */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 5px;
+    font-family: 'Nanum Myeongjo', serif;
+}
+
+.weather-date {
+    display: flex;
+    flex-direction: column;
+}
+
+.date-text .day-name {
+    font-size: 0.85rem;
+    color: #8b5e3c;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.date-text .full-date {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #23150d;
+}
+
+.weather-icon-wrap {
+    font-size: 1.8rem;
+    color: #d4af37;
+}
+
+.title-section {
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.diary-title-input {
+    width: 100%;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #23150d;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 5px 0;
+}
+
+.diary-title-input::placeholder {
+    color: rgba(35, 21, 13, 0.2);
+}
+
+.view-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #23150d;
+    padding: 20px 0 10px 0;
+    margin: 0;
+}
+
+/* Header Separator */
+.header-separator {
+    width: 100%;
+    height: 3px;
+    background-color: #23150d;
+    margin-bottom: 10px;
+    opacity: 0.3;
+}
+
+.left-writing-placeholder {
+    flex: 1;
+    display: flex;
+    position: relative;
+}
+
+
+
+/* Spine Binding (Classic Book) */
+.diary-spine {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    transform: translateX(-50%);
+    z-index: 100;
+    /* ?ㅼ궗泥섎읆 媛?대뜲?먮쭔 ?뉗? ?좎씠 ?덇퀬 媛?μ옄由щ뒗 嫄곗쓽 ?щ챸???④낵 */
+    background: linear-gradient(to right,
+            transparent 0%,
+            rgba(0, 0, 0, 0.005) 30%,
+            rgba(0, 0, 0, 0.015) 45%,
+            rgba(0, 0, 0, 0.05) 49.2%,
+            rgba(0, 0, 0, 0.18) 50%,
+            rgba(0, 0, 0, 0.05) 50.8%,
+            rgba(0, 0, 0, 0.015) 55%,
+            rgba(0, 0, 0, 0.005) 70%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+/* Right Page Writing Area */
+.writing-area {
+    flex: 1;
+    position: relative;
+    display: flex;
+}
+
+.diary-textarea {
+    width: 100%;
+    height: 100%;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.15rem;
+    color: #2c1a0f;
+    line-height: 1.7rem;
+    background: transparent;
+    background-image: linear-gradient(transparent calc(1.7rem - 1px), rgba(139, 94, 60, 0.2) calc(1.7rem - 1px), rgba(139, 94, 60, 0.2) 1.7rem);
+    background-size: 100% 1.7rem;
+    background-attachment: local;
+    padding: 0;
+    border: none;
+    outline: none;
+    resize: none;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.diary-textarea.blank-page {
+    background-image: none !important;
+}
+
+/* Diary Index Tabs Container */
+.diary-index-tabs {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    margin: auto;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: auto;
+}
+
+/* Left Side Tabs */
+.index-left {
+    left: -12px;
+    align-items: flex-end;
+}
+
+/* Right Side Tabs */
+.index-right {
+    right: -12px;
+    align-items: flex-start;
+}
+
+.index-tab {
+    width: 32px;
+    height: 95px;
+    /* 紐⑤뱺 ?몃뜳????쓽 湲몄씠瑜??듭씪?섍린 ?꾪빐 怨좎젙 ?믪씠 吏??*/
+    background: var(--tab-bg, #8b5e3c);
+    color: var(--tab-color, #fff);
+    border: 1.5px solid rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 1px;
+    z-index: 20;
+}
+
+/* Left Facing Tab Styling */
+.index-left .index-tab {
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    box-shadow: -3px 2px 6px rgba(0, 0, 0, 0.4), inset 2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+/* Right Facing Tab Styling */
+.index-right .index-tab {
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 3px 2px 6px rgba(0, 0, 0, 0.4), inset -2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+.index-tab:hover {
+    width: 38px;
+    z-index: 25;
+}
+
+/* ?쒖꽦?붾맂 ?꾩옱 ???쒖꽦???④낵 */
+.index-left .index-tab.active {
+    width: 46px;
+    margin-right: -14px;
+    z-index: 50;
+    box-shadow: -4px 3px 6px rgba(0, 0, 0, 0.3), inset 2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+.index-right .index-tab.active {
+    width: 46px;
+    margin-left: -14px;
+    z-index: 50;
+    box-shadow: 4px 3px 6px rgba(0, 0, 0, 0.3), inset -2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+/* ?섏씠吏瑜??섍꼈?????몃뜳?ㅺ? ?ㅻ줈 媛???④낵 */
+.diary-book-outer.page-flipped .index-left .index-tab.active {
+    width: 32px;
+    margin-right: 0;
+    z-index: 20;
+    box-shadow: -3px 2px 6px rgba(0, 0, 0, 0.4), inset 2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+.diary-book-outer.page-flipped .index-right .index-tab.active {
+    width: 32px;
+    margin-left: 0;
+    z-index: 20;
+    box-shadow: 3px 2px 6px rgba(0, 0, 0, 0.4), inset -2px 0 5px rgba(255, 255, 255, 0.15);
+}
+
+/* Action Buttons & Modals */
+.modal-actions-top {
+    position: absolute;
+    top: -55px;
+    right: 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-close-modal {
+    background: #1a100a;
+    color: #fdfaf0;
+    border: 2px solid #fdfaf0;
+    width: 46px;
+    height: 46px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4px;
+    transition: all 0.3s;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-close-modal:hover {
+    background: #8b0000;
+    color: #fff;
+    border-color: #8b0000;
+    transform: rotate(90deg);
+}
+
+.btn-save-diary {
+    background: linear-gradient(to bottom, #d4af37, #b8860b);
+    color: #23150d;
+    border: 1px solid #8b5e3c;
+    padding: 0 40px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.btn-save-diary:hover {
+    background: #23150d;
+    color: #fdfaf0;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Diary Calendar View Styles (Left & Right Pages) */
+.diary-calendar-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.diary-cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(139, 94, 60, 0.4);
+    margin-bottom: 15px;
+}
+
+.diary-cal-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #3e2723;
+}
+
+.diary-cal-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #8b5e3c;
+    transition: color 0.2s;
+}
+
+.diary-cal-btn:hover {
+    color: #5d4037;
+}
+
+.diary-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: minmax(70px, auto);
+    gap: 1px;
+    flex: 1;
+    border-top: 1px solid rgba(139, 94, 60, 0.2);
+    border-left: 1px solid rgba(139, 94, 60, 0.2);
+    width: 100%;
+    table-layout: fixed;
+    /* ?됱쓽 ?쇨????좎? */
+}
+
+.diary-cal-day-label {
+    text-align: center;
+    padding: 8px 0;
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: bold;
+    color: #5d4037;
+    background-color: rgba(232, 226, 208, 0.5);
+    /* ????醫낆씠 諛곌꼍 */
+    border-right: 1px solid rgba(139, 94, 60, 0.2);
+    border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+    font-size: 0.9rem;
+}
+
+.diary-cal-cell {
+    background-color: transparent;
+    border-right: 1px solid rgba(139, 94, 60, 0.2);
+    border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+    padding: 5px;
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1rem;
+    color: #4e342e;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* ?댁슜???섑빐 ?섏뼱?섎뒗 寃?諛⑹? */
+    overflow: hidden;
+    /* ?곸뿭 諛뽰쑝濡??섍???寃?諛⑹? */
+}
+
+.diary-cal-cell.other-month {
+    color: rgba(78, 52, 46, 0.3);
+}
+
+.diary-cal-cell.today {
+    background-color: rgba(212, 175, 55, 0.1);
+    font-weight: bold;
+    color: #8b0000;
+    /* ?쇱슂?쇱쿂???꾨떂 ?밸퀎????媛뺤“ */
+}
+
+.diary-cal-date-num {
+    text-align: right;
+    margin-bottom: 5px;
+}
+
+/* To-Do Post-it Styles */
+.btn-postit-write {
+    background: transparent;
+    border: 1px solid #8b5e3c;
+    color: #8b5e3c;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-postit-write:hover {
+    background: #8b5e3c;
+    color: #fdfaf0;
+}
+
+.todo-board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-top: 15px;
+    align-content: flex-start;
+    position: relative;
+    /* ?쒕옒洹몃맂 硫붾え??absolute 湲곗???*/
+    min-height: 200px;
+}
+
+/* ?ъ뒪?몄엲 湲곕낯 (?몃? 硫붾え???ㅽ???諛??쒕뜡 ?됱긽 吏?? */
+.postit-note {
+    width: 200px;
+    /* ?쒕옒洹몃? 怨좊젮?섏뿬 ?쎄컙 異뺤냼 */
+    min-height: 200px;
+    background-color: var(--pin-color, #fdf68a);
+    /* JS?먯꽌 ?쒕뜡??吏??媛?ν븯寃?蹂寃?*/
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.03);
+    /* ?쎄컙 留먮┛ 紐⑥꽌由??④낵 */
+    padding: 24px;
+    font-family: 'Nanum Myeongjo', serif;
+    color: #333;
+    position: relative;
+    /* ?쒕옒洹???absolute濡?蹂寃쎈맖 */
+    cursor: grab;
+    /* ?쒕옒洹?媛?ν븿???뚮┝ */
+    transition: box-shadow 0.2s;
+    /* ?쒕옒洹??뚮Ц??transform transition? ?쒓굅 ???먯뿰?ㅻ윭? */
+    user-select: none;
+    /* ?쒕옒洹???湲???좏깮 諛⑹? */
+    -webkit-user-select: none;
+}
+
+.postit-note:active {
+    cursor: grabbing;
+}
+
+.postit-note:hover {
+    z-index: 10;
+    box-shadow: 4px 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.postit-content {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    word-break: break-word;
+    /* 湲??⑥뼱 ??以꾨컮轅?*/
+}
+
+/* ?ъ뒪?몄엲 ?섏젙/??젣 踰꾪듉 而⑦뀒?대꼫 (?곗긽?? */
+.postit-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    /* ?됱냼???④? */
+    transition: opacity 0.2s;
+}
+
+/* ?ъ뒪?몄엲??留덉슦???щ━硫?踰꾪듉 ?섑???*/
+.postit-note:hover .postit-actions {
+    opacity: 1;
+}
+
+.btn-postit-action {
+    background: transparent;
+    border: none;
+    color: rgba(51, 51, 51, 0.4);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.btn-postit-action:hover {
+    color: rgba(51, 51, 51, 0.9);
+}
+
+/* ?몃씪???몄쭛 紐⑤뱶??TextArea */
+.postit-edit-textarea {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 1px dashed rgba(51, 51, 51, 0.2);
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #333;
+    display: none;
+}
+
+/* ?묒꽦 紐⑤뱶 (?먮뵒?? ?ъ뒪?몄엲 ?꾩슜 */
+.todo-editor-area {
+    padding-top: 15px;
+    display: flex;
+    justify-content: center;
+}
+
+.postit-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 5px;
+}
+
+.btn-postit-checklist {
+    background: transparent;
+    border: none;
+    color: rgba(51, 51, 51, 0.4);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 0 5px;
+    transition: color 0.2s;
+}
+
+.btn-postit-checklist:hover {
+    color: rgba(51, 51, 51, 0.9);
+}
+
+.postit-edit {
+    width: 90%;
+    transform: none !important;
+    /* ?묒꽦?????묐컮濡??쒖떆 */
+    box-shadow: 4px 8px 15px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+}
+
+.postit-textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    font-family: inherit;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+.postit-textarea::placeholder {
+    color: rgba(51, 51, 51, 0.4);
+}
+
+.btn-postit-save {
+    align-self: flex-end;
+    background: transparent;
+    border: 1px solid #8b5e3c;
+    color: #8b5e3c;
+    padding: 6px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background 0.2s;
+}
+
+.btn-postit-save:hover {
+    background: #8b5e3c;
+    color: #fff;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .diary-book-wrap {
+        flex-direction: column;
+    }
+
+    .diary-page-left,
+    .diary-page-right {
+        padding: 30px 20px;
+    }
+
+    .diary-spine {
+        width: 100%;
+        height: 40px;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), transparent, rgba(0, 0, 0, 0.1));
+    }
+
+    .spiral-rings {
+        flex-direction: row;
+        width: 90%;
+        height: 100%;
+    }
+
+    .ring-pair {
+        width: 12px;
+        height: 45px;
+        background: linear-gradient(to right, #333 0%, #666 50%, #333 100%);
+    }
+}
+
+/* Common UI Elements */
+.btn-add-diary {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--secondary-accent);
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(108, 92, 231, 0.3);
+}
+
+.mobile-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.mobile-header h1 {
+    font-size: 1.5rem;
+    font-family: 'Nanum Myeongjo', serif;
+}
+
+/* ------------------------------------- */
+/* Planner View Custom Styles            */
+/* ------------------------------------- */
+
+.planner-layout-left {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #4a3b32;
+    padding-bottom: 20px;
+}
+
+.planner-header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    padding-top: 5px;
+}
+
+.ph-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ph-daily {
+    font-family: 'Nanum Myeongjo', serif;
+}
+
+.ph-day {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    margin: 0 5px;
+}
+
+.ph-month {
+    font-family: 'Outfit', cursive;
+    font-size: 1.8rem;
+    transform: rotate(-5deg);
+    font-weight: 600;
+}
+
+.ph-weekdays {
+    display: flex;
+    gap: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.ph-weekdays span.active {
+    position: relative;
+}
+
+.ph-weekdays span.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 3px;
+    background-color: #a2d2ff;
+    border-radius: 2px;
+}
+
+.planner-schedule-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #c9bcae;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ps-header {
+    display: flex;
+    border-bottom: 2px solid #5d4a3e;
+    padding: 8px 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    align-items: center;
+}
+
+.ps-icon {
+    width: 50px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.ps-title {
+    flex: 1;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.ps-grid {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.ps-grid::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ps-grid::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+.ps-row {
+    display: flex;
+    border-bottom: 1px solid #e3dac9;
+    min-height: 24px;
+}
+
+.ps-row:last-child {
+    border-bottom: none;
+}
+
+.ps-time {
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-right: 1px solid #e3dac9;
+    color: #5d4a3e;
+}
+
+.ps-content {
+    flex: 1;
+    position: relative;
+    padding: 0;
+    margin: 2px 5px;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.planner-event-bar {
+    position: absolute;
+    height: 90%;
+    margin-top: 1%;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #2d3436;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.9;
+    /* ?쎄컙???щ챸?꾨줈 寃뱀묠 ?鍮?*/
+}
+
+.ps-content input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #4a3b32;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+/* Planner Right Page */
+.planner-layout-right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: #4a3b32;
+    gap: 10px;
+}
+
+.planner-header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.phr-question {
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.phr-greet {
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-top: 2px;
+}
+
+.phr-highlight {
+    color: #fcc356;
+    font-family: 'Outfit', cursive;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transform: rotate(-5deg);
+    display: inline-block;
+    margin: 0 2px;
+}
+
+.pr-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #5d4a3e;
+    padding-bottom: 4px;
+}
+
+.planner-row-top,
+.planner-row-mid {
+    display: flex;
+    gap: 20px;
+}
+
+.planner-routine {
+    flex: 1.2;
+}
+
+.pr-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pr-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #e3dac9;
+    padding-bottom: 5px;
+}
+
+.pr-label {
+    width: 70px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: lowercase;
+}
+
+.pr-input {
+    flex: 1;
+}
+
+.pr-input input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    font-size: 0.8rem;
+    color: #4a3b32;
+    font-family: inherit;
+}
+
+.pr-icons,
+.pr-drops {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+    cursor: pointer;
+    color: #b7a99a;
+    font-size: 0.95rem;
+}
+
+.pr-icons i:hover,
+.pr-drops i:hover {
+    color: #fcc356;
+}
+
+.pr-icons i.active {
+    color: #fcc356;
+}
+
+.pr-drops i.active {
+    color: #a2d2ff;
+}
+
+.planner-todo-mini {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner-diet {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner-memo-mini {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+}
+
+.planner-notes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+}
+
+.pt-list,
+.pd-grid,
+.pm-box,
+.pn-box {
+    flex: 1;
+    display: flex;
+}
+
+.planner-layout-right textarea {
+    width: 100%;
+    resize: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.7rem;
+    color: #4a3b32;
+    padding: 0 5px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 100% 1.7rem;
+    height: auto;
+    min-height: 60px;
+}
+
+/* ------------------------------------- */
+/* Diary Toolbar & Drawing Styles        */
+/* ------------------------------------- */
+
+.diary-toolbar {
+    display: flex;
+    background: #fdfaf0;
+    border: 2px solid #5d4a3e;
+    border-radius: 50px;
+    padding: 8px 15px;
+    margin-bottom: 10px;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 500;
+    position: relative;
+}
+
+.toolbar-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.toolbar-separator {
+    width: 2px;
+    height: 25px;
+    background: #5d4a3e;
+    opacity: 0.3;
+}
+
+.tool-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #5d4a3e;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-btn:hover {
+    background: rgba(93, 74, 62, 0.1);
+}
+
+.tool-btn.active {
+    background: #5d4a3e !important;
+    color: #fdfaf0 !important;
+}
+
+#tool-color {
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    border: 2px solid #5d4a3e;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+    background: none;
+}
+
+#tool-size {
+    border: 1px solid #5d4a3e;
+    border-radius: 4px;
+    padding: 2px;
+    font-size: 0.75rem;
+    background: transparent;
+    color: #5d4a3e;
+}
+
+.sticker-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    /* ?대컮 ?꾨옒濡?諛곗튂 */
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fdfaf0;
+    border: 2px solid #5d4a3e;
+    border-radius: 12px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    /* 6媛쒖뵫 4以??뺣젹 */
+    gap: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+    animation: fadeInDown 0.2s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.sticker-menu.hidden {
+    display: none;
+}
+
+.sticker-menu span {
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.sticker-menu span:hover {
+    transform: scale(1.3);
+}
+
+/* Writing Area Canvas Overlay */
+.left-writing-placeholder,
+.writing-area {
+    position: relative;
+    overflow: hidden;
+}
+
+.drawing-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+    touch-action: none;
+}
+
+.drawing-mode .drawing-canvas {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.multimedia-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.inserted-item {
+    position: absolute;
+    pointer-events: auto;
+    cursor: grab;
+    user-select: none;
+    z-index: 16;
+}
+
+.inserted-item.sticker {
+    font-size: 3.5rem;
+    /* ?ㅽ떚而ㅻ뒗 異⑸텇???ш쾶 蹂댁씠?꾨줉 */
+    line-height: 1.2;
+    transition: transform 0.1s;
+}
+
+.inserted-item.sticker:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.inserted-item img {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+/* Item Delete Button */
+.item-delete-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 20px;
+    height: 20px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 100;
+}
+
+.inserted-item:hover .item-delete-btn {
+    opacity: 1;
+}
+
+.item-delete-btn:hover {
+    background: #ff6b81;
+    transform: scale(1.1);
+}
+
+.inserted-item.sticker {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.inserted-item.grabbing {
+    cursor: grabbing;
+}
+
+.item-delete-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
+    background: #ff4757;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    cursor: pointer;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.inserted-item:hover .item-delete-btn {
+    opacity: 1;
+}
+
+.btn-save-action:hover {
+    color: #2ecc71;
+    background: rgba(46, 204, 113, 0.1) !important;
+}
+
+.btn-close-action:hover {
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1) !important;
+}
+
+/* Page Navigation Arrows */
+.page-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(93, 74, 62, 0.1);
+    border: 1px solid rgba(93, 74, 62, 0.2);
+    color: #5d4a3e;
+    font-size: 1rem;
+    display: none;
+    /* 湲곕낯?곸쑝濡??④? (JS濡??쒖뼱) */
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.2s;
+}
+
+.page-nav-btn:hover:not(:disabled) {
+    background: rgba(93, 74, 62, 0.2);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.page-nav-btn.prev {
+    left: 4px;
+}
+
+.page-nav-btn.next {
+    right: 4px;
+}
+
+.page-nav-btn:disabled {
+    opacity: 0.1;
+    cursor: default;
+}
+
+/* Exercise Tool Accordion UI */
+.exe-tool-container {
+    display: flex;
+    gap: 10px;
+    height: 70px;
+    margin-bottom: 20px;
+}
+
+.exe-tool-item {
+    flex: 1;
+    background: #f8f9fa;
+    border: 1px solid #f1f2f6;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.exe-tool-item:hover {
+    background: #f1f2f6;
+}
+
+.exe-tool-container.has-active .exe-tool-item:not(.active) {
+    display: none;
+}
+
+.exe-tool-item.active {
+    flex: 1;
+    background: #fff;
+    border: 2px solid #d4af37;
+    justify-content: flex-start;
+    cursor: default;
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.1);
+}
+
+.exe-tool-icon {
+    font-size: 1.4rem;
+    color: #b2bec3;
+    min-width: 30px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.exe-tool-item.active .exe-tool-icon {
+    display: none;
+}
+
+.exe-tool-content {
+    display: none;
+    flex: 1;
+    opacity: 0;
+    animation: fadeInRight 0.3s forwards;
+    animation-delay: 0.1s;
+    white-space: nowrap;
+}
+
+.exe-tool-item.active .exe-tool-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.btn-tool-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #b2bec3;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: none;
+    z-index: 10;
+}
+
+.btn-tool-close:hover {
+    color: #e74c3c;
+}
+
+.exe-tool-item.active .btn-tool-close {
+    display: block;
+}
+
+/* Template Buttons Hover Effects */
+#btn-add-template:hover {
+    background: #27ae60 !important;
+    color: #fff !important;
+}
+
+#btn-manage-templates:hover {
+    background: #636e72 !important;
+    color: #fff !important;
+    border-color: #636e72 !important;
+}
+
+/* Activity Selection Buttons */
+.act-btn {
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border: 1px solid #dfe6e9;
+    background: #fff;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    color: #636e72;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Activity 踰꾪듉 諛??쒕∼?ㅼ슫 媛쒖꽑 ?ㅽ???*/
+#btn-activity-select:hover {
+    border-color: #d4af37 !important;
+    background: #fffdf5 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(212, 175, 55, 0.1);
+}
+
+#btn-activity-select:active {
+    transform: translateY(0);
+}
+
+#activity-buttons-area {
+    opacity: 1;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: top;
+}
+
+#activity-buttons-area.hidden {
+    display: none;
+    opacity: 0;
+    transform: scaleY(0.95) translateY(-10px);
+}
+
+.activity-buttons::-webkit-scrollbar {
+    display: none;
+}
+
+.activity-buttons {
+    display: flex !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    /* ?먭???媛濡??ㅽ겕濡??덉슜 */
+    cursor: grab;
+    user-select: none;
+    /* ?쒕옒洹?以??띿뒪???좏깮 諛⑹? */
+    -webkit-user-select: none;
+}
+
+.act-btn {
+    width: 54px !important;
+    height: 54px !important;
+    flex: 0 0 54px !important;
+    flex-shrink: 0 !important;
+    border-radius: 14px !important;
+    background: #f8f9fa !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.act-btn:hover {
+    background: #fff !important;
+    border-color: #d4af37 !important;
+    color: #d4af37 !important;
+    transform: scale(1.1);
+}
+
+.act-btn.active {
+    background: #d4af37 !important;
+    color: #fff !important;
+    box-shadow: 0 8px 15px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Exercise Weekly Volume Chart Styles */
+.volume-chart-section {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.chart-bar {
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.chart-bar:hover {
+    filter: brightness(1.1);
+    transform: scaleX(1.1);
+}
+
+.chart-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(0, 0, 0, 0.1) 100%);
+    border-radius: inherit;
+}
+
+#volume-growth-chart>div:hover>div:first-child {
+    opacity: 1 !important;
+    transform: translateY(-5px);
+    transition: all 0.3s;
+}
+
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Open Book Settings Styles */
+#settings-modal {
+    align-items: center;
+    padding: 0;
+    /* Remove top padding to center perfectly */
+}
+
+.settings-book-container {
+    position: relative;
+    max-width: 900px;
+    width: 90%;
+    animation: settingsOpen 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes settingsOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.settings-close-x {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.settings-book {
+    display: flex;
+    background: #548ba1;
+    /* Blue/Teal Frame Color from image */
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+.settings-page {
+    flex: 1;
+    background: #fff;
+    min-height: 500px;
+    padding: 40px;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.02);
+}
+
+.settings-page-left {
+    border-radius: 2px 0 0 2px;
+}
+
+.settings-page-right {
+    border-radius: 0 2px 2px 0;
+}
+
+.settings-book-spine {
+    width: 2px;
+    background: rgba(0, 0, 0, 0.05);
+    box-shadow:
+        0 0 15px rgba(0, 0, 0, 0.1),
+        inset 0 0 5px rgba(0, 0, 0, 0.05);
+    z-index: 5;
+}
+
+.settings-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-header h3 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    color: #333;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.settings-form .setting-item {
+    margin-bottom: 25px;
+}
+
+.settings-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.settings-form input,
+.settings-form select {
+    width: 100%;
+    padding: 12px 15px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.settings-form input:focus,
+.settings-form select:focus {
+    background: #fff;
+    border-color: #548ba1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(84, 139, 161, 0.1);
+}
+
+.preview-note {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f8fbff;
+    border-radius: 8px;
+    color: #78909c;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.btn-primary {
+    background: #548ba1;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: #3d6a7d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(84, 139, 161, 0.3);
+}
+
+.btn-reset-danger {
+    background: #fff;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-reset-danger:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* ===== Exercise Dashboard ?ㅽ겕濡?===== */
+/* view-exercise ?먯껜瑜?flex column?쇰줈 臾띠뼱 遺紐?height瑜??섏? ?딄쾶 */
+.diary-page-right .view-exercise,
+.diary-page-left .view-exercise {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.exercise-dashboard {
+    overflow-y: auto;
+    flex: 1;
+    /* ?숈? 怨듦컙 梨꾩슦湲?*/
+    min-height: 0;
+    /* flex ?먯떇??遺紐⑤? 珥덇낵?섏? ?딅룄濡?*/
+    padding-right: 4px;
+    box-sizing: border-box;
+}
+
+.exercise-dashboard::-webkit-scrollbar {
+    width: 4px;
+}
+
+.exercise-dashboard::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.exercise-dashboard::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+
+.exercise-dashboard::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.6);
+}
+
+/* Real 3D Page Turn Animation */
+.page-turn-layer {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 1000;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+.page-turn-layer.right-side {
+    right: 0;
+    transform-origin: left center;
+}
+
+.page-turn-layer.left-side {
+    left: 0;
+    transform-origin: right center;
+}
+
+.page-turn-face {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #fdfaf0;
+    background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+    padding: 25px 40px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.page-turn-face.front {
+    transform: rotateY(0deg);
+}
+
+.page-turn-face.back {
+    transform: rotateY(180deg);
+}
+
+/* =========================================================================
+   WEEKLY PLANNER VIEW
+   ========================================================================= */
+.view-weekly {
+    font-family: 'Outfit', sans-serif;
+    color: #4a4a4a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.weekly-header {
+    display: flex;
+    flex-direction: column;
+}
+
+.weekly-grid {
+    display: flex;
+    width: 100%;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.weekly-col {
+    flex: 1;
+    min-width: 0;
+    /* flex ?먯떇???댁슜???섑빐 媛뺤젣 ?뺤옣?섏? ?딅룄濡?*/
+    border-right: 1px solid rgba(139, 94, 60, 0.2);
+    border-bottom: 1px solid rgba(139, 94, 60, 0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.w-col-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-bottom: 1px dashed rgba(139, 94, 60, 0.2);
+    flex-shrink: 0;
+}
+
+.w-date {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.w-icon {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    display: none;
+}
+
+.w-day {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #8b7355;
+}
+
+.w-tasks {
+    flex: 0 0 auto;
+    min-height: 72px;
+    padding: 7px 8px;
+    border-bottom: 1px dashed rgba(139, 94, 60, 0.2);
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5d4a3e;
+    overflow: hidden;
+}
+
+.w-task {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.w-chk {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border: 1px solid #c4b5a3;
+    border-radius: 50%;
+    outline: none;
+    cursor: pointer;
+}
+
+.w-chk:checked {
+    background-color: #8b7355;
+    border-color: #8b7355;
+}
+
+.w-events-area {
+    flex: 1;
+    padding: 6px;
+    border-bottom: 1px dashed rgba(139, 94, 60, 0.2);
+    background-image: repeating-linear-gradient(transparent, transparent 1.5rem, rgba(0, 0, 0, 0.03) 1.5rem, rgba(0, 0, 0, 0.03) 1.55rem);
+    overflow: hidden;
+}
+
+.w-event {
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 3px 5px;
+    margin-bottom: 4px;
+    border-radius: 3px;
+    line-height: 1.2;
+    color: #fff;
+    width: fit-content;
+}
+
+.w-ev-blue {
+    background-color: #a3c4dc;
+}
+
+.w-ev-pink {
+    background-color: #eabfcb;
+}
+
+.w-ev-green {
+    background-color: #9cbdae;
+}
+
+.w-ev-gray {
+    background-color: transparent;
+    color: #8b7355;
+    font-weight: 600;
+}
+
+.w-ev-dark {
+    background-color: #96afaa;
+}
+
+.w-meals {
+    flex: 0 0 auto;
+    min-height: 55px;
+    padding: 6px;
+    font-size: 0.58rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #5d4a3e;
+    overflow: hidden;
+}
+
+/* Bottom Sections */
+.w-sec-title {
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #8b7355;
+    margin-bottom: 10px;
+}
+
+.w-list-item {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(139, 94, 60, 0.1);
+    padding-bottom: 4px;
+}
+
+.w-habit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(139, 94, 60, 0.1);
+    padding-bottom: 4px;
+}
+
+.w-habit-icon {
+    width: 20px;
+    opacity: 0.6;
+}
+
+.w-habit-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+}
+
+.w-dots {
+    color: #d1c4b7;
+    font-size: 0.5rem;
+    margin-left: 2px;
+}
+
+.w-dots.i-active {
+    color: #b0c4b1;
+}
+
+[contenteditable='true']:hover {
+    background-color: rgba(139, 94, 60, 0.05);
+    border-radius: 2px;
+}
+
+[contenteditable='true']:focus {
+    background-color: rgba(139, 94, 60, 0.1);
+    outline: none;
+    border-radius: 2px;
+}
+
+.w-dots {
+    cursor: pointer;
+    user-select: none;
+}
+
+.w-notes-lines[contenteditable='true'] {
+    min-height: 40px;
+    display: block;
+}

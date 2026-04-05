@@ -1,0 +1,31 @@
+{
+    "name": "My Study Diary",
+    "short_name": "Diary",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "fullscreen",
+    "orientation": "portrait-primary",
+    "background_color": "#0d1a26",
+    "theme_color": "#0d1a26",
+    "description": "Premium Digital Diary & Planner",
+    "categories": [
+        "productivity",
+        "lifestyle"
+    ],
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "favicon.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "related_applications": [],
+    "prefer_related_applications": false
+}

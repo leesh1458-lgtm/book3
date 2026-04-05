@@ -1,0 +1,225 @@
+/* Premium Finance Dashboard Styling */
+
+.finance-dashboard {
+    padding: 10px;
+    height: 100%;
+}
+
+.premium-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 0 5px;
+}
+
+.premium-title-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.premium-subtitle {
+    font-size: 0.75rem;
+    font-family: 'Outfit', sans-serif;
+    color: #8b7355;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+.premium-title {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #23150d;
+}
+
+.premium-icon-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(41, 128, 185, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(41, 128, 185, 0.15);
+}
+
+.premium-icon-box i {
+    font-size: 1.6rem;
+    color: #2980b9;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+/* Glassmorphism Stat Cards */
+.premium-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.premium-stat-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 20px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.03),
+        inset 0 0 20px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.premium-stat-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    border-color: rgba(41, 128, 185, 0.3);
+}
+
+.premium-stat-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.stat-label-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.stat-icon {
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.stat-value.expense {
+    color: #e74c3c;
+}
+
+.stat-value.balance {
+    color: #2980b9;
+}
+
+/* Premium Chart Section */
+.premium-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-family: 'Nanum Myeongjo', serif;
+    font-weight: 800;
+    color: #444;
+    font-size: 1rem;
+}
+
+.premium-section-title i {
+    color: #2980b9;
+    font-size: 0.9rem;
+}
+
+.premium-chart-container {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px dashed rgba(41, 128, 185, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.donut-wrap {
+    width: 100%;
+    height: 180px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#finance-donut-chart {
+    z-index: 5;
+}
+
+/* Premium List Section */
+.premium-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+}
+
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    transition: background 0.2s;
+    border-radius: 10px;
+}
+
+.recent-item:hover {
+    background: rgba(41, 128, 185, 0.03);
+}
+
+.recent-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.recent-date {
+    font-size: 0.7rem;
+    color: #999;
+    font-family: 'Outfit', sans-serif;
+    background: #f8f8f8;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.recent-title {
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 400;
+}
+
+.recent-amount {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+}

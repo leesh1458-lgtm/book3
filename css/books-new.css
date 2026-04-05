@@ -1,0 +1,200 @@
+/* ==========================================
+   NOVA RETRO DESK - FINAL ROBUST VERSION
+   Modeled after Mid-Century Modern Photo
+   ========================================== */
+
+.desk-area {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 600px;
+    height: 480px;
+    z-index: 60;
+    pointer-events: none;
+    /* Let clicks pass to background if needed */
+}
+
+.retro-desk-system {
+    position: absolute;
+    bottom: 60px;
+    /* Sitting on the floor planks */
+    right: 50px;
+    width: 500px;
+    height: auto;
+    pointer-events: auto;
+}
+
+/* 1. Main Desk Unit (Drawer Cabinet) */
+.desk-assembly {
+    position: relative;
+    width: 100%;
+    filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+}
+
+.desk-top {
+    width: 100%;
+    height: 60px;
+    /* Surface for items */
+    background: linear-gradient(to bottom, #7a5a40, #5d3a24);
+    clip-path: polygon(7% 0%, 93% 0%, 100% 100%, 0% 100%);
+    margin-bottom: -2px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 15;
+    overflow: visible;
+}
+
+.desk-unit {
+    width: 100%;
+    height: 80px;
+    background: #5d3a24;
+    border: 2px solid #3d2618;
+    display: flex;
+    padding: 8px;
+    gap: 6px;
+    position: relative;
+    z-index: 10;
+}
+
+.desk-unit .drawer {
+    flex: 1;
+    background: #6d452d;
+    border: 1px solid #4a2e1d;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.handle-hole {
+    width: 70px;
+    height: 18px;
+    background: #2c1a0f;
+    border-radius: 0 0 35px 35px;
+    margin-top: -1px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* 2. Beveled Apron (Support Frame) */
+.desk-frame {
+    position: relative;
+    width: 100%;
+    margin-top: -2px;
+    z-index: 5;
+}
+
+.apron {
+    width: 94%;
+    margin: 0 auto;
+    height: 30px;
+    background: #4a2e1d;
+    clip-path: polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%);
+}
+
+/* 3. Tapered Angled Legs */
+.legs-set {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    margin-top: -15px;
+}
+
+.leg {
+    position: absolute;
+    width: 18px;
+    height: 240px;
+    background: linear-gradient(to bottom, #4a2e1d, #1a100a);
+    clip-path: polygon(0% 0%, 100% 0%, 70% 100%, 30% 100%);
+    transform-origin: top center;
+}
+
+/* Fixed positioning to prevent floating */
+.l-fl {
+    left: 45px;
+    transform: rotate(11deg);
+    z-index: 20;
+}
+
+.l-fr {
+    right: 45px;
+    transform: rotate(-11deg);
+    z-index: 20;
+}
+
+/* Back legs: darker and slightly shifted */
+.l-bl {
+    left: 85px;
+    transform: rotate(7deg);
+    filter: brightness(0.6) contrast(1.2);
+    z-index: 1;
+}
+
+.l-br {
+    right: 85px;
+    transform: rotate(-7deg);
+    filter: brightness(0.6) contrast(1.2);
+    z-index: 1;
+}
+
+.floor-shadow {
+    position: absolute;
+    bottom: -20px;
+    width: 100%;
+    height: 30px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, transparent 75%);
+    z-index: -2;
+}
+
+/* Mid-Century Retro Chair - Polished */
+.retro-chair {
+    position: absolute;
+    bottom: 60px;
+    right: 180px;
+    width: 170px;
+    height: 220px;
+    z-index: 15;
+    /* Sits between front/back legs */
+    pointer-events: auto;
+}
+
+.chair-back {
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(135deg, #5d3a24, #3d2618);
+    border-radius: 12px 12px 2px 2px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.chair-seat {
+    width: 110%;
+    margin-left: -5%;
+    height: 16px;
+    background: #4a2e1d;
+    border-radius: 4px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+.chair-legs {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 35px;
+    height: 90px;
+}
+
+.cl {
+    width: 10px;
+    height: 100%;
+    background: #2c1a0f;
+    clip-path: polygon(0% 0%, 100% 0%, 65% 100%, 35% 100%);
+}
+
+/* Hide conflicting artifacts from previous versions */
+.desk-surface,
+.desk-front,
+.desk-main-body,
+.desk-apron,
+.desk-legs,
+.hutch-side,
+.hutch-drawers,
+.main-drawers {
+    display: none !important;
+}

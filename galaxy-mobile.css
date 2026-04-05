@@ -1,0 +1,2368 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&family=Outfit:wght@400;700;800&display=swap');
+/* Galaxy Phone (Mobile) Dedicated Styles */
+
+/* Base overrides for mobile */
+body.is-mobile {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #0d1a26;
+    /* Consistent with global room background */
+    font-family: 'Outfit', sans-serif;
+}
+
+/* 1. Galaxy Bottom Navigation */
+.galaxy-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background: rgba(13, 26, 38, 0.85);
+    /* Deep dark blue for dark theme */
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-top: 1px solid rgba(241, 196, 15, 0.15);
+    /* Subtle gold border */
+    z-index: 10000;
+    justify-content: space-around;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -15px 45px rgba(0, 0, 0, 0.4);
+}
+
+body.is-mobile .galaxy-bottom-nav {
+    display: flex;
+}
+
+body.is-mobile.modal-open .galaxy-bottom-nav,
+body.is-mobile.modal-open .m-slider-dots {
+    display: none !important;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #636e72;
+    /* Muted inactive color */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    flex: 1;
+    cursor: pointer;
+    position: relative;
+    padding-top: 5px;
+}
+
+.nav-item i {
+    font-size: 1.35rem;
+}
+
+.nav-item span {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.nav-item.active {
+    color: #f1c40f;
+    /* Gold for active state */
+    transform: translateY(-3px);
+    /* Removed text-shadow glow */
+}
+
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    width: 5px;
+    height: 5px;
+    background: #f1c40f;
+    border-radius: 50%;
+    /* Removed box-shadow glow indicator */
+}
+
+/* 2. Mobile Library (Multi-Room Slider) */
+body.is-mobile #mobile-shelf-view {
+    background: radial-gradient(circle at 50% 30%, #2c3e50 0%, #0d1a26 100%);
+    padding: 0;
+    display: block;
+    /* !important removed to allow hiding via .hidden or inline style */
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.mobile-room-slider {
+    display: flex;
+    width: 200%;
+    /* Two rooms */
+    height: 100vh;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    touch-action: pan-y;
+}
+
+.mobile-room {
+    width: 50%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+    padding: 0px 16px 100px;
+    /* Removed top padding to eliminate white gap */
+    overflow-y: auto;
+}
+
+/* Dots at the bottom */
+.m-slider-dots {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 8000;
+    /* Above shelf header (5000), but below modal (9000) and nav (10000) */
+}
+
+.m-dot {
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.m-dot.active {
+    background: #f1c40f;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Desk Room Specific Styles (1:1 with user image) */
+.m-desk-room-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+    padding-top: 10px;
+    /* Reduced to remove top white area */
+    background: #1c2e3e;
+    /* Matched dark blue wall */
+}
+
+/* Wall Calendar (Hanging) */
+.m-wall-calendar {
+    width: 280px;
+    margin-top: 50px;
+    /* Added margin inside content to replace removed padding */
+    background: #fffdf5;
+    /* Off-white vintage paper */
+    border-radius: 2px;
+    padding: 30px 20px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.5),
+        0 0 0 4px #3e2719;
+    /* Thin dark frame */
+    position: relative;
+    margin-top: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Hanging Nail ?酉???*/
+.m-wall-calendar::before {
+    content: '';
+    position: absolute;
+    top: -55px;
+    /* Higher nail */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, #777, #333);
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+/* Hanging Cord (Thin wire V-shape) */
+.m-wall-calendar::after {
+    content: '';
+    position: absolute;
+    top: -48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 60px;
+    border-top: 1.5px solid #555;
+    border-left: 1.5px solid #555;
+    border-right: 1.5px solid #555;
+    /* V shaped wire look */
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    z-index: 1;
+}
+
+.m-cal-header {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.m-cal-header::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.m-cal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.m-cal-day-labels {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #7f8c8d;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Weekend Colors */
+.m-cal-day-labels span:first-child,
+.m-cal-days span:nth-child(7n+1) {
+    color: #e74c3c !important;
+}
+
+/* Sunday Red */
+.m-cal-day-labels span:last-child,
+.m-cal-days span:nth-child(7n) {
+    color: #3498db !important;
+}
+
+/* Saturday Blue */
+
+.m-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 12px 0;
+}
+
+.m-cal-days span {
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    color: #34495e;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.m-cal-days .m-today {
+    color: #fff !important;
+    z-index: 2;
+}
+
+.m-cal-days .m-today::before {
+    content: '';
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #23150d;
+    border-radius: 50%;
+    z-index: -1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Desk System (Lowered and Widened) */
+.m-desk-system {
+    width: 95%;
+    /* Widened to fill screen */
+    max-width: 380px;
+    position: absolute;
+    bottom: 15px;
+    /* Raised slightly from the bottom */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    perspective: 800px;
+}
+
+.m-desk-top {
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to bottom, #7a5a40, #6d452d);
+    position: relative;
+    clip-path: polygon(7% 0%, 93% 0%, 100% 100%, 0% 100%);
+    border: 1px solid #3d2618;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.2),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+    z-index: 15;
+    margin-bottom: -1px;
+    /* Stitch to drawers */
+}
+
+/* Front Edge Thickness (IPad Style) */
+.m-desk-top::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: #5d3a24;
+    border-bottom: 2px solid #3d2618;
+    z-index: 25;
+}
+
+/* Slim Integrated Drawers (IPad Style) */
+.m-desk-drawers {
+    width: 100.5%;
+    height: 30px;
+    background: #5d3a24;
+    border: 1px solid #3d2618;
+    display: flex;
+    padding: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.m-drawer {
+    flex: 1;
+    height: 100%;
+    background: #5d3a24;
+    border-right: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+.m-drawer:last-child {
+    border-right: none;
+}
+
+/* Removed knobs to match iPad image */
+.m-drawer::after {
+    display: none;
+}
+
+/* Horizontal Diary (Laid down on desk surface) */
+.m-small-diary {
+    position: absolute;
+    right: 70px;
+    top: -50px;
+    width: 100px;
+    height: 74px;
+    background: transparent;
+    z-index: 150;
+    transform-origin: center bottom;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(55deg);
+    cursor: pointer;
+}
+
+.m-small-diary .diary-page.left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50px;
+    height: 100%;
+    background: linear-gradient(to right, #e8dcc4 0%, #fdfaf0 100%);
+    border-radius: 3px 0 0 3px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform-origin: right center;
+    transform: rotateY(180deg) translateZ(1px);
+    opacity: 0;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s 0.35s;
+    z-index: 10;
+}
+
+.m-small-diary.is-open .diary-page.left {
+    transform: rotateY(0deg) translateZ(1px);
+    opacity: 1;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s 0s;
+}
+
+.m-small-diary .diary-page.right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 100%;
+    background: linear-gradient(to left, #e8dcc4 0%, #fdfaf0 100%);
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transform: translateZ(1px);
+    z-index: 5;
+}
+
+.m-small-diary .diary-cover {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50px;
+    height: 100%;
+    background: linear-gradient(170deg, #1c130c 0%, #0d0805 100%);
+    transform-origin: left center;
+    transform: translateZ(2px) rotateY(0deg);
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 1px 5px 5px 1px;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 15px;
+    box-shadow:
+        -1px 0 2px #321a0c,
+        0 6px 14px rgba(0, 0, 0, 0.55),
+        inset -4px 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.m-small-diary.is-open .diary-cover {
+    transform: translateZ(0px) rotateY(-180deg);
+}
+
+.m-small-diary.is-open .diary-page.left,
+.m-small-diary.is-open .diary-page.right {
+    display: block !important;
+}
+
+/* Page lines decoration */
+.m-small-diary .diary-page::after {
+    content: '';
+    position: absolute;
+    inset: 5px 4px;
+    background: repeating-linear-gradient(transparent 0px, transparent 4px,
+            rgba(109, 76, 53, 0.1) 4px, rgba(109, 76, 53, 0.1) 5px);
+}
+
+.m-small-diary .diary-cover::before {
+    content: "DIARY";
+    color: #dfb33a;
+    font-size: 0.45rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Leg Sets (Adjusted for lowered desk) */
+.m-desk-legs {
+    width: 92%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.m-leg {
+    width: 22px;
+    /* Thicker for stability */
+    height: 140px;
+    background: linear-gradient(135deg, #3d2618, #2c1a0f 60%, #1a0f0a);
+    box-shadow:
+        inset 5px 0 10px rgba(0, 0, 0, 0.3),
+        inset -5px 0 10px rgba(255, 255, 255, 0.02);
+    position: relative;
+    z-index: 1;
+}
+
+/* Leg ground shadow */
+.m-leg::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.5);
+    filter: blur(2px);
+}
+
+.mobile-header {
+    position: sticky;
+    top: 5px;
+    margin-bottom: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: rgba(13, 26, 38, 0.7);
+    /* Translucent dark header */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 5000;
+}
+
+.mobile-header-left,
+.mobile-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mobile-header h1 {
+    font-family: 'Nanum Myeongjo', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #f1c40f;
+    /* Gold accent */
+    margin: 0;
+    /* Removed text-shadow for a cleaner look */
+}
+
+.btn-back-shelf,
+.btn-search-shelf {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: #bdc3c7;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.btn-add-diary {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-bookshelf {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 40px 25px 120px;
+    padding: 0;
+    position: relative;
+    /* Continuous back panel for the whole unit */
+    background: #2c1a0f;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, transparent 10%, transparent 90%, rgba(0, 0, 0, 0.3) 100%);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Crown Molding (Top Cap) of the furniture */
+.mobile-bookshelf-top {
+    position: absolute;
+    top: -20px;
+    left: -15px;
+    right: -15px;
+    height: 25px;
+    background: linear-gradient(to bottom, #4e3425, #3e2719 60%, #23150d);
+    border-radius: 4px 4px 2px 2px;
+    z-index: 200;
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+}
+
+.mobile-bookshelf-top::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    /* Carved detail line */
+}
+
+/* Continuous Side Pillars */
+.mobile-bookshelf::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: -15px;
+    bottom: -10px;
+    width: 15px;
+    background: linear-gradient(to right, #2c1a0f, #3e2719 30%, #23150d);
+    box-shadow: 8px 0 15px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    border-radius: 4px 0 0 4px;
+}
+
+.mobile-bookshelf::after {
+    content: '';
+    position: absolute;
+    right: -12px;
+    top: -15px;
+    bottom: -10px;
+    width: 15px;
+    background: linear-gradient(to left, #2c1a0f, #3e2719 30%, #23150d);
+    box-shadow: -8px 0 15px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Shelf Row (Internal parts) */
+.mobile-shelf-shelf {
+    background: transparent !important;
+    position: relative;
+    padding: 20px 15px 0 15px;
+    min-height: 190px;
+    display: flex;
+    align-items: flex-end;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), transparent 20%) !important;
+    border-bottom: 12px solid #2c1a0f;
+    /* Darker board */
+    box-shadow: inset 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* Ambient light on the top edge of each shelf board */
+.mobile-shelf-shelf::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    /* Highlight on the board edge */
+    z-index: 150;
+}
+
+/* Remove old individual pillars */
+.mobile-shelf-shelf::before {
+    display: none;
+}
+
+/* The dark wood "floor board" (Visual board beneath books) */
+.mobile-shelf-floor-deco {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    /* Thicker shelf board */
+    background: linear-gradient(to bottom, #3e2719, #23150d);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+.shelf-row {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    /* Denser, more professional book placement */
+    overflow-x: auto;
+    scrollbar-width: none;
+    z-index: 10;
+    height: 100%;
+    padding-bottom: 0 !important;
+    /* Fixed: Books now sit on the board */
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.shelf-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* Real Book Varied Spines */
+body.is-mobile .book-item {
+    width: var(--m-book-w, 32px) !important;
+    height: var(--m-book-h, 140px) !important;
+    margin-bottom: 0 !important;
+    /* Sit flush on the shelf board */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    transform: rotate(var(--m-book-rot, 0deg));
+    /* Soft shadow on the shelf board */
+    position: relative;
+}
+
+body.is-mobile .book-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    filter: blur(3px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+body.is-mobile .book-item:active {
+    transform: scale(1.05) translateY(-6px) rotate(0deg);
+    z-index: 10;
+}
+
+body.is-mobile .book-item.opening {
+    animation: bookPullOut 0.4s ease-out forwards;
+    z-index: 10;
+}
+
+@keyframes bookPullOut {
+    0% {
+        transform: rotate(var(--m-book-rot, 0deg)) translateZ(5px);
+    }
+
+    50% {
+        transform: rotate(-2deg) translateZ(60px) scale(1.15);
+        filter: brightness(1.2) drop-shadow(0 25px 50px rgba(0,0,0,0.5));
+    }
+
+    100% {
+        transform: rotate(-3deg) translateZ(50px) scale(1.1);
+        filter: brightness(1.15) drop-shadow(0 15px 30px rgba(0,0,0,0.4));
+    }
+}
+
+body.is-mobile .book-spine {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 2px 5px 5px 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px 2px !important;
+    /* Minimal padding for perfect centering */
+    /* Improved 3D Rounded Spine Effect */
+    background-image:
+        linear-gradient(to right,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(255, 255, 255, 0.15) 15%,
+            rgba(255, 255, 255, 0) 30%,
+            rgba(255, 255, 255, 0) 70%,
+            rgba(0, 0, 0, 0.25) 90%,
+            rgba(255, 255, 255, 0.1) 100%) !important;
+    box-shadow:
+        3px 0 8px rgba(0, 0, 0, 0.4),
+        inset -1px 0 2px rgba(255, 255, 255, 0.1) !important;
+    writing-mode: vertical-rl !important;
+    text-orientation: mixed !important;
+    text-align: center !important;
+    border: none !important;
+    position: relative !important;
+    line-height: 1 !important;
+    overflow: hidden !important;
+}
+
+/* The hinge shadow next to the spine */
+body.is-mobile .book-spine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 4px;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+}
+
+/* Realistic Paper/Cloth Texture overlay */
+.spine-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+    opacity: 0.2;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 1;
+}
+
+/* Style variations */
+/* Style 0: Classic Minimal without label block */
+.style-0 .spine-label {
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    /* Removed fixed margin to respect center alignment */
+}
+
+.style-0 .book-title {
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+
+/* Style 1: Gold Stripes top and bottom */
+.style-1 .spine-deco-stripes {
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    border-top: 3px solid rgba(212, 175, 55, 1);
+    border-bottom: 3px solid rgba(212, 175, 55, 1);
+    pointer-events: none;
+}
+
+.style-1 .book-title {
+    color: #fff !important;
+}
+
+/* Style 2: Elegant Minimal with darker edge */
+.style-2 .book-spine {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.2), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.2)) !important;
+}
+
+.style-2 .book-title {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Style 3: Vintage with embossed stripes */
+.style-3 .book-spine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(rgba(0, 0, 0, 0.1) 0px, transparent 1px, transparent 15px);
+    pointer-events: none;
+}
+
+.style-3 .book-title {
+    color: #fff !important;
+    text-transform: uppercase;
+    font-size: 0.65rem !important;
+}
+
+/* Style 4: Modern Minimal with gold cap */
+.style-4 .book-spine {
+    border-top: 6px solid #d4af37 !important;
+    /* Professional gold cap instead of bugged tag */
+}
+
+.style-4 .book-date {
+    color: #d4af37 !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    /* Removed fixed margin */
+}
+
+.style-4 .book-title {
+    opacity: 0.95;
+    font-weight: 600 !important;
+    color: #fff !important;
+}
+
+body.is-mobile .book-date {
+    font-size: 0.6rem !important;
+    opacity: 0.7;
+    margin-bottom: 4px !important;
+}
+
+body.is-mobile .book-date:empty {
+    display: none !important;
+}
+
+body.is-mobile .book-title {
+    font-family: 'Nanum Myeongjo', serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
+    text-align: center !important;
+    display: block !important;
+    width: 100% !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-height: 100px;
+    margin: 0 !important;
+    line-height: 1.2;
+    z-index: 2;
+}
+
+body.is-mobile .book-date {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.55rem !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    letter-spacing: 1px;
+    margin: 0 !important;
+    z-index: 2;
+    opacity: 0.8;
+}
+
+/* Remove old card editor styles we no longer use for shelf */
+body.is-mobile .book-type {
+    display: none;
+}
+
+body.is-mobile #diary-modal {
+    padding: 0 !important;
+}
+
+body.is-mobile .diary-open-container {
+    width: 100vw !important;
+    height: 100vh !important;
+    padding: 15px 0 0 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Section removed and merged below */
+
+body.is-mobile .diary-page-left,
+body.is-mobile .diary-page-right {
+    min-height: 80vh !important;
+    padding: 30px 20px 100px 20px !important;
+    background: transparent !important;
+    flex: 0 0 100% !important;
+    /* Forces each page to the container width */
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
+    scroll-margin-left: 0 !important;
+    padding-left: 20px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+body.is-mobile .diary-book-outer {
+    background: linear-gradient(135deg, #4d301c 0%, #2d1b11 100%) !important;
+    padding: 62px 0 0 0 !important;
+    border-radius: 0 40px 0 0 !important;
+    margin: 50px 12px 0 -300px !important;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.8),
+        inset 0 0 40px rgba(0, 0, 0, 0.3) !important;
+    width: calc(100% + 265px) !important;
+    height: calc(100% - 50px) !important;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid #5a4230 !important;
+    border-left: none !important;
+    overflow: visible !important;
+    /* Allow tabs to stick out */
+}
+
+/* Gold border detail inside cover */
+body.is-mobile .diary-book-outer::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    bottom: 15px;
+    left: 280px;
+    right: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 0 35px 0 0;
+}
+
+body.is-mobile .diary-book-wrap {
+    flex: 1 !important;
+    background: #fdfaf0 !important;
+    border-radius: 0 30px 0 0 !important;
+    margin: -50px 0 0 280px !important;
+    /* Keep the left margin for the cover effect */
+    width: calc(100% - 290px) !important;
+    /* Container for the paper itself */
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.1) !important;
+    position: relative;
+    z-index: 200;
+    overflow-x: hidden !important;
+    overflow-y: hidden !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    /* Only allow vertical scroll on content, not horizontal on wrap */
+    perspective: 2500px;
+}
+
+/* Consolidated Mobile Tabs (Top & Right) */
+.m-top-tags,
+.m-header-home-box {
+    display: none;
+    /* Hidden on desktop by default */
+}
+
+body.is-mobile .m-top-tags {
+    display: flex !important;
+    position: absolute !important;
+    top: -48px !important;
+    /* Adjusted for 48px height */
+    left: 310px !important;
+    /* Adjusted to be visible after the cover's -300px shift */
+    gap: 8px !important;
+    z-index: auto !important;
+    /* Remove container z-index constraint */
+}
+
+body.is-mobile .m-top-tags .index-tab {
+    position: relative !important;
+    background: #fdfaf0 !important;
+    color: #5d4a3e !important;
+    padding: 4px 2px !important;
+    /* Minimized padding to fit long words */
+    border-radius: 12px 12px 0 0 !important;
+    font-size: 0.58rem !important;
+    /* Slightly increased for better readability after initial reduction */
+    font-weight: 800 !important;
+    min-width: 42px !important;
+    text-align: center !important;
+    writing-mode: vertical-rl !important;
+    text-orientation: mixed !important;
+    width: 42px !important;
+    height: auto !important;
+    /* Auto height to fit text */
+    min-height: 65px !important;
+    max-height: 110px !important;
+    /* Increased heights to accommodate longer vertical English text */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    border-bottom: none !important;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2) !important;
+    transition: none !important;
+    z-index: 150 !important;
+}
+
+body.is-mobile .m-top-tags .index-tab.active {
+    height: auto !important;
+    min-height: 52px !important;
+    margin-top: 0 !important;
+    z-index: 300 !important;
+    box-shadow: none !important;
+}
+
+/* [Removed old after-content labels to match ivory theme] */
+
+body.is-mobile .index-right .index-tab {
+    height: auto !important;
+    min-height: 55px !important;
+    padding: 10px 5px 10px 32px !important;
+    /* Keep the left padding for overlap */
+    width: 60px !important;
+    font-size: 0.58rem !important;
+    /* Slightly increased for better readability */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body.is-mobile .diary-index-tabs.index-right {
+    gap: 8px !important;
+    top: 60px !important;
+}
+
+body.is-mobile .index-tab::after {
+    display: flex !important;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    background: none !important;
+}
+
+
+
+/* (Consolidated into the section above) */
+
+body.is-mobile .m-tag {
+    padding: 4px 18px;
+    background: #b2bec3;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border-radius: 4px 4px 0 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body.is-mobile .m-tag.active {
+    background: #4a4a4a;
+}
+
+/* 6. Header Styling (Image Style) */
+body.is-mobile .diary-page-left .page-header {
+    border: none !important;
+    margin-bottom: 20px !important;
+    padding: 30px 20px 0 20px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+body.is-mobile .weather-date {
+    width: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+}
+
+body.is-mobile .date-text {
+    text-align: left !important;
+    width: 100% !important;
+}
+
+body.is-mobile .day-name,
+body.is-mobile .full-date {
+    text-align: left !important;
+    width: 100% !important;
+}
+
+body.is-mobile .weather-icon-wrap {
+    width: auto !important;
+    text-align: right !important;
+    margin-top: 5px !important;
+}
+
+body.is-mobile #exe-cal-filter,
+body.is-mobile #fin-cal-filter {
+    font-size: 0.65rem !important;
+    padding: 2px 4px !important;
+    border-radius: 6px !important;
+    max-width: 85px !important;
+    height: 24px !important;
+    text-overflow: ellipsis;
+}
+
+body.is-mobile #m-month-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 2.2rem !important;
+    letter-spacing: 1px !important;
+    color: #333 !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+}
+
+/* Only show title section on a diary entry on mobile */
+body.is-mobile .diary-page-left .title-section {
+    display: block !important;
+    margin-bottom: 10px !important;
+}
+
+body.is-mobile .diary-title-input {
+    display: block !important;
+    width: 100% !important;
+    background: none !important;
+    border: none !important;
+    border-bottom: 2px solid #d4c468 !important;
+    padding: 8px 0 !important;
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    color: #2c1a0f !important;
+    font-family: 'Nanum Myeongjo', serif !important;
+    outline: none !important;
+    border-radius: 0 !important;
+}
+
+
+/* 7. Grid for Weekly/Planner */
+body.is-mobile .weekly-grid {
+    border: none !important;
+}
+
+body.is-mobile .planner-layout-left {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+}
+
+body.is-mobile .ps-grid {
+    border-left: 1px solid #ddd !important;
+}
+
+body.is-mobile .ps-row {
+    height: 40px !important;
+    border-bottom: 1px solid #eee !important;
+}
+
+body.is-mobile .ps-time {
+    font-size: 0.65rem !important;
+    color: #999 !important;
+}
+
+/* Divider lines from image */
+body.is-mobile .header-separator {
+    display: none !important;
+}
+
+body.is-mobile .page-inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(#ddd 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+    z-index: 1;
+    /* Must be at bottom of inner content */
+    pointer-events: none !important;
+}
+
+body.is-mobile .diary-calendar-container {
+    position: relative !important;
+    z-index: 10 !important;
+    pointer-events: auto !important;
+}
+
+body.is-mobile .diary-cal-cell {
+    pointer-events: auto !important;
+}
+
+/* Hide old header box as we use top tags bar now */
+body.is-mobile .m-header-info {
+    display: none !important;
+}
+
+/* Right side yellow box (Month number) */
+.m-month-number-box {
+    display: none;
+}
+
+body.is-mobile .m-month-number-box {
+    display: block;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background: #d4c468;
+    /* Mustard yellow as in image */
+    color: #fff;
+    padding: 10px 15px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    border-radius: 0 0 0 0;
+    /* Align with edge */
+    box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+body.is-mobile .m-month-number-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Week Plan Circles */
+.m-week-circles {
+    display: none;
+}
+
+/* Hide old header info */
+body.is-mobile .profile-info,
+body.is-mobile .profile-avatar,
+body.is-mobile #btn-open-settings,
+body.is-mobile .diary-user-profile {
+    display: none !important;
+}
+
+body.is-mobile .page-header {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+}
+
+body.is-mobile .diary-spine {
+    display: none !important;
+}
+
+body.is-mobile .diary-toolbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 10000 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    border-radius: 0 0 25px 25px !important;
+    box-shadow: none !important;
+    /* Retired state has no shadow to avoid ghosting */
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1) !important;
+    transform: translateY(-100%) !important;
+    display: flex !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    pointer-events: none !important;
+}
+
+body.is-mobile .diary-toolbar.expanded {
+    transform: translateY(0) !important;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25) !important;
+    pointer-events: auto !important;
+}
+
+/* Handle Styling */
+body.is-mobile .toolbar-handle {
+    position: absolute !important;
+    bottom: -24px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 70px !important;
+    height: 24px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-top: none !important;
+    border-radius: 0 0 15px 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #8b7355 !important;
+    font-size: 0.7rem !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1) !important;
+    cursor: pointer !important;
+    backdrop-filter: none !important;
+    pointer-events: auto !important;
+    transition: all 0.3s ease !important;
+}
+
+body.is-mobile .diary-toolbar.expanded .toolbar-handle {
+    background: #ffffff !important;
+    color: #f1c40f !important;
+    bottom: -15px !important;
+    height: 15px !important;
+}
+
+body.is-mobile .diary-toolbar.expanded .toolbar-handle i {
+    transform: rotate(180deg) !important;
+}
+
+/* Page Navigation Buttons - Hide on Mobile */
+body.is-mobile .page-nav-btn {
+    display: none !important;
+}
+
+
+
+/* Right Index Tabs for Mobile - Correctly Peek Out */
+body.is-mobile .diary-index-tabs.index-right {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute !important;
+    right: -15px !important;
+    top: 150px !important;
+    z-index: auto !important;
+    /* Remove container z-index constraint */
+}
+
+body.is-mobile .index-right .index-tab {
+    position: relative !important;
+    width: 42px !important;
+    height: 70px !important;
+    /* Increased to fit EXERCISE/FINANCE vertically */
+    background: #fdfaf0 !important;
+    color: #5d4a3e !important;
+    font-size: 0.58rem !important;
+    /* Slightly increased for better readability */
+    border-radius: 0 12px 12px 0 !important;
+    margin-bottom: 8px !important;
+    writing-mode: vertical-rl !important;
+    text-orientation: mixed !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 2px 0 10px !important;
+    /* Reduced padding to maximize text space */
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2) !important;
+    /* Pronounced shadow */
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-left: none !important;
+    transition: none !important;
+    /* Keep stationary */
+    z-index: 150 !important;
+    /* Behind paper (200) */
+}
+
+body.is-mobile .index-right .index-tab.active {
+    width: 42px !important;
+    height: 70px !important;
+    margin-left: 0 !important;
+    z-index: 300 !important;
+    /* Above paper (200) */
+    padding: 0 2px 0 10px !important;
+    box-shadow: none !important;
+    /* Blend with page */
+}
+
+/* Ensure groups fit better */
+body.is-mobile .toolbar-group {
+    display: flex !important;
+    gap: 5px !important;
+    align-items: center !important;
+}
+
+body.is-mobile .tool-btn {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 1rem !important;
+}
+
+/* Page Indicator for mobile */
+body.is-mobile .page-indicator {
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+}
+
+/* Galaxy specific touch feel */
+body.is-mobile input,
+body.is-mobile select,
+body.is-mobile textarea {
+    font-size: 16px !important;
+    /* Prevent iOS/Mobile auto-zoom */
+}
+
+/* Weekly View for Galaxy */
+body.is-mobile .view-weekly {
+    padding: 10px !important;
+}
+
+body.is-mobile .weekly-grid {
+    flex-direction: column !important;
+    border: none !important;
+    gap: 12px;
+}
+
+body.is-mobile .weekly-col {
+    width: 100% !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    background: #fff !important;
+    min-height: auto !important;
+    padding: 0 10px !important;
+}
+
+/* 雅뚯눊而?癰귣쵑鍮 ?? 筌뤴뫀而??깅퓠??7??筌뤴뫀紐?揶쎛嚥???쎄쾿嚥▲끇以???뽯뻻 */
+body.weekly-mobile-merged .diary-book-wrap {
+    overflow-x: hidden !important;
+    scroll-snap-type: none !important;
+}
+
+/* Left View: Planner Column (Vertical) */
+body.weekly-mobile-merged .weekly-view-left .weekly-grid {
+    flex-direction: column !important;
+    overflow-x: visible !important;
+    border: none !important;
+}
+
+body.weekly-mobile-merged .weekly-view-left .weekly-col {
+    width: 100% !important;
+    min-width: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Right View: 7 Days (Horizontal Scroll) */
+body.weekly-mobile-merged .weekly-view-right .weekly-grid {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 0 !important;
+    border: 1px solid rgba(139, 94, 60, 0.2) !important;
+    border-radius: 12px;
+    padding-bottom: 6px;
+    display: flex !important;
+}
+
+body.weekly-mobile-merged .weekly-view-right .weekly-col {
+    flex: none !important;
+    min-width: 130px !important;
+    width: 130px !important;
+    scroll-snap-align: start;
+    border-radius: 0 !important;
+    border: none !important;
+    border-right: 1px solid rgba(139, 94, 60, 0.1) !important;
+    background: transparent !important;
+}
+
+body.weekly-mobile-merged .weekly-view-right .weekly-col:last-child {
+    border-right: none !important;
+}
+
+/* Hide room backgrounds on mobile to save performance */
+body.is-mobile .wallpaper,
+body.is-mobile .floor {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    /* Event Quick Editor: Fix centering and reduce width slightly to avoid cutting off */
+    body.is-mobile .event-quick-editor {
+        width: 90vw !important;
+        max-width: 90vw !important;
+        left: 5vw !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        padding: 15px !important;
+        border-radius: 20px !important;
+        max-height: 85vh !important;
+        box-sizing: border-box !important;
+    }
+
+    body.is-mobile .event-quick-editor .eq-row {
+        flex-direction: column !important;
+        gap: 15px !important;
+    }
+
+    body.is-mobile .event-quick-editor .eq-row .eq-field {
+        width: 100% !important;
+    }
+
+    body.is-mobile .event-quick-editor .activity-buttons {
+        padding-bottom: 10px !important;
+    }
+
+    body.is-mobile .event-quick-editor textarea {
+        font-size: 0.9rem !important;
+    }
+
+    /* Exercise Dashboard: Improvements for squashed top grid */
+    body.is-mobile .premium-stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    /* Make the 1st card (Most Frequent Exercise) take full width as its text is often long */
+    body.is-mobile .premium-stat-card:nth-child(1) {
+        grid-column: span 2 !important;
+        padding: 12px 15px !important;
+    }
+
+    body.is-mobile .premium-stat-card {
+        min-height: 85px !important;
+        padding: 10px !important;
+    }
+
+    body.is-mobile .premium-stat-card .stat-label {
+        font-size: 0.7rem !important;
+    }
+
+    body.is-mobile .premium-stat-card .stat-value {
+        font-size: 1rem !important;
+    }
+
+    /* Planner: Routine/To-do ??????類ｌ졊 */
+    body.is-mobile .planner-row-top {
+        gap: 6px !important;
+        align-items: flex-start !important;
+    }
+
+    body.is-mobile .planner-routine {
+        flex: 1 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    body.is-mobile .planner-todo-mini {
+        flex: 1 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ??뺛걠 ???誘れ뵠 ???뵬 */
+    body.is-mobile .planner-routine .pr-title,
+    body.is-mobile .planner-todo-mini .pr-title {
+        margin-right: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        font-size: 0.95rem !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 4px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* 揶????????誘れ뵠 ?⑥쥙??- To-do?? ??덉뵬??띿쓺 */
+    body.is-mobile .pr-item {
+        height: 26px !important;
+        min-height: 26px !important;
+        max-height: 26px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding-bottom: 0 !important;
+        overflow: hidden !important;
+        align-items: center !important;
+    }
+
+    /* water ???袁⑹뵠????곗춸 揶쎛嚥???쎄쾿嚥???됱뒠 */
+    body.is-mobile .pr-item:last-child {
+        overflow: visible !important;
+    }
+
+    body.is-mobile .pr-item:last-child .pr-icons {
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+    }
+
+    body.is-mobile .pr-item:last-child .pr-icons::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Routine ????揶쏄쑨爰???곷막疫?*/
+    body.is-mobile .pr-list {
+        gap: 0 !important;
+    }
+
+    /* To-do ???誘れ뵠 ??덉뵬??띿쓺 */
+    body.is-mobile .planner-todo-row {
+        height: 26px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    body.is-mobile .pr-label {
+        width: 52px !important;
+        font-size: 0.65rem !important;
+        flex-shrink: 0 !important;
+    }
+
+    body.is-mobile .pr-icons {
+        font-size: 0.8rem !important;
+        gap: 3px !important;
+    }
+
+    body.is-mobile .planner-todo-inp {
+        font-size: 0.75rem !important;
+    }
+
+    body.is-mobile .pr-title {
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Mobile Dedicated Settings Modal */
+body.is-mobile #mobile-settings-modal {
+    display: flex !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 500000 !important;
+    overflow: hidden !important;
+}
+
+body.is-mobile #mobile-settings-modal.hidden {
+    display: none !important;
+}
+
+.mobile-settings-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.dark-input,
+.dark-select {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    font-size: 1rem !important;
+    outline: none !important;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.dark-input:focus,
+.dark-select:focus {
+    border-color: #f1c40f !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark-select option {
+    background: #1c2631;
+    color: #fff;
+}
+
+/* Diary Theme Overrides for Settings */
+.diary-theme .dark-input,
+.diary-theme .dark-select {
+    background: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(93, 74, 62, 0.2) !important;
+    color: #333 !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 500 !important;
+}
+
+.diary-theme .dark-input::placeholder {
+    color: #a5a5a5 !important;
+}
+
+.diary-theme .settings-section {
+    position: relative;
+    z-index: 10;
+}
+
+.diary-theme .btn-primary:not(#m-btn-save-settings) {
+    background: #5d4a3e !important;
+    color: #fff !important;
+    border: 1px solid #4a3b32 !important;
+    font-weight: 700 !important;
+}
+
+.diary-theme #m-user-info-container {
+    background: rgba(255, 255, 255, 0.5) !important;
+    border: 1px solid rgba(93, 74, 62, 0.1) !important;
+}
+
+/* Base modal background overlay for diary style */
+#mobile-settings-modal {
+    transition: opacity 0.3s ease;
+}
+
+
+
+/* Category list items for diary theme */
+.diary-theme #m-settings-category-list div {
+    background: rgba(255, 255, 255, 0.4) !important;
+    border: 1px solid rgba(93, 74, 62, 0.1) !important;
+}
+
+.diary-theme #m-settings-category-list span {
+    color: #333 !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 700 !important;
+}
+
+/* ===================================================
+   PWA STANDALONE (揶쎼끇????袁⑹읈 ?源놁퓗??癰귣똻?졿묾?
+
+/* ===================================================
+   PWA STANDALONE (갤럭시 완전 앱처럼 보이기)
+   =================================================== */
+@media (display-mode: standalone),
+(display-mode: fullscreen) {
+    body.is-mobile {
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .galaxy-bottom-nav {
+        padding-bottom: calc(env(safe-area-inset-bottom, 8px) + 4px);
+        min-height: calc(65px + env(safe-area-inset-bottom, 8px));
+        height: auto;
+    }
+
+    #mobile-shelf-view {
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body.is-mobile #diary-modal {
+        top: env(safe-area-inset-top, 0px);
+    }
+}
+
+/* PWA 설치 안내 배너 (숨김 요청 반영) */
+#pwa-install-banner {
+    display: none !important;
+}
+
+/* 타이머/스톱워치 플로팅 위젯 */
+#timer-float-widget {
+    display: none;
+    position: fixed;
+    top: auto;
+    bottom: 95px;
+    /* Above bottom nav */
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    background: rgba(13, 26, 38, 0.93);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(241, 196, 15, 0.5);
+    border-radius: 20px;
+    padding: 9px 16px;
+    z-index: 99998;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#timer-float-widget:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+.fw-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fw-icon {
+    font-size: 0.85rem;
+    color: #f1c40f;
+}
+
+.fw-time {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #f1c40f;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1.5px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.fw-time.red {
+    color: #e74c3c;
+}
+
+.fw-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    text-align: center;
+    margin-top: 1px;
+}
+
+@keyframes widget-urgent {
+
+    0%,
+    100% {
+        border-color: rgba(231, 76, 60, 0.4);
+    }
+
+    50% {
+        border-color: rgba(231, 76, 60, 1);
+        box-shadow: 0 10px 30px rgba(231, 76, 60, 0.6);
+    }
+}
+
+#timer-float-widget.urgent {
+    animation: widget-urgent 0.8s ease-in-out infinite;
+}
+
+body.is-mobile.timer-float-visible #timer-float-widget {
+    display: block;
+}
+
+/* 갤럭시 safe-area 하단 처리 */
+body.is-mobile .galaxy-bottom-nav {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px) !important;
+    height: auto !important;
+    min-height: 65px !important;
+}
+
+/* ===================================================
+   모바일 재정 기록 에디터 헤더 리디자인
+   =================================================== */
+body.is-mobile #finance-editor-window {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 92vw !important;
+    max-width: 420px !important;
+    max-height: 88vh !important;
+    border-radius: 28px !important;
+    border: none !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    padding: 0 !important;
+    z-index: 10001 !important;
+}
+
+body.is-mobile #finance-editor-window .eq-header {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2c6fad 100%) !important;
+    padding: 18px 20px 16px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-radius: 0 !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+body.is-mobile #finance-editor-window .eq-header::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 90px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body.is-mobile #finance-editor-window .eq-header #fin-editor-title {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    letter-spacing: 0.3px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+body.is-mobile #finance-editor-window .eq-header #fin-editor-title::before {
+    content: '\f555';
+    /* fa-wallet */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 1rem;
+    margin-right: 2px;
+    opacity: 0.9;
+}
+
+body.is-mobile #finance-editor-window .btn-fin-close {
+    width: 32px !important;
+    height: 32px !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 50% !important;
+    color: #fff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* ===================================================
+   재정 대시보드 모바일 레이아웃 최적화
+   =================================================== */
+body.is-mobile .view-finance .finance-dashboard {
+    padding: calc(env(safe-area-inset-top, 0px) + 30px) 16px 100px !important;
+    background: #fdfaf0 !important;
+}
+
+/* 상단 타이틀 영역 (HTML 연동 수정) */
+body.is-mobile .view-finance .premium-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    margin-bottom: 30px !important;
+}
+
+body.is-mobile .view-finance .premium-title-wrap {
+    flex: 1 !important;
+}
+
+body.is-mobile .view-finance .premium-subtitle {
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    color: #bfa38a !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    margin-bottom: 6px !important;
+}
+
+body.is-mobile .view-finance .premium-title {
+    font-family: 'Nanum Myeongjo', serif !important;
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+    color: #1a3a5c !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+}
+
+/* 돼지 저금통 아이콘 박스 */
+body.is-mobile .view-finance .premium-icon-box {
+    width: 54px !important;
+    height: 54px !important;
+    background: rgba(255, 255, 255, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    border-radius: 18px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05) !important;
+    margin-left: 15px !important;
+}
+
+body.is-mobile .view-finance .premium-icon-box i {
+    font-size: 1.6rem !important;
+    color: #3498db !important;
+}
+
+/* 통계 카드 그리드 (2열 배치) */
+body.is-mobile .view-finance .premium-stats-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    margin-bottom: 30px !important;
+}
+
+body.is-mobile .view-finance .premium-stat-card {
+    background: #fff !important;
+    border-radius: 20px !important;
+    padding: 15px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid rgba(0, 0, 0, 0.04) !important;
+}
+
+/* 운동 상세 팝업 애니메이션 */
+@keyframes exeDetailFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.workout-detail-overlay {
+    animation: exeDetailFadeIn 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.workout-detail-backdrop {
+    animation: fadeIn 0.3s ease;
+}
+
+/* ===================================================
+   모바일 운동 기록 에디터 (Exercise Editor) - 추가 최적화
+   =================================================== */
+body.is-mobile #exercise-editor-window {
+    padding: 20px 20px 10px 20px !important;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 95vw !important;
+    max-width: 500px !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    background: #fff !important;
+    z-index: 10001 !important;
+    flex-direction: column !important;
+    pointer-events: auto !important;
+}
+
+body.is-mobile .exe-footer-actions {
+    margin-top: 15px !important;
+    flex-shrink: 0 !important;
+}
+
+/* Flexbox is only applied when the editor is not hidden to allow the .hidden class to work */
+body.is-mobile #exercise-editor-window:not(.hidden) {
+    display: flex !important;
+}
+
+/* New scrollable content wrapper for exercise editor */
+body.is-mobile #exercise-editor-window .exercise-editor-scroll-content {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    /* Allow it to grow and take available space */
+    overflow-y: auto !important;
+    /* Make this section scrollable */
+}
+
+body.is-mobile #exercise-editor-window .eq-header {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%) !important;
+    padding: 18px 20px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    font-size: 1.1rem !important;
+}
+
+body.is-mobile #exercise-editor-window .eq-body {
+    /* Prevents flexbox overflow issues */
+    padding: 15px 15px 80px 15px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+    /* Keep this to align items at the top */
+}
+
+/* 운동 세트 입력 필드 및 자동입력 버튼 모바일 터치 개선 */
+body.is-mobile #exercise-editor-window input:not(.set-weight-input):not(.set-reps-input):not(.exercise-name-input),
+body.is-mobile #exercise-editor-window select:not(.set-type-select) {
+    height: 44px !important;
+    font-size: 16px !important;
+    /* iOS 확대 방지 */
+    border: 1px solid #ddd !important;
+    border-radius: 10px !important;
+    background: #f8f9fa !important;
+    padding: 0 12px !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+    /* 터치 이벤트 강제 활성화 */
+}
+
+/* 세트 내 입력 필드들은 개별 너비 적용 */
+body.is-mobile #exercise-editor-window .set-row input,
+body.is-mobile #exercise-editor-window .set-row select {
+    height: 32px !important;
+    font-size: 13px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+}
+
+body.is-mobile .btn-remove-set {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 30px !important;
+    height: 30px !important;
+    background: #f8f9fa !important;
+    border: 1px solid #ddd !important;
+    border-radius: 8px !important;
+    color: #e74c3c !important;
+    margin-left: 4px !important;
+    flex: 0 0 30px !important;
+}
+
+body.is-mobile .set-row > div:nth-child(2) {
+    flex: 1 !important;
+    display: flex !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    width: calc(100% - 70px) !important;
+}
+
+body.is-mobile #exercise-editor-window .set-type-select {
+    flex: 0.2 !important;
+    min-width: 0 !important;
+    padding: 0 2px !important;
+    font-size: 13px !important;
+    border: 1px solid #ddd !important;
+}
+
+body.is-mobile #exercise-editor-window .set-weight-input,
+body.is-mobile #exercise-editor-window .set-reps-input {
+    flex: 0.2 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    background: #f8f9fa !important;
+    border: 1px solid #ddd !important;
+    border-radius: 2px !important;
+    height: 30px !important;
+}
+
+
+body.is-mobile #exercise-editor-window .btn-eq-save {
+    width: 100% !important;
+    height: 52px !important;
+    font-size: 1.1rem !important;
+    background: #27ae60 !important;
+    color: #fff !important;
+    border-radius: 14px !important;
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3) !important;
+    border: none !important;
+    font-weight: 800 !important;
+    pointer-events: auto !important;
+}
+
+
+body.is-mobile .set-number {
+    min-width: 35px !important;
+    font-size: 0.7rem !important;
+}
+
+body.is-mobile .unit {
+    font-size: 0.7rem !important;
+    margin-right: 2px !important;
+}
+
+body.is-mobile #exercise-editor-window .exe-tool-container {
+    height: 70px !important;
+    margin: 10px 0 !important;
+}
+
+body.is-mobile #exercise-editor-window .exe-tool-item {
+    border-radius: 14px !important;
+}
+
+body.is-mobile #exercise-editor-window .exe-tool-icon {
+    font-size: 1.2rem !important;
+}
+
+body.is-mobile #exercise-log-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+    -webkit-overflow-scrolling: touch !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* 모바일 운동 블록 겹침 방지 및 박스 모델 강제 적용 */
+body.is-mobile .exercise-block {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 5px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+}
+
+body.is-mobile .exercise-sets-container {
+    background: transparent !important;
+    padding: 10px 0 !important;
+    margin-top: 0 !important;
+    border: none !important;
+}
+
+/* 내부 입력창 및 요소들의 위치 속성 초기화 */
+body.is-mobile .exercise-block input,
+body.is-mobile .exercise-block select,
+body.is-mobile .exercise-block div,
+body.is-mobile .exercise-block span {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+}
+
+/* 부모 컨테이너 스크롤 확보 */
+body.is-mobile #exercise-editor-window {
+    overflow-y: auto !important;
+}
+
+/* 헤더와 세트 목록 사이 간격 확보 */
+body.is-mobile .exercise-block-header {
+    margin-bottom: 10px !important;
+}
+
+/* Centered Add Button Style */
+body.is-mobile .btn-add-exercise-to-log {
+    position: static;
+    transform: none;
+    width: auto;
+    padding: 0 25px;
+    height: 40px;
+    margin: 15px 0 0 0;
+    background: #f8f9fa;
+    color: #868e96;
+    border: 1px dashed #ced4da;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    box-shadow: none;
+    transition: all 0.2s;
+}
+
+body.is-mobile .btn-add-exercise-to-log:active {
+    transform: scale(0.98);
+    background: #e9ecef;
+}
+
+/* Super Set Visuals */
+.superset-label {
+    position: absolute !important;
+    top: -18px !important;
+    left: 2px !important;
+    display: flex !important;
+    align-items: center !important;
+    z-index: 100 !important;
+}
+
+.superset-link-line {
+    position: absolute !important;
+    top: -11px !important;
+    left: 0 !important;
+    width: 4px !important;
+    height: 12px !important;
+    background: #f1c40f !important;
+    z-index: 1 !important;
+}
+
+.exercise-header-top {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: visible !important;
+}
